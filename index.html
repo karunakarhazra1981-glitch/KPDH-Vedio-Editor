@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KPDH V129 UNIVERSAL AI WORKFLOW</title>
+<title>KPDH V130 KNOWLEDGE ARCHIVE</title>
 <style>
 body{background:#060614;color:#fff;font-family:sans-serif;text-align:center;padding:10px}
 .top{background:linear-gradient(90deg,#FF1744,#7C4DFF,#00E676);padding:14px;border-radius:16px;font-weight:900;font-size:18px}
@@ -16,11 +16,9 @@ textarea{height:90px;background:#FFFDE7;color:#000;font-size:15px}
 .panel.on{display:block}
 .item{background:#2A2A4A;padding:12px;border-radius:14px;margin:8px}
 .codeBox{background:#000;color:#00E676;padding:12px;border-radius:10px;text-align:left;white-space:pre-wrap;font-size:12px}
-.flowBox{background:#0A2540;color:#7EC8FF;padding:10px 12px;border-radius:12px;text-align:center;font-weight:900;font-size:13px;margin:6px auto;max-width:280px;border:1px solid #1E88E5;cursor:pointer}
-.flowBox.on{background:#00E676;color:#000;border-color:#00E676}
+.chatBox{background:#000;padding:12px;border-radius:12px;max-height:200px;overflow-y:auto}
+.flowBox{background:#0A2540;color:#7EC8FF;padding:10px;border-radius:12px;text-align:center;font-weight:900;font-size:13px;margin:6px auto;max-width:280px;border:1px solid #1E88E5}
 .flowArrow{text-align:center;font-size:18px;color:#FFD54F;line-height:10px}
-.flowYes{display:inline-block;background:#1B5E20;color:#00E676;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:900}
-.flowNo{display:inline-block;background:#4A0000;color:#FF5252;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:900}
 .report{background:#fff;color:#000;padding:16px;border-radius:14px;text-align:left}
 .report table{width:100%;border-collapse:collapse;font-size:13px}
 .report th,.report td{border:1px solid #999;padding:6px;text-align:center}
@@ -28,11 +26,12 @@ textarea{height:90px;background:#FFFDE7;color:#000;font-size:15px}
 .resImg{width:100%;height:160px;object-fit:cover;border-radius:12px}
 </style></head>
 <body>
-<div class="top">👑 KPDH V129 - 🌐 UNIVERSAL KPDH AI WORKFLOW 🚀</div>
-<p>V129 | Karunakar Hazra | Workflow + Report + Research + Sabu!</p>
-<div><span class="card">🌐 Workflow<br><b>NEW!</b></span><span class="card">📄 Report<br><b>Hazra</b></span><span class="card">🧪 Exp<br><b>4</b></span><span class="card">💰 Coins<br><b id="cCoins">550</b></span></div>
+<div class="top">👑 KPDH V130 - 🗄️ KNOWLEDGE ARCHIVE 🚀</div>
+<p>V130 | Karunakar Hazra | Archive + Workflow + Report + Sabu!</p>
+<div><span class="card">🗄️ Archive<br><b id="cArchive">3</b></span><span class="card">📄 Report<br><b>Hazra</b></span><span class="card">🧪 Exp<br><b>4</b></span><span class="card">💰 Coins<br><b id="cCoins">720</b></span></div>
 <div class="tabs">
-<button onclick="showTab('workflow')" class="on" id="t-workflow">🌐 Universal Workflow</button>
+<button onclick="showTab('archive')" class="on" id="t-archive">🗄️ KNOWLEDGE ARCHIVE - NUA!</button>
+<button onclick="showTab('workflow')" id="t-workflow">🌐 Workflow</button>
 <button onclick="showTab('report')" id="t-report">📄 Report - Hazra</button>
 <button onclick="showTab('research')" id="t-research">🔬 Research</button>
 <button onclick="showTab('app')" id="t-app">📱 APP</button>
@@ -41,114 +40,94 @@ textarea{height:90px;background:#FFFDE7;color:#000;font-size:15px}
 <button onclick="showTab('blog')" id="t-blog">📝 Blog</button>
 </div>
 
-<!-- WORKFLOW -->
-<div class="panel on" id="p-workflow">
-<b>3. Universal KPDH AI Workflow - Click Kara - Step Chaliba!</b><br>
-<p style="font-size:12px;color:#FFD54F">Step Dabaa - Tala re Detail Dekhiba - Auto Play Bi Achhi!</p>
-<div style="text-align:center">
-<div class="flowBox" id="f1" onclick="flowStep(1)">📝 Research Question</div>
-<div class="flowArrow">↓</div>
-<div class="flowBox" id="f2" onclick="flowStep(2)">📚 Knowledge Database</div>
-<div class="flowArrow">↓</div>
-<div class="flowBox" id="f3" onclick="flowStep(3)">🧮 Mathematical Model</div>
-<div class="flowArrow">↓</div>
-<div class="flowBox" id="f4" onclick="flowStep(4)">💡 Hypothesis Generation</div>
-<div class="flowArrow">↓</div>
-<div class="flowBox" id="f5" onclick="flowStep(5)">⚙️ Calculation Engine</div>
-<div class="flowArrow">↓</div>
-<div class="flowBox" id="f6" onclick="flowStep(6)">🔍 Independent Verification</div>
-<div class="flowArrow">↓</div>
-<div class="flowBox" id="f7" onclick="flowStep(7)" style="background:#FFD600;color:#000">❓ Verified?</div>
-<div style="display:flex;justify-content:center;gap:10px;margin-top:6px">
-<div style="flex:1"><span class="flowYes">✅ YES</span><div class="flowArrow">↓</div><div class="flowBox" id="f8" onclick="flowStep(8)">📊 Research Result</div><div class="flowArrow">↓</div><div class="flowBox" id="f9" onclick="flowStep(9)">📄 Research Report</div><div class="flowArrow">↓</div><div class="flowBox" id="f10" onclick="flowStep(10)">🗄️ Knowledge Archive</div></div>
-<div style="flex:1"><span class="flowNo">❌ NO</span><div class="flowArrow">↓</div><div class="flowBox" id="f11" onclick="flowStep(11)" style="background:#4A0000;color:#FF5252">⚠️ Error Analysis</div><div class="flowArrow">↩️</div><div style="font-size:11px;color:#FF5252">Puni Model ku Jaa!</div></div>
+<!-- ARCHIVE -->
+<div class="panel on" id="p-archive">
+<b>🗄️ KNOWLEDGE ARCHIVE - Sabu Report Eithhi Save Rahiba!</b><br>
+<p style="font-size:12px;color:#FFD54F">Phone Band Kale Bi Rahiba! Khojiba! Kholaiba! Delete Kariba!</p>
+<input id="searchArchive" placeholder="🔍 Archive re Khoja... EXP-001 / Python / Report" oninput="renderArchive()" style="background:#000;color:#fff"><br>
+<button onclick="setArchiveCat('All')" style="background:#00E676;color:#000">🌍 Sabu</button>
+<button onclick="setArchiveCat('Research 🔬')" style="background:#7C4DFF">🔬 Research</button>
+<button onclick="setArchiveCat('Report 📄')" style="background:#FF1744">📄 Report</button>
+<button onclick="setArchiveCat('Python 🐍')" style="background:#FFD600;color:#000">🐍 Python</button><br><br>
+<b>➕ NUA ARCHIVE ADD KARA:</b><br>
+<input id="aTitle" placeholder="Archive Title - EXP-001 Report">
+<select id="aCat"><option>Research 🔬</option><option>Report 📄</option><option>Python 🐍</option><option>Math 🧮</option></select>
+<textarea id="aText" style="height:70px">EXP-001 Final 0.942205 ✅ Verified!</textarea><br>
+<button onclick="saveToArchive()" style="background:#00E676;color:#000;width:96%;font-size:16px;padding:14px">💾 ARCHIVE re SAVE - +100 🪙</button>
+<button onclick="saveCurrentReport()" style="background:#FF1744;width:96%">📄 Karunakar Hazra Report ku Archive!</button>
+<div id="archiveList"></div>
 </div>
-</div><br>
-<div id="flowDetail" class="codeBox">👆 Upara Step Dabaa - Detail Dekha!
 
-Step 1: Research Question - "x ± r*x^p kete badhiba / kamiba?"</div><br>
-<button onclick="autoWorkflow()" style="background:#00E676;color:#000;width:96%;font-size:16px;padding:14px">▶️ AUTO WORKFLOW - 1 ru 10 jaen Chalao! +200 🪙</button>
-<button onclick="runVerify()" style="background:#FF1744">🔍 VERIFY - EXP-001 Verified?</button>
+<!-- WORKFLOW -->
+<div class="panel" id="p-workflow">
+<b>🌐 Universal Workflow - Auto Chalao!</b><br>
+<div style="text-align:center"><div class="flowBox">📝 Research Question</div><div class="flowArrow">↓</div><div class="flowBox">📚 Knowledge Database</div><div class="flowArrow">↓</div><div class="flowBox">🧮 Mathematical Model</div><div class="flowArrow">↓</div><div class="flowBox">💡 Hypothesis</div><div class="flowArrow">↓</div><div class="flowBox">⚙️ Calculation Engine</div><div class="flowArrow">↓</div><div class="flowBox">🔍 Independent Verification</div><div class="flowArrow">↓</div><div class="flowBox" style="background:#FFD600;color:#000">❓ Verified?</div><div class="flowArrow">↓</div><div class="flowBox">📊 Result → 📄 Report → 🗄️ Archive</div></div><br>
+<button onclick="autoWorkflow()" style="background:#00E676;color:#000;width:96%;padding:14px">▶️ AUTO WORKFLOW - +200 🪙</button>
 <p id="flowMsg"></p>
-<b>4. Immediate Development Requirement - V129 Milestone:</b><br>
-<div class="item" style="font-size:13px">✅ V129 Milestone: Workflow + Verification + Report + Archive - Sabu Eka Site re!<br><br>
-<b>Next:</b> V130 - Knowledge Archive - Sabu Report Save Rahiba!<br>
-<b>Author:</b> Karunakar Hazra | Bhubaneswar, Odisha</div>
+<div id="flowDetail" class="codeBox">Auto Workflow Dabaa!</div>
 </div>
 
 <!-- REPORT -->
 <div class="panel" id="p-report">
 <div class="report" id="reportPage">
-<div style="text-align:center;background:linear-gradient(90deg,#FF1744,#7C4DFF);color:#fff;padding:14px;border-radius:12px"><h1 style="color:#fff;margin:0">KPDH RESEARCH REPORT</h1><div style="font-weight:900;font-size:18px">👨‍🔬 KARUNAKAR HAZRA</div><div style="font-size:12px">Universal KPDH AI Workflow | V129 | 29 Dec 2026</div></div><br>
+<div style="text-align:center;background:linear-gradient(90deg,#FF1744,#7C4DFF);color:#fff;padding:14px;border-radius:12px"><h1 style="color:#fff;margin:0">KPDH RESEARCH REPORT</h1><div style="font-weight:900;font-size:18px">👨‍🔬 KARUNAKAR HAZRA</div><div style="font-size:12px">V130 | 29 Dec 2026</div></div><br>
 <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600" style="width:100%;height:160px;object-fit:cover;border-radius:12px">
-<h2>Workflow Result</h2>
-<table><tr><th>Experiment</th><th>Formula</th><th>Final</th><th>Verified?</th></tr>
-<tr><td>EXP-001</td><td>x + 0.1*x^2</td><td><b>0.942205</b></td><td>✅ YES - Report</td></tr>
-<tr><td>EXP-002</td><td>x - 0.1*x^2</td><td><b>0.328637</b></td><td>✅ YES - Report</td></tr>
-<tr><td>EXP-003</td><td>x - 0.1*x^3</td><td><b>0.406105</b></td><td>✅ YES - Report</td></tr>
-<tr><td>EXP-004</td><td>x + 0.1*x^3</td><td><b>0.6910</b></td><td>✅ YES - Report</td></tr></table>
-<p style="font-size:13px"><b>Conclusion:</b> Sabu Verified - Yes Path - Report → Archive. Karunakar Hazra.</p>
-<div style="text-align:center;border-top:2px solid #1A237E;padding-top:10px"><div style="font-size:20px;font-weight:900">✍️ Karunakar Hazra</div><div style="font-size:12px">Bhubaneswar, Odisha | 29 Dec 2026</div></div>
+<table><tr><th>Experiment</th><th>Final</th><th>Verified?</th></tr><tr><td>EXP-001 (+)</td><td><b>0.942205</b></td><td>✅ YES</td></tr><tr><td>EXP-002 (-)</td><td><b>0.328637</b></td><td>✅ YES</td></tr><tr><td>EXP-003 (-,3)</td><td><b>0.406105</b></td><td>✅ YES</td></tr><tr><td>EXP-004 (+,3)</td><td><b>0.6910</b></td><td>✅ YES</td></tr></table>
+<p style="font-size:13px"><b>Conclusion:</b> Sabu Verified - Karunakar Hazra.</p>
+<div style="text-align:center;border-top:2px solid #1A237E;padding-top:10px"><div style="font-size:20px;font-weight:900">✍️ Karunakar Hazra</div><div style="font-size:12px">Bhubaneswar, Odisha</div></div>
 </div><br>
-<button onclick="printReport()" style="background:#FF1744;width:96%;font-size:18px;padding:14px">🖨️ PRINT / PDF - KARUNAKAR HAZRA!</button>
+<button onclick="printReport()" style="background:#FF1744;width:96%;padding:14px">🖨️ PRINT / PDF!</button>
+<button onclick="saveCurrentReport()" style="background:#00E676;color:#000">💾 Report ku Archive!</button>
 </div>
 
-<div class="panel" id="p-research">
-<b>🔬 RESEARCH - PYTHON</b><br>
-<button onclick="setExp('EXP-001','+',2,0.5,0.1)" style="background:#00E676;color:#000">EXP-001 (+)</button>
-<button onclick="setExp('EXP-002','-',2,0.5,0.1)" style="background:#FF1744">EXP-002 (-)</button>
-<button onclick="setExp('EXP-003','-',3,0.5,0.1)" style="background:#FF6D00">EXP-003 (-,3)</button>
-<button onclick="setExp('EXP-004','+',3,0.5,0.1)" style="background:#7C4DFF">EXP-004 (+,3)</button><br>
-<p>Current: <b id="curExp">EXP-001</b></p>
-<div id="expOut" class="codeBox">EXP-001 0.942205 ✅ | EXP-002 0.328637 ✅ | EXP-003 0.406105 ✅ | EXP-004 0.6910 ✅</div><br>
-<button onclick="showTab('workflow')" style="background:#00E676;color:#000">🌐 Workflow ku Jaa!</button>
-<button onclick="showTab('report')" style="background:#FF1744">📄 Report ku Jaa!</button>
-</div>
+<div class="panel" id="p-research"><b>🔬 RESEARCH</b><br><button onclick="setExp('EXP-001','+',2,0.5,0.1)" style="background:#00E676;color:#000">EXP-001 (+)</button><button onclick="setExp('EXP-002','-',2,0.5,0.1)" style="background:#FF1744">EXP-002 (-)</button><button onclick="setExp('EXP-003','-',3,0.5,0.1)" style="background:#FF6D00">EXP-003 (-,3)</button><button onclick="setExp('EXP-004','+',3,0.5,0.1)" style="background:#7C4DFF">EXP-004 (+,3)</button><br><p>Current: <b id="curExp">EXP-001</b></p><div id="expOut" class="codeBox">EXP-001 0.942205 ✅ | EXP-002 0.328637 ✅ | EXP-003 0.406105 ✅ | EXP-004 0.6910 ✅</div><br><button onclick="saveExpToArchive()" style="background:#00E676;color:#000">💾 EXP ku Archive!</button></div>
 <div class="panel" id="p-app"><b>📱 APP + KHATA</b><br><button onclick="installApp()" style="background:#00E676;color:#000;width:96%">📱 INSTALL APP</button><br><br><input id="khataName" placeholder="Kana?"><input id="khataAmt" type="number" placeholder="Tanka"><select id="khataType"><option value="income">💰 Income</option><option value="expense">💸 Kharacha</option></select><br><button onclick="addKhata()" style="background:#00E676;color:#000;width:96%">➕ Add Khata</button><div id="khataList"></div><p>Baki: <b id="khataBalance">0 ₹</b></p></div>
-<div class="panel" id="p-live"><b>🔴 LIVE CHAT</b><br><div class="chatBox" id="liveChat"><div style="background:#4A148C;padding:8px;border-radius:10px">👧 Mili: Workflow Asigala! 🌐❤️</div></div><br><input id="chatInput" placeholder="Live Message..."><button onclick="sendChat()" style="background:#00E676;color:#000;width:96%">📤 Send</button></div>
-<div class="panel" id="p-editor"><b>🎬 EDITOR</b><br><textarea id="storyTxt">Mili: Raju, Workflow dekhila?
-Raju: Haan! Verify heigala - Report asila!</textarea><br><select id="lang"><option value="hi-IN">Hindi</option><option value="or-IN">Odia</option><option value="en-IN">English</option></select><select id="dur"><option value="30">30 Sec</option></select><br><button onclick="autoWorld()" style="background:linear-gradient(45deg,#00E676,#00B0FF,#FF6D00);font-size:18px;padding:15px 26px;border-radius:16px;color:#000">🤖 AUTO REELS + DOWNLOAD</button></div>
-<div class="panel" id="p-blog"><b>📝 BLOG</b><br><input id="bTitle" placeholder="Blog Title" value="Universal KPDH AI Workflow! 🌐"><textarea id="bText">Workflow: Question → Knowledge → Model → Hypothesis → Calculation → Verification → Report → Archive! Sabu Verified!</textarea><br><button onclick="publishBlog()" style="background:#00E676;color:#000">🚀 PUBLISH - +100 🪙</button></div>
-<p id="msg">V129 Workflow Ready!</p>
+<div class="panel" id="p-live"><b>🔴 LIVE CHAT</b><br><div class="chatBox" id="liveChat"><div style="background:#4A148C;padding:8px;border-radius:10px">👧 Mili: Archive Asigala! 🗄️❤️</div></div><br><input id="chatInput" placeholder="Live Message..."><button onclick="sendChat()" style="background:#00E676;color:#000;width:96%">📤 Send</button></div>
+<div class="panel" id="p-editor"><b>🎬 EDITOR</b><br><textarea id="storyTxt">Mili: Raju, Archive dekhila?
+Raju: Haan! Sabu Report Save achhi!</textarea><br><select id="lang"><option value="hi-IN">Hindi</option><option value="or-IN">Odia</option><option value="en-IN">English</option></select><select id="dur"><option value="30">30 Sec</option></select><br><button onclick="autoWorld()" style="background:linear-gradient(45deg,#00E676,#00B0FF,#FF6D00);font-size:18px;padding:15px 26px;border-radius:16px;color:#000">🤖 AUTO REELS + DOWNLOAD</button></div>
+<div class="panel" id="p-blog"><b>📝 BLOG</b><br><input id="bTitle" placeholder="Blog Title" value="Knowledge Archive Asila! 🗄️"><textarea id="bText">Sabu Report Archive re Save Hela! Agaku khali Khojile miliba!</textarea><br><button onclick="publishBlog()" style="background:#00E676;color:#000">🚀 PUBLISH - +100 🪙</button></div>
+<p id="msg">V130 Archive Ready!</p>
 <canvas id="c" width="540" height="960" style="display:none"></canvas>
 <script>
 function showTab(id){var ps=document.getElementsByClassName('panel');for(var i=0;i<ps.length;i++){ps[i].style.display='none'}document.getElementById('p-'+id).style.display='block';var bs=document.querySelectorAll('.tabs button');for(var j=0;j<bs.length;j++){bs[j].classList.remove('on')}document.getElementById('t-'+id).classList.add('on')}
 function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u)}catch(e){}}
-function getCoins(){return parseInt(localStorage.getItem('kpdh_coins')||'550')}
+function getCoins(){return parseInt(localStorage.getItem('kpdh_coins')||'720')}
 function setCoins(v){localStorage.setItem('kpdh_coins',v);document.getElementById('cCoins').innerText=v}
 function addCoins(v){setCoins(getCoins()+v)}
 setCoins(getCoins());
-var FLOW={
-1:{t:'1. Research Question',d:'📝 Prashna: "x ± r*x^p - Kete Badhiba / Kamiba?"\n\nTuma Prashna: EXP-001 (+) kete? EXP-002 (-) kete?\n\n➡️ Ebe Step 2 ku Jaa - Knowledge Database!'},
-2:{t:'2. Knowledge Database',d:'📚 Puruna Gyan: EXP-001 0.9422, EXP-002 0.3286, EXP-003 0.4061\n\nPython Code + Puruna Report - Sabu Archive re Achhi!\n\n➡️ Ebe Step 3 - Mathematical Model!'},
-3:{t:'3. Mathematical Model',d:'🧮 Model: x(n+1) = x(n) ± r * x(n)^p\n\nx0=0.5, r=0.1, p=2 / 3, 10 iteration\n\n➡️ Ebe Step 4 - Hypothesis!'},
-4:{t:'4. Hypothesis Generation',d:'💡 Anuman:\n- + Sign = Badhiba ⬆️\n- - Sign = Kamiba ⬇️\n- p=3 = Dhire Effect\n\n➡️ Ebe Step 5 - Calculation Engine!'},
-5:{t:'5. Calculation Engine',d:'⚙️ Hisab Chaluchi...\n\nEXP-001: 0.5 → ... → 0.9422\nEXP-002: 0.5 → ... → 0.3286\nEXP-003: 0.5 → ... → 0.4061\n\n➡️ Ebe Step 6 - Verification!'},
-6:{t:'6. Independent Verification',d:'🔍 Alaga Hisab re Check:\n\nPython Decimal prec=40 vs Website JS - Duita Same!\n\npositive=True, finite=True\n\n➡️ Ebe Step 7 - Verified?'},
-7:{t:'7. Verified?',d:'❓ Verified?\n\n✅ YES - Jodi Python = Website = Same!\n❌ NO - Jodi Alaga - Error Analysis ku Jaa!'},
-8:{t:'8. Research Result',d:'📊 Result Milila!\n\nEXP-001 0.9422 ✅\nEXP-002 0.3286 ✅\nEXP-003 0.4061 ✅\n\n➡️ Ebe Step 9 - Report!'},
-9:{t:'9. Research Report',d:'📄 Report Banila - Naam: Karunakar Hazra!\n\nTable + Graph + Audit + Conclusion - Sabu!\n\n➡️ Ebe Step 10 - Archive!'},
-10:{t:'10. Knowledge Archive',d:'🗄️ Archive Heigala!\n\nEhi Report Ebe Knowledge Database re Save Hela - Agaku Kama Asiba!\n\n🏆 Workflow Complete!'},
-11:{t:'11. Error Analysis',d:'⚠️ Error Analysis!\n\nJodi Verified NO:\n- Formula bhul?\n- x0 / r bhul?\n- Sign bhul?\n\n↩️ Puni Step 3 - Mathematical Model ku Jaa - Thik Kara!'}
-};
-function flowStep(n){
-for(var i=1;i<=11;i++){var el=document.getElementById('f'+i);if(el)el.classList.remove('on')}
-var cur=document.getElementById('f'+n);if(cur)cur.classList.add('on');
-document.getElementById('flowDetail').innerText=FLOW[n].t+'\n\n'+FLOW[n].d;
-speak(FLOW[n].t);
+var curCat='All',curId='EXP-001';
+var DEFAULT_ARCHIVE=[
+{title:'KPDH Report - Karunakar Hazra - EXP 001-004 📄',cat:'Report 📄',date:'29 Dec 2026',text:'EXP-001 (+) 0.942205 ✅\nEXP-002 (-) 0.328637 ✅\nEXP-003 (-,p=3) 0.406105 ✅\nEXP-004 (+,p=3) 0.6910 ✅\n\nSabu Verified - Karunakar Hazra.'},
+{title:'Python Backend - x ± r*x^p 🐍',cat:'Python 🐍',date:'29 Dec 2026',text:'EXPERIMENTS = {"EXP-001": ("+",2), "EXP-002": ("-",2), "EXP-003": ("-",3)}\nDecimal prec=40\nverify: positive, increasing/decreasing, finite, CALCULATED ✅'},
+{title:'Universal Workflow - 11 Steps 🌐',cat:'Research 🔬',date:'29 Dec 2026',text:'Question → Knowledge → Model → Hypothesis → Calculation → Verification → Verified? → Result → Report → Archive\nNO → Error Analysis → Model'}
+];
+function getArchive(){try{var s=JSON.parse(localStorage.getItem('kpdh_archive')||'null');if(!s){localStorage.setItem('kpdh_archive',JSON.stringify(DEFAULT_ARCHIVE));return DEFAULT_ARCHIVE}return s}catch(e){return DEFAULT_ARCHIVE}}
+function saveArchive(a){localStorage.setItem('kpdh_archive',JSON.stringify(a));renderArchive()}
+function setArchiveCat(c){curCat=c;renderArchive()}
+function saveToArchive(){
+var t=document.getElementById('aTitle').value.trim();var txt=document.getElementById('aText').value.trim();if(!t||!txt){alert('Title + Text lekha!');return}
+var arr=getArchive();arr.unshift({title:t,cat:document.getElementById('aCat').value,date:new Date().toLocaleDateString('en-IN'),text:txt});saveArchive(arr);document.getElementById('aTitle').value='';document.getElementById('aText').value='';addCoins(100);alert('💾 Archive Save Heigala! +100 Coins!');speak('Archive save heigala');
 }
-function autoWorkflow(){
-var steps=[1,2,3,4,5,6,7,8,9,10];var idx=0;
-var iv=setInterval(function(){flowStep(steps[idx]);idx++;if(idx>=steps.length){clearInterval(iv);document.getElementById('flowMsg').innerText='🏆 Workflow Complete! +200 Coins! Report → Archive!';addCoins(200);alert('🏆 Universal Workflow Complete!\n\nQuestion → Knowledge → Model → Hypothesis → Calculation → Verification → YES → Result → Report → Archive!\n\n+200 Coins!')}},900);
+function saveCurrentReport(){
+var arr=getArchive();arr.unshift({title:'KPDH Report - Karunakar Hazra - '+new Date().toLocaleDateString('en-IN')+' 📄',cat:'Report 📄',date:new Date().toLocaleDateString('en-IN'),text:'KPDH Research Report - Karunakar Hazra\n\nEXP-001 (+) 0.942205 ✅\nEXP-002 (-) 0.328637 ✅\nEXP-003 (-,p=3) 0.406105 ✅\nEXP-004 (+,p=3) 0.6910 ✅\n\nSabu Verified!'});saveArchive(arr);addCoins(100);alert('📄 Report Archive Heigala! +100 Coins!');showTab('archive');
 }
-function runVerify(){
-var ok=true;
-document.getElementById('flowMsg').innerText='🔍 Verifying... Python 0.942205 vs Website 0.942205 - MATCH! ✅ YES Path - Report!';
-flowStep(7);
-setTimeout(function(){flowStep(8);setTimeout(function(){flowStep(9);showTab('report')},800)},800);
+function saveExpToArchive(){
+var arr=getArchive();arr.unshift({title:curId+' - Research - '+new Date().toLocaleDateString('en-IN')+' 🔬',cat:'Research 🔬',date:new Date().toLocaleDateString('en-IN'),text:document.getElementById('expOut').innerText});saveArchive(arr);addCoins(50);alert('🔬 EXP Archive Heigala! +50 Coins!');
 }
+function renderArchive(){
+var arr=getArchive();var q=(document.getElementById('searchArchive').value||'').toLowerCase();var filt=arr.filter(function(a){return (curCat=='All'||a.cat==curCat)&&(a.title.toLowerCase().includes(q)||a.text.toLowerCase().includes(q))});
+var d=document.getElementById('archiveList');d.innerHTML=filt.length==0?'<p>❌ Archive Milila Nahin!</p>':'';
+filt.forEach(function(a){var idx=arr.indexOf(a);d.innerHTML+='<div class="item"><div style="font-weight:900">'+a.title+'</div><div style="font-size:12px;color:#FFD54F">'+a.cat+' | '+a.date+'</div><div style="font-size:13px;white-space:pre-wrap">'+a.text+'</div><br><button onclick="openArchive('+idx+')" style="background:#00E676;color:#000">📂 Khola</button><button onclick="archiveToBlog('+idx+')" style="background:#FF6D00">📝 Blog</button><button onclick="archiveToVideo('+idx+')" style="background:#7C4DFF">🎬 Video</button><button onclick="delArchive('+idx+')" style="background:#FF1744">🗑️ Delete</button></div>'});
+document.getElementById('cArchive').innerText=arr.length;
+}
+function openArchive(i){var a=getArchive()[i];alert('📂 '+a.title+'\n\n'+a.text)}
+function archiveToBlog(i){var a=getArchive()[i];document.getElementById('bTitle').value=a.title;document.getElementById('bText').value=a.text;showTab('blog')}
+function archiveToVideo(i){var a=getArchive()[i];document.getElementById('storyTxt').value='Mili: '+a.title+'\nRaju: '+a.text.slice(0,80);showTab('editor');autoWorld()}
+function delArchive(i){if(!confirm('Delete Kariba?'))return;var arr=getArchive();arr.splice(i,1);saveArchive(arr)}
+renderArchive();
+function autoWorkflow(){document.getElementById('flowDetail').innerText='🌐 Workflow Chaluchi...\n\n1. Question → 2. Knowledge (Archive ru!) → 3. Model → 4. Hypothesis → 5. Calculation → 6. Verification → 7. YES → 8. Result → 9. Report → 10. Archive!\n\n🏆 Complete!';setTimeout(function(){document.getElementById('flowMsg').innerText='🏆 Workflow Complete! +200 Coins! Report Archive Hela!';addCoins(200);saveCurrentReport();},1000)}
 function printReport(){var w=window.open('','','width=700,height=900');var html=document.getElementById('reportPage').innerHTML;w.document.write('<html><head><title>KPDH Report - Karunakar Hazra</title><style>body{font-family:sans-serif;padding:10px} table{width:100%;border-collapse:collapse} th,td{border:1px solid #999;padding:6px;text-align:center} th{background:#1A237E;color:#fff}</style></head><body>'+html+'<script>window.print()<\/script></body></html>');addCoins(100)}
-function setExp(id,sign,p,x0,r){document.getElementById('curExp').innerText=id;var vals=[x0];var x=x0;for(var i=0;i<10;i++){var ch=r*Math.pow(x,p);x=sign=='+'?x+ch:x-ch;vals.push(x)}var f=vals[vals.length-1];document.getElementById('expOut').innerText=id+" Final = "+f.toFixed(6)+" ✅\n\nSteps: "+vals.map(function(v){return v.toFixed(4)}).join(" → ");speak('Experiment '+id)}
+function setExp(id,sign,p,x0,r){curId=id;document.getElementById('curExp').innerText=id;var vals=[x0];var x=x0;for(var i=0;i<10;i++){var ch=r*Math.pow(x,p);x=sign=='+'?x+ch:x-ch;vals.push(x)}var f=vals[vals.length-1];document.getElementById('expOut').innerText=id+" Final = "+f.toFixed(6)+" ✅\n\nSteps: "+vals.map(function(v){return v.toFixed(4)}).join(" → ");speak('Experiment '+id)}
 function installApp(){alert('📱 Chrome > ⋮ > Add to Home Screen > Add!')}
 function getKhata(){try{return JSON.parse(localStorage.getItem('kpdh_khata')||'[]')}catch(e){return []}}
 function saveKhata(a){localStorage.setItem('kpdh_khata',JSON.stringify(a));renderKhata()}
@@ -160,7 +139,7 @@ function publishBlog(){alert('🎉 Blog Publish! +100 Coins!');addCoins(100)}
 var rec=null,chunks=[],scenes=[],si=0,timer=null,progTimer=null,secLeft=30,totalDur=30;
 function autoWorld(){var txt=document.getElementById('storyTxt').value;if(!txt){alert('Kahani lekha!');return}var lines=txt.split('\n').filter(function(s){return s.trim().length>2});scenes=lines.map(function(line){var p=line.split(':');return {name:p.length>1?p[0].trim():'Mili',t:p.length>1?p.slice(1).join(':').trim():line}});si=0;secLeft=totalDur;setTimeout(function(){var s=document.getElementById('c').captureStream(30);rec=new MediaRecorder(s,{mimeType:'video/webm'});chunks=[];rec.ondataavailable=function(e){chunks.push(e.data)};rec.start();speakScene();var per=Math.floor((totalDur*1000)/scenes.length);timer=setInterval(function(){si++;if(si<scenes.length){speakScene()}},per);progTimer=setInterval(function(){secLeft--;if(secLeft<=0){clearInterval(progTimer);finish()}},1000)},1200)}
 function speakScene(){var sc=scenes[si];try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(sc.name+', '+sc.t);u.lang=document.getElementById('lang').value;speechSynthesis.speak(u)}catch(e){}}
-function finish(){if(rec&&rec.state=='recording'){rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=function(){var b=new Blob(chunks,{type:'video/webm'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-V129-'+Date.now()+'.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!'}}}
+function finish(){if(rec&&rec.state=='recording'){rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=function(){var b=new Blob(chunks,{type:'video/webm'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-V130-'+Date.now()+'.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!'}}}
 </script>
 </body>
 </html>
