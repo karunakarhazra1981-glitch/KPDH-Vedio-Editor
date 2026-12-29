@@ -1,44 +1,44 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KPDH Video Editor</title>
+<title>KPDH Video Editor V2</title>
 <style>
 body{background:#101522;color:#fff;font-family:sans-serif;text-align:center;padding:12px}
-video{width:100%;max-width:480px;border-radius:14px;background:#000}
-button{background:#448AFF;color:#fff;border:0;padding:10px 14px;margin:4px;border-radius:10px;font-weight:bold}
-input,select{padding:9px;margin:4px;border-radius:8px;width:90%}
+canvas{width:100%;max-width:480px;border-radius:14px;background:#000}
+button{background:#448AFF;color:#fff;border:0;padding:10px 13px;margin:4px;border-radius:10px;font-weight:bold}
+input,select{padding:9px;margin:4px;border-radius:8px;width:92%}
 .box{background:#1B2638;padding:12px;border-radius:14px;margin-top:10px}
 </style></head>
 <body>
-<h2>🎬 KPDH Video Editor</h2>
-<p>Video • Trim • Filter • Text • Export</p>
-<input type="file" id="file" accept="video/*"><br>
-<video id="v" controls></video>
+<h2>🎬 KPDH Editor V2</h2>
+<input type="file" id="file" accept="video/*"><br><br>
+<canvas id="c" width="480" height="270"></canvas><br>
+<input id="txt" placeholder="Video upare lekha... Ex: KPDH Vlog 🔥">
 <div class="box">
-<input id="txt" placeholder="Video upare lekha...">
-<button onclick="addText()">Text Add</button><br>
 <select id="filter" onchange="setFilter()">
 <option value="none">No Filter</option>
 <option value="grayscale(1)">Black & White</option>
-<option value="sepia(1)">Sepia / Old</option>
+<option value="sepia(1)">Sepia</option>
 <option value="brightness(1.4)">Bright</option>
 <option value="contrast(1.5)">Contrast</option>
-<option value="blur(2px)">Blur</option>
 <option value="saturate(2)">Color Pop</option>
+<option value="blur(2px)">Blur</option>
 </select><br>
-<button onclick="setSpeed(0.5)">0.5x Slow</button>
-<button onclick="setSpeed(1)">1x Normal</button>
-<button onclick="setSpeed(2)">2x Fast</button><br>
-<button onclick="trimStart()">✂️ Start Eithi</button>
-<button onclick="trimEnd()">✂️ End Eithi</button><br>
-<button onclick="downloadVideo()" style="background:#00C853">⬇️ VIDEO DOWNLOAD</button>
+<button onclick="setSpeed(0.5)">0.5x</button>
+<button onclick="setSpeed(1)">1x</button>
+<button onclick="setSpeed(2)">2x</button><br>
+<button onclick="v.play()">▶️ Play</button>
+<button onclick="v.pause()">⏸️ Pause</button><br>
+<button onclick="startRec()" style="background:#FF1744">🔴 Record Start</button>
+<button onclick="stopRec()" style="background:#00C853">⬇️ Export Video</button>
 </div>
+<p id="msg">Video bacha, pade Record dabaa</p>
+<video id="v" style="display:none" playsinline></video>
 <script>
-let v=document.getElementById('v');
-document.getElementById('file').onchange=e=>{v.src=URL.createObjectURL(e.target.files[0]); v.play()}
-function setFilter(){v.style.filter=document.getElementById('filter').value}
+let v=document.getElementById('v'),c=document.getElementById('c'),x=c.getContext('2d'),filter='none',rec=null,chunks=[];
+document.getElementById('file').onchange=e=>{v.src=URL.createObjectURL(e.target.files[0]);v.play();document.getElementById('msg').innerText='Video chaluchi... Record dabaa!'}
+function setFilter(){filter=document.getElementById('filter').value}
 function setSpeed(s){v.playbackRate=s}
-function addText(){let t=document.getElementById('txt').value; alert('Text: '+t)}
-function trimStart(){alert('Start set: '+v.currentTime.toFixed(1)+' sec')}
-function trimEnd(){alert('End set: '+v.currentTime.toFixed(1)+' sec')}
-function downloadVideo(){alert('Save paain Screen Record kara')}
+function draw(){x.filter=filter;x.drawImage(v,0,0,480,270);let t=document.getElementById('txt').value;if(t){x.filter='none';x.font='bold 28px sans-serif';x.fillStyle='white';x.strokeStyle='black';x.lineWidth=4;x.strokeText(t,20,250);x.fillText(t,20,250)}requestAnimationFrame(draw)}draw();
+function startRec(){let s=c.captureStream(30);rec=new MediaRecorder(s,{mimeType:'video/webm'});chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.start();document.getElementById('msg').innerText='🔴 Recording... Pause / Export dabaa'}
+function stopRec(){rec.stop();rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-Edited-Video.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!'}}}
 </script></body></html>
