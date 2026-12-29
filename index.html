@@ -1,9 +1,16 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KPDH V148 - ADD RESEARCH</title>
+<title>KPDH V149 - LOGO + COVER</title>
 <style>
-body{background:#101426;color:#fff;font-family:Arial,sans-serif;padding:10px;text-align:center}
-.top{background:linear-gradient(90deg,#00E676,#0082FB,#10a37f,#FF1744);padding:14px;border-radius:16px;font-weight:900;font-size:15px}
+body{background:#101426;color:#fff;font-family:Arial,sans-serif;padding:10px;text-align:center;margin:0}
+.cover{background:linear-gradient(135deg,#0a0e2a 0%,#1a237e 40%,#FF6D00 100%);padding:22px 10px 18px;border-radius:0 0 24px 24px;border-bottom:4px solid #FFD700;position:relative;overflow:hidden}
+.cover:before{content:"⚛️ 🔬 📊 🧮";position:absolute;top:8px;left:10px;font-size:20px;opacity:.4}
+.cover:after{content:"🧪 📈 ⭐";position:absolute;top:8px;right:10px;font-size:20px;opacity:.4}
+.logo{width:84px;height:84px;background:radial-gradient(circle,#FFD700,#FF8F00);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#1a237e;margin:0 auto;border:4px solid #fff;box-shadow:0 0 20px #FFD700}
+.cover h1{font-size:42px;margin:6px 0 0;letter-spacing:6px;color:#FFD700;text-shadow:2px 2px 0 #000}
+.cover h2{font-size:16px;margin:2px;color:#fff;letter-spacing:3px}
+.cover p{font-size:12px;color:#FFD700;margin:4px;font-weight:bold}
+.verified{display:inline-block;background:#00E676;color:#000;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:900;margin-top:6px}
 .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin:8px}
 .tabs button{background:#222;color:#fff;border:0;padding:7px 7px;border-radius:20px;font-weight:bold;font-size:10px}
 .tabs button.on{background:#FF6D00;color:#000}
@@ -27,11 +34,19 @@ textarea{height:70px;background:#FFFDE7;color:#000}
 .codeBox{background:#000;color:#00E676;padding:12px;border-radius:10px;text-align:left;white-space:pre-wrap;font-size:12px}
 </style></head>
 <body>
-<div class="top">👑 KPDH V148 - ➕ ADD RESEARCH + 🚀 3 AI + 💾 FILE</div>
-<p>V148 | Karunakar Hazra | Add Research!</p>
-<div><span class="card">🔬 My Res<br><b id="resCount">4</b></span><span class="card">🧠 AI<br><b>3 AI</b></span><span class="card">💰 Coins<br><b id="cCoins">920</b></span><span class="card">💾 File<br><b id="fileCount">0</b></span></div>
+<!-- COVER PHOTO + LOGO -->
+<div class="cover">
+<div class="logo">K</div>
+<h1>KPDH</h1>
+<h2>KPDH RESEARCH</h2>
+<p>KARUNAKAR HAZRA</p>
+<p>Universal Workflow | EXP-001 to EXP-005 - All Verified</p>
+<div class="verified">⭐ VERIFIED RESEARCH ⭐</div>
+</div>
+<p>V149 | Karunakar Hazra | Logo + Cover!</p>
+<div><span class="card">🔬 My Res<br><b id="resCount">5</b></span><span class="card">🧠 AI<br><b>3 AI</b></span><span class="card">💰 Coins<br><b id="cCoins">920</b></span><span class="card">💾 File<br><b id="fileCount">0</b></span></div>
 <div class="tabs">
-<button onclick="showTab('addres')" class="on" id="t-addres">➕ ADD RESEARCH</button>
+<button onclick="showTab('addres')" id="t-addres">➕ ADD RESEARCH</button>
 <button onclick="showTab('chat')" id="t-chat">🚀 ASK ALL</button>
 <button onclick="showTab('meta')" id="t-meta">💙 META</button>
 <button onclick="showTab('gpt')" id="t-gpt">🤖 GPT</button>
@@ -41,35 +56,31 @@ textarea{height:70px;background:#FFFDE7;color:#000}
 <button onclick="showTab('tv')" id="t-tv">📺 TV</button>
 <button onclick="showTab('blog')" id="t-blog">📝 BLOG</button>
 <button onclick="showTab('file')" id="t-file">💾 FILE</button>
-<button onclick="showTab('cert')" id="t-cert">📜 CERT</button>
+<button onclick="showTab('cert')" class="on" id="t-cert">📜 CERT</button>
 <button onclick="showTab('share')" id="t-share">🔗 SHARE</button>
 <button onclick="showTab('app')" id="t-app">📱 APP</button>
 <button onclick="showTab('editor')" id="t-editor">🎬 EDITOR</button>
 </div>
 
-<div class="panel on" id="p-addres">
+<div class="panel" id="p-addres">
 <h2 style="margin:0">➕ NEW RESEARCH ADD KARA!</h2>
-<p>Nua EXP Add Kara - Auto RUN + Save!</p>
-<input id="resCode" value="EXP-005" placeholder="Code">
+<input id="resCode" value="EXP-006" placeholder="Code">
 <input id="resTitle" value="KPDH New Experiment" placeholder="Title">
-<input id="resX0" type="number" step="0.01" value="0.6" placeholder="x0">
-<input id="resR" type="number" step="0.01" value="0.1" placeholder="r">
-<input id="resP" type="number" value="2" placeholder="p">
-<input id="resN" type="number" value="10" placeholder="iterations">
+<input id="resX0" type="number" step="0.01" value="0.6"><input id="resR" type="number" step="0.01" value="0.1"><input id="resP" type="number" value="2"><input id="resN" type="number" value="10">
 <textarea id="resNote">Ei research ru kana janiba ku chahunchi...</textarea>
 <button onclick="addResearch()" style="background:#00E676;color:#000;width:96%;padding:14px;font-size:16px">➕ ADD + RUN + SAVE! +100 🪙</button>
 <div id="addResOut" class="codeBox">Add Dabaa!</div>
-<h3>📋 Tuma Sabu Research:</h3>
+<h3>📋 Sabu Research:</h3>
 <div id="myResearchList" class="codeBox">Loading...</div>
 </div>
 
 <div class="panel" id="p-chat">
 <h2 style="margin:0">🚀 3 AI EKA SAHA!</h2>
 <div class="chatBox" id="chat"><div class="msg ai">🚀 3 AI Ready!</div></div>
-<div><span class="chip" onclick="quickAll('EXP-001 kete?')">🔬 EXP-001?</span><span class="chip" onclick="quickAll('Workflow kana?')">🌐 Workflow?</span><span class="chip" onclick="quickAll('Certificate kana?')">📜 Cert?</span><span class="chip" onclick="quickAll('23×45 kete?')">🧮 23×45?</span></div>
+<div><span class="chip" onclick="quickAll('EXP-001 kete?')">🔬 EXP-001?</span><span class="chip" onclick="quickAll('EXP-005 kete?')">🔬 EXP-005?</span><span class="chip" onclick="quickAll('Workflow kana?')">🌐 Workflow?</span><span class="chip" onclick="quickAll('Certificate kana?')">📜 Cert?</span></div>
 <form style="display:flex;gap:8px;margin-top:10px" onsubmit="sendChat(event)"><input id="message" placeholder="Samastanku pachariba..." required style="flex:1"><button type="submit" style="background:#00df91;color:#111">SEND 🧠</button></form>
 <button onclick="askAllAI()" style="background:linear-gradient(90deg,#00E676,#0082FB,#10a37f);color:#000;width:96%;padding:14px;font-size:16px">🚀 SAMASTANKU PACHARIBA! +30 🪙</button>
-<div id="allAIOut" class="codeBox" style="margin-top:8px">Uttar Eithi Asiba...</div>
+<div id="allAIOut" class="codeBox" style="margin-top:8px">Uttar Eithi...</div>
 <p id="status">🟢 3 AI Ready!</p><button onclick="clearChat()" style="background:#FF1744">🗑️ Clear</button>
 </div>
 
@@ -91,7 +102,7 @@ textarea{height:70px;background:#FFFDE7;color:#000}
 <h2 style="color:#FF0000;margin:0">▶️ YOUTUBE</h2>
 <input id="ytSearch" value="KPDH Research Karunakar Hazra">
 <button onclick="searchYouTube()" style="background:#FF0000;width:96%;padding:14px">▶️ YOUTUBE re KHOJA!</button>
-<textarea id="ytDesc">KPDH Research by Karunakar Hazra! EXP-001 0.3286 PASS!</textarea>
+<textarea id="ytDesc">KPDH Research by Karunakar Hazra! EXP-001 to EXP-005 PASS!</textarea>
 <button onclick="saveToResearchFile('YOUTUBE', document.getElementById('ytSearch').value+'\n'+document.getElementById('ytDesc').value)" style="background:#00E676;color:#000;width:96%">💾 File re SAVE!</button>
 </div>
 
@@ -108,7 +119,7 @@ textarea{height:70px;background:#FFFDE7;color:#000}
 <h2 style="margin:0">🔬 LAB</h2>
 <p>Formula: <b>x_next = x - r * (x^p)</b></p>
 <input id="labX0" type="number" step="0.01" value="0.5"><input id="labR" type="number" step="0.01" value="0.1"><input id="labP" type="number" value="2"><input id="labN" type="number" value="10"><br>
-<select id="labCode"><option>EXP-001</option><option>EXP-002</option><option>EXP-003</option><option>EXP-004</option></select>
+<select id="labCode"><option>EXP-001</option><option>EXP-002</option><option>EXP-003</option><option>EXP-004</option><option>EXP-005</option></select>
 <button onclick="runLab()" style="background:#00E676;color:#000;width:96%;padding:14px">🚀 RUN!</button>
 <div id="labOut" class="codeBox">Run Dabaa!</div>
 <button onclick="saveToResearchFile('LAB', document.getElementById('labOut').innerText)" style="background:#0082FB;width:96%">💾 File re SAVE!</button>
@@ -116,7 +127,7 @@ textarea{height:70px;background:#FFFDE7;color:#000}
 
 <div class="panel" id="p-tv">
 <h2 style="margin:0">📺 KPDH TV</h2>
-<div style="background:#000;padding:14px;border-radius:10px;text-align:center"><h2 style="color:#FF1744;margin:0">📺 KPDH TV LIVE</h2><p>Karunakar Hazra nka EXP Sabu PASS!</p><p style="color:#FFD600">EXP-001 0.3286 ✅ | EXP-002 0.4585 ✅ | EXP-003 0.5428 ✅ | EXP-004 0.4061 ✅</p></div>
+<div style="background:#000;padding:14px;border-radius:10px;text-align:center"><h2 style="color:#FF1744;margin:0">📺 KPDH TV LIVE</h2><p>Karunakar Hazra nka EXP Sabu PASS!</p><p style="color:#FFD600">EXP-001 to EXP-005 - Sabu PASS ✅</p></div>
 <textarea id="tvScript" style="height:90px">Namaskar! KPDH TV re Swagat! Karunakar Hazra nka Research Sabu PASS!</textarea>
 <button onclick="speak(document.getElementById('tvScript').value)" style="background:#FF1744;width:96%;padding:14px">📺 NEWS PADHA!</button>
 <button onclick="saveToResearchFile('TV', document.getElementById('tvScript').value)" style="background:#00E676;color:#000;width:96%">💾 File re SAVE!</button>
@@ -124,8 +135,8 @@ textarea{height:70px;background:#FFFDE7;color:#000}
 
 <div class="panel" id="p-blog">
 <h2 style="margin:0">📝 BLOG</h2>
-<input id="bTitle" value="KPDH V148 - Add Research!">
-<textarea id="bText" style="height:110px">Ebe Nua Research Add Karipariba! V122 ru V148 - 27 Versions!</textarea>
+<input id="bTitle" value="KPDH V149 - Logo + Cover!">
+<textarea id="bText" style="height:110px">KPDH Logo + Cover Photo Asila! V122 ru V149 - 28 Versions! EXP-001 ru EXP-005 - Sabu PASS!</textarea>
 <button onclick="publishBlog()" style="background:#00E676;color:#000;width:96%;padding:13px">🚀 PUBLISH - +100 🪙</button>
 <div id="blogList"></div>
 </div>
@@ -139,20 +150,21 @@ textarea{height:70px;background:#FFFDE7;color:#000}
 <button onclick="clearResearchFile()" style="background:#333;width:96%">🗑️ Clear</button>
 </div>
 
-<div class="panel" id="p-cert">
+<div class="panel on" id="p-cert">
 <div class="cert" id="certPage">
 <div style="color:#C9A227;font-size:26px">★ ★ ★</div>
+<div style="width:60px;height:60px;background:radial-gradient(circle,#FFD700,#FF8F00);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#1a237e;margin:0 auto;border:3px solid #1a237e">K</div>
 <h1>RESEARCH REPORT<br>CERTIFICATE</h1>
 <p style="color:#C9A227;font-weight:bold">KPDH RESEARCH</p>
 <p style="color:#333;font-style:italic">This certificate is proudly presented to</p>
 <h2>KARUNAKAR HAZRA</h2>
 <p style="color:#333">For Outstanding Research Achievement<br>in KPDH Universal Workflow</p>
-<table><tr><td><b>EXP-001</b></td><td>0.328637 ✅ PASS</td></tr><tr><td><b>EXP-002</b></td><td>0.458508 ✅ PASS</td></tr><tr><td><b>EXP-003</b></td><td>0.542840 ✅ PASS</td></tr><tr><td><b>EXP-004</b></td><td>0.406105 ✅ PASS</td></tr></table>
-<p style="color:#333;font-size:13px"><b>V122 to V148 - 27 Versions | Add Research + 3 AI! | Coins <span id="certCoins">920</span></b></p>
+<table><tr><td><b>EXP-001</b></td><td>0.328637 ✅ PASS</td></tr><tr><td><b>EXP-002</b></td><td>0.458508 ✅ PASS</td></tr><tr><td><b>EXP-003</b></td><td>0.542840 ✅ PASS</td></tr><tr><td><b>EXP-004</b></td><td>0.406105 ✅ PASS</td></tr><tr><td><b>EXP-005</b></td><td>0.368084 ✅ PASS</td></tr></table>
+<p style="color:#333;font-size:13px"><b>V122 to V149 - 28 Versions | Logo + Cover + 5 EXP! | Coins <span id="certCoins">920</span></b></p>
 <div style="display:flex;justify-content:space-between;align-items:center;max-width:440px;margin:0 auto"><div style="text-align:left;color:#000"><br>_________________<br><b>Karunakar Hazra</b><br>Researcher</div><div class="seal">★ KPDH<br>VERIFIED ★</div><div style="text-align:right;color:#000"><br>_________________<br><b>30 Dec 2026</b><br>Date</div></div>
 </div><br>
 <button onclick="printCert()" style="background:#FF1744;width:96%;padding:14px;font-size:16px">🖨️ PRINT / PDF!</button>
-<button onclick="saveToResearchFile('CERTIFICATE','Karunakar Hazra - Sabu EXP PASS - V148')" style="background:#FFD600;color:#000;width:96%">💾 CERT ku File re SAVE!</button>
+<button onclick="saveToResearchFile('CERTIFICATE','Karunakar Hazra - 5 EXP PASS - V149')" style="background:#FFD600;color:#000;width:96%">💾 CERT ku File re SAVE!</button>
 </div>
 
 <div class="panel" id="p-share">
@@ -164,20 +176,20 @@ textarea{height:70px;background:#FFFDE7;color:#000}
 </div>
 
 <div class="panel" id="p-app">
-<div class="achieve"><h2 style="color:#FF1744">🏆 KARUNAKAR HAZRA</h2><p><b>V122 → V148 - 27 Versions! | Coins <span class="coinTxt">920</span>!</b></p><p>EXP-001 0.3286 ✅ | EXP-002 0.4585 ✅ | EXP-003 0.5428 ✅ | EXP-004 0.4061 ✅</p><button onclick="showTab('cert')" style="background:#FFD600;color:#000">📜 Certificate</button><button onclick="installApp()" style="background:#00E676;color:#000">📱 INSTALL</button></div><br>
+<div class="achieve"><h2 style="color:#FF1744">🏆 KARUNAKAR HAZRA</h2><p><b>V122 → V149 - 28 Versions! | Coins <span class="coinTxt">920</span>!</b></p><p>5 EXP Sabu PASS ✅</p><button onclick="showTab('cert')" style="background:#FFD600;color:#000">📜 Certificate</button><button onclick="installApp()" style="background:#00E676;color:#000">📱 INSTALL</button></div><br>
 <b>💰 KHATA:</b><br><input id="khataName" placeholder="Kana?"><input id="khataAmt" type="number" placeholder="Tanka"><select id="khataType"><option value="income">💰 Income</option><option value="expense">💸 Kharacha</option></select><br><button onclick="addKhata()" style="background:#00E676;color:#000;width:96%">➕ Add Khata</button><div id="khataList"></div><p>Baki: <b id="khataBalance">0 ₹</b></p>
 </div>
 
-<div class="panel" id="p-editor"><b>🎬 EDITOR</b><br><textarea id="storyTxt">Mili: Raju, V148 asila!
-Raju: Haan! Research Add Karipariba!</textarea><br><select id="lang"><option value="hi-IN">Hindi</option><option value="or-IN">Odia</option><option value="en-IN">English</option></select><br><button onclick="autoWorld()" style="background:linear-gradient(45deg,#00E676,#00B0FF,#FF6D00);font-size:18px;padding:15px 26px;border-radius:16px;color:#000">🤖 AUTO REELS + DOWNLOAD</button><br><button onclick="saveToResearchFile('REELS', document.getElementById('storyTxt').value)" style="background:#0082FB;width:96%">💾 File re SAVE!</button></div>
+<div class="panel" id="p-editor"><b>🎬 EDITOR</b><br><textarea id="storyTxt">Mili: Raju, V149 asila!
+Raju: Haan! Logo + Cover - Sundar!</textarea><br><select id="lang"><option value="hi-IN">Hindi</option><option value="or-IN">Odia</option><option value="en-IN">English</option></select><br><button onclick="autoWorld()" style="background:linear-gradient(45deg,#00E676,#00B0FF,#FF6D00);font-size:18px;padding:15px 26px;border-radius:16px;color:#000">🤖 AUTO REELS + DOWNLOAD</button><br><button onclick="saveToResearchFile('REELS', document.getElementById('storyTxt').value)" style="background:#0082FB;width:96%">💾 File re SAVE!</button></div>
 
-<p id="msg">V148 Ready - Add Research!</p>
+<p id="msg">V149 Ready - Logo + Cover!</p>
 <canvas id="c" width="540" height="960" style="display:none"></canvas>
 <script>
 function showTab(id){var ps=document.getElementsByClassName('panel');for(var i=0;i<ps.length;i++)ps[i].style.display='none';document.getElementById('p-'+id).style.display='block';var bs=document.querySelectorAll('.tabs button');for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');document.getElementById('t-'+id).classList.add('on')}
 function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u)}catch(e){}}
 function getCoins(){return parseInt(localStorage.getItem('kpdh_coins')||'920')}function setCoins(v){localStorage.setItem('kpdh_coins',v);document.getElementById('cCoins').innerText=v;document.getElementById('certCoins').innerText=v;var cs=document.getElementsByClassName('coinTxt');for(var i=0;i<cs.length;i++)cs[i].innerText=v}function addCoins(v){setCoins(getCoins()+v)}setCoins(getCoins());
-const KPDH_CORE={knowledge:{"exp-001":"EXP-001 Final 0.328637 PASS ✅","exp-002":"EXP-002 Final 0.458508 PASS ✅","exp-003":"EXP-003 Final 0.542840 PASS ✅","exp-004":"EXP-004 Final 0.406105 PASS ✅","workflow":"Question -> Knowledge -> Model -> Hypothesis -> Calculation -> Verification -> YES -> Result -> Report -> Archive","karunakar":"Karunakar Hazra - KPDH Researcher, V122 to V148, 27 Versions! 🏆"},memory:JSON.parse(localStorage.getItem('kpdh_core_memory')||'[]'),saveMemory(q,a){this.memory.unshift({q:q,a:a});if(this.memory.length>50)this.memory.pop();localStorage.setItem('kpdh_core_memory',JSON.stringify(this.memory))},tokenize(t){return t.toLowerCase().replace(/[?!.]/g,'').split(' ').filter(w=>w.length>1)},getIntent(t){if(t.some(w=>['exp-001','exp001'].includes(w)))return 'exp-001';if(t.some(w=>['exp-002','exp002'].includes(w)))return 'exp-002';if(t.some(w=>['exp-003','exp003'].includes(w)))return 'exp-003';if(t.some(w=>['exp-004','exp004'].includes(w)))return 'exp-004';if(t.includes('workflow'))return 'workflow';if(t.includes('certificate'))return 'certificate';if(t.some(w=>['karunakar','hazra'].includes(w)))return 'karunakar';if(t.includes('hello')||t.includes('hi')||t.includes('namaskar'))return 'greet';if(t.includes('memory'))return 'memory';return 'math'},think(m){let tk=this.tokenize(m);let it=this.getIntent(tk);let a="";if(this.knowledge[it])a=this.knowledge[it];else if(it==='greet')a="Namaskar! 🙏 Mu KPDH Core AI V148!";else if(it==='memory')a="Mu "+this.memory.length+" ta katha mane rakhichi!";else if(it==='certificate')a="📜 Certificate: Karunakar Hazra - Sabu EXP PASS!";else{let cl=m.replace(/×/g,'*').replace(/÷/g,'/').replace(/[^0-9+\-*/(). ]/g,'').trim();if(cl&&/[0-9]/.test(cl)){try{a=m+" = "+eval(cl)+" ✅"}catch(e){a="Hisab heila nahin!"}}else a="Mu Core AI! EXP-001? / Workflow? / Certificate? pachariba! 🧠"}this.saveMemory(m,a);return a+"\n\n🧠 Intent: "+it+" | Memory: "+this.memory.length}};
+const KPDH_CORE={knowledge:{"exp-001":"EXP-001 Final 0.328637 PASS ✅","exp-002":"EXP-002 Final 0.458508 PASS ✅","exp-003":"EXP-003 Final 0.542840 PASS ✅","exp-004":"EXP-004 Final 0.406105 PASS ✅","exp-005":"EXP-005 Final 0.368084 PASS ✅","workflow":"Question -> Knowledge -> Model -> Hypothesis -> Calculation -> Verification -> YES -> Result -> Report -> Archive","karunakar":"Karunakar Hazra - KPDH Researcher, V122 to V149, 28 Versions! 🏆"},memory:JSON.parse(localStorage.getItem('kpdh_core_memory')||'[]'),saveMemory(q,a){this.memory.unshift({q:q,a:a});if(this.memory.length>50)this.memory.pop();localStorage.setItem('kpdh_core_memory',JSON.stringify(this.memory))},tokenize(t){return t.toLowerCase().replace(/[?!.]/g,'').split(' ').filter(w=>w.length>1)},getIntent(t){if(t.some(w=>['exp-001','exp001'].includes(w)))return 'exp-001';if(t.some(w=>['exp-002','exp002'].includes(w)))return 'exp-002';if(t.some(w=>['exp-003','exp003'].includes(w)))return 'exp-003';if(t.some(w=>['exp-004','exp004'].includes(w)))return 'exp-004';if(t.some(w=>['exp-005','exp005'].includes(w)))return 'exp-005';if(t.includes('workflow'))return 'workflow';if(t.includes('certificate'))return 'certificate';if(t.some(w=>['karunakar','hazra'].includes(w)))return 'karunakar';if(t.includes('hello')||t.includes('hi')||t.includes('namaskar'))return 'greet';if(t.includes('memory'))return 'memory';return 'math'},think(m){let tk=this.tokenize(m);let it=this.getIntent(tk);let a="";if(this.knowledge[it])a=this.knowledge[it];else if(it==='greet')a="Namaskar! 🙏 Mu KPDH Core AI V149!";else if(it==='memory')a="Mu "+this.memory.length+" ta katha mane rakhichi!";else if(it==='certificate')a="📜 Certificate: Karunakar Hazra - 5 EXP PASS!";else{let cl=m.replace(/×/g,'*').replace(/÷/g,'/').replace(/[^0-9+\-*/(). ]/g,'').trim();if(cl&&/[0-9]/.test(cl)){try{a=m+" = "+eval(cl)+" ✅"}catch(e){a="Hisab heila nahin!"}}else a="Mu Core AI! EXP-001? / EXP-005? / Certificate? pachariba! 🧠"}this.saveMemory(m,a);return a+"\n\n🧠 Intent: "+it+" | Memory: "+this.memory.length}};
 function localAIReply(m){return KPDH_CORE.think(m)}
 var chatEl=document.getElementById('chat'),statusEl=document.getElementById('status');
 function addMessage(t,ty){var d=document.createElement('div');d.className='msg '+ty;d.textContent=t;chatEl.appendChild(d);chatEl.scrollTop=chatEl.scrollHeight}
@@ -187,14 +199,13 @@ async function sendChat(e){if(e)e.preventDefault();var inp=document.getElementBy
 function clearChat(){chatEl.innerHTML='<div class="msg ai">🚀 3 AI Ready!</div>'}
 function sendMeta(e){if(e)e.preventDefault();let inp=document.getElementById('metaMsg');let m=inp.value.trim();if(!m)return;let b=document.getElementById('metaChat');b.innerHTML+='<div class="msg user">You: '+m+'</div>';inp.value='';b.innerHTML+='<div class="msg ai">💙 Meta AI: '+KPDH_CORE.think(m)+'</div>';b.scrollTop=b.scrollHeight;addCoins(10)}
 function sendGPT(e){if(e)e.preventDefault();let inp=document.getElementById('gptMsg');let m=inp.value.trim();if(!m)return;let b=document.getElementById('gptChat');b.innerHTML+='<div class="msg user">You: '+m+'</div>';inp.value='';b.innerHTML+='<div class="msg ai">🤖 ChatGPT: '+KPDH_CORE.think(m)+'</div>';b.scrollTop=b.scrollHeight;addCoins(10)}
-function askAllAI(){let q=document.getElementById('message').value.trim();if(!q)q=prompt("Samastanku kana?","KPDH EXP-001 kete?");if(!q)return;let a1=KPDH_CORE.think(q);let a2="💙 Meta Style: "+KPDH_CORE.think(q);let a3="🤖 GPT Style: "+KPDH_CORE.think(q);document.getElementById('allAIOut').innerText="❓ Question: "+q+"\n\n🧠 KPDH AI:\n"+a1+"\n\n💙 META AI:\n"+a2+"\n\n🤖 CHATGPT:\n"+a3;document.getElementById('metaChat').innerHTML+='<div class="msg user">You: '+q+'</div><div class="msg ai">💙 Meta AI: '+a2+'</div>';document.getElementById('gptChat').innerHTML+='<div class="msg user">You: '+q+'</div><div class="msg ai">🤖 ChatGPT: '+a3+'</div>';addMessage("You: "+q,"user");addMessage("🧠 KPDH AI: "+a1,"ai");document.getElementById('message').value='';addCoins(30);speak("Tini AI uttar deile")}
+function askAllAI(){let q=document.getElementById('message').value.trim();if(!q)q=prompt("Samastanku kana?","KPDH EXP-005 kete?");if(!q)return;let a1=KPDH_CORE.think(q);let a2="💙 Meta Style: "+KPDH_CORE.think(q);let a3="🤖 GPT Style: "+KPDH_CORE.think(q);document.getElementById('allAIOut').innerText="❓ Question: "+q+"\n\n🧠 KPDH AI:\n"+a1+"\n\n💙 META AI:\n"+a2+"\n\n🤖 CHATGPT:\n"+a3;document.getElementById('metaChat').innerHTML+='<div class="msg user">You: '+q+'</div><div class="msg ai">💙 Meta AI: '+a2+'</div>';document.getElementById('gptChat').innerHTML+='<div class="msg user">You: '+q+'</div><div class="msg ai">🤖 ChatGPT: '+a3+'</div>';addMessage("You: "+q,"user");addMessage("🧠 KPDH AI: "+a1,"ai");document.getElementById('message').value='';addCoins(30);speak("Tini AI uttar deile")}
 function searchYouTube(){let q=document.getElementById('ytSearch').value;window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank');addCoins(10)}
 function searchGoogle(){let q=document.getElementById('gSearch').value;document.getElementById('googleOut').innerText="🔍 Khojuchhi: "+q;window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');addCoins(10)}
 function runLab(){let x0=parseFloat(document.getElementById('labX0').value);let r=parseFloat(document.getElementById('labR').value);let p=parseInt(document.getElementById('labP').value);let n=parseInt(document.getElementById('labN').value);let code=document.getElementById('labCode').value;let x=x0,res=[x];for(let i=0;i<n;i++){x=x-r*Math.pow(x,p);res.push(x)}let f=res[res.length-1];document.getElementById('labOut').innerText=code+" Final = "+f.toFixed(6)+" ✅\nSteps: "+res.map(v=>v.toFixed(4)).join(" -> ");addCoins(50)}
-// ADD RESEARCH
 function getMyResearch(){try{return JSON.parse(localStorage.getItem('kpdh_my_research')||'[]')}catch(e){return []}}
 function addResearch(){
-  let code=document.getElementById('resCode').value.trim()||"EXP-005";
+  let code=document.getElementById('resCode').value.trim()||"EXP-006";
   let title=document.getElementById('resTitle').value.trim()||"New Research";
   let x0=parseFloat(document.getElementById('resX0').value)||0.5;
   let r=parseFloat(document.getElementById('resR').value)||0.1;
@@ -220,12 +231,12 @@ renderMyResearch();
 function getResearchFile(){try{return JSON.parse(localStorage.getItem('kpdh_research_file')||'[]')}catch(e){return []}}
 function saveToResearchFile(type,content){if(!content||!content.trim()){alert('Khali!');return}let arr=getResearchFile();arr.unshift({type:type,content:content,time:new Date().toLocaleString(),researcher:"Karunakar Hazra"});localStorage.setItem('kpdh_research_file',JSON.stringify(arr));renderResearchFile();addCoins(50)}
 function renderResearchFile(){let arr=getResearchFile();document.getElementById('fileCount').innerText=arr.length;let d=document.getElementById('fileList');if(!arr.length){d.innerText="File Khali!"}else{d.innerHTML=arr.map((x,i)=>`<b>${i+1}. [${x.type}] ${x.time}</b><br>${x.content.substring(0,200)}...<br><br>`).join('')}let bl=document.getElementById('blogList');if(bl)bl.innerHTML=arr.filter(x=>x.type==='BLOG').map(x=>`<div style="background:#fff;color:#000;padding:10px;border-radius:10px;margin:8px 0"><b>${x.content.split('\n')[0]}</b><br>${x.content.split('\n').slice(1).join(' ').substring(0,150)}</div>`).join('')}
-function downloadResearchFile(){let arr=getResearchFile();let txt="KPDH RESEARCH FILE\nResearcher: KARUNAKAR HAZRA\nV148\n================\n\nEXP-001 0.328637 PASS\nEXP-002 0.458508 PASS\nEXP-003 0.542840 PASS\nEXP-004 0.406105 PASS\n\n";arr.forEach((x,i)=>{txt+=`\n--- ${i+1}. ${x.type} | ${x.time} ---\n${x.content}\n`});let b=new Blob([txt],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-Research-File.txt';a.click()}
-function downloadResearchJSON(){let data={researcher:"Karunakar Hazra",version:"V148",exps:["EXP-001 0.328637","EXP-002 0.458508","EXP-003 0.542840","EXP-004 0.406105"],myResearch:getMyResearch(),file:getResearchFile()};let b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-Research-File.json';a.click()}
+function downloadResearchFile(){let arr=getResearchFile();let txt="KPDH RESEARCH FILE\nResearcher: KARUNAKAR HAZRA\nV149\n================\n\nEXP-001 0.328637 PASS\nEXP-002 0.458508 PASS\nEXP-003 0.542840 PASS\nEXP-004 0.406105 PASS\nEXP-005 0.368084 PASS\n\n";arr.forEach((x,i)=>{txt+=`\n--- ${i+1}. ${x.type} | ${x.time} ---\n${x.content}\n`});let b=new Blob([txt],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-Research-File.txt';a.click()}
+function downloadResearchJSON(){let data={researcher:"Karunakar Hazra",version:"V149",exps:["EXP-001 0.328637","EXP-002 0.458508","EXP-003 0.542840","EXP-004 0.406105","EXP-005 0.368084"],myResearch:getMyResearch(),file:getResearchFile()};let b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-Research-File.json';a.click()}
 function clearResearchFile(){if(confirm('File Clear Kariba?')){localStorage.removeItem('kpdh_research_file');renderResearchFile()}}
 function publishBlog(){saveToResearchFile('BLOG',document.getElementById('bTitle').value+'\n'+document.getElementById('bText').value)}
 renderResearchFile();
-function sharePDF(){let t="🏆 KPDH CERTIFICATE - Karunakar Hazra\nEXP-001 0.3286 ✅\nEXP-002 0.4585 ✅\nEXP-003 0.5428 ✅\nEXP-004 0.4061 ✅\n\nApp: "+location.href;if(navigator.share){navigator.share({title:"KPDH Certificate",text:t,url:location.href}).then(()=>{document.getElementById('shareMsg').innerText="✅ Share Heigala!"}).catch(()=>{copyLink()})}else{navigator.clipboard.writeText(t);document.getElementById('shareMsg').innerText="✅ Copy Heigala!"}}
+function sharePDF(){let t="🏆 KPDH CERTIFICATE - Karunakar Hazra\n5 EXP Sabu PASS ✅\n\nApp: "+location.href;if(navigator.share){navigator.share({title:"KPDH Certificate",text:t,url:location.href}).then(()=>{document.getElementById('shareMsg').innerText="✅ Share Heigala!"}).catch(()=>{copyLink()})}else{navigator.clipboard.writeText(t);document.getElementById('shareMsg').innerText="✅ Copy Heigala!"}}
 function copyLink(){navigator.clipboard.writeText(location.href);document.getElementById('shareMsg').innerText="✅ Link Copy! "+location.href}
 function printCert(){var w=window.open('','','width=800,height=900');var h=document.getElementById('certPage').innerHTML;w.document.write('<html><head><style>body{font-family:sans-serif;padding:10px}.cert{background:#FFFEF5;color:#1a237e;padding:22px;border:6px double #C9A227;text-align:center}.cert h1{font-size:26px}.cert h2{font-size:32px}table{margin:12px auto;border-collapse:collapse;width:100%;max-width:440px}td{border:1px solid #C9A227;padding:8px;font-size:13px}.seal{width:90px;height:90px;background:gold;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;margin:10px auto}</style></head><body><div class="cert">'+h+'</div><script>window.print()<\/script></body></html>')}
 function installApp(){alert('📱 Chrome > ⋮ > Add to Home Screen > Add!')}
@@ -233,5 +244,5 @@ function getKhata(){try{return JSON.parse(localStorage.getItem('kpdh_khata')||'[
 var rec=null,chunks=[],scenes=[],si=0,timer=null,progTimer=null,secLeft=30,totalDur=30;
 function autoWorld(){var txt=document.getElementById('storyTxt').value;var lines=txt.split('\n').filter(function(s){return s.trim().length>2});scenes=lines.map(function(l){var p=l.split(':');return {name:p.length>1?p[0].trim():'Mili',t:p.length>1?p.slice(1).join(':').trim():l}});si=0;secLeft=totalDur;setTimeout(function(){var s=document.getElementById('c').captureStream(30);rec=new MediaRecorder(s,{mimeType:'video/webm'});chunks=[];rec.ondataavailable=function(e){chunks.push(e.data)};rec.start();speakScene();var per=Math.floor((totalDur*1000)/scenes.length);timer=setInterval(function(){si++;if(si<scenes.length)speakScene()},per);progTimer=setInterval(function(){secLeft--;if(secLeft<=0){clearInterval(progTimer);finish()}},1000)},1200)}
 function speakScene(){var sc=scenes[si];try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(sc.name+', '+sc.t);u.lang=document.getElementById('lang').value;speechSynthesis.speak(u)}catch(e){}}
-function finish(){if(rec&&rec.state=='recording'){rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=function(){var b=new Blob(chunks,{type:'video/webm'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-V148-'+Date.now()+'.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!'}}}
+function finish(){if(rec&&rec.state=='recording'){rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=function(){var b=new Blob(chunks,{type:'video/webm'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-V149-'+Date.now()+'.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!'}}}
 </script></body></html>
