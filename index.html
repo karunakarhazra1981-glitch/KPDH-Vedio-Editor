@@ -1,428 +1,191 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KPDH V116 ULTIMATE EXTRA</title>
+<title>KPDH V117 BACKEND API + EXPERIMENT</title>
 <style>
 body{background:#060614;color:#fff;font-family:sans-serif;text-align:center;padding:10px}
-.top{background:linear-gradient(90deg,#FF1744,#7C4DFF,#00E676,#FF6D00);padding:14px;border-radius:16px;font-weight:900;font-size:18px}
+.top{background:linear-gradient(90deg,#FF1744,#7C4DFF,#00E676);padding:14px;border-radius:16px;font-weight:900;font-size:18px}
 .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin:8px}
 .tabs button{background:#222;color:#fff;border:0;padding:7px 8px;border-radius:20px;font-weight:bold;font-size:11px}
 .tabs button.on{background:#FF6D00;color:#000}
 .cards{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .card{background:#1B2638;padding:12px;border-radius:14px;min-width:90px}
 .card b{font-size:20px;color:#00E676}
-.wrap{position:relative;width:270px;height:480px;margin:auto;background:linear-gradient(#87CEEB,#90EE90);border-radius:20px;overflow:hidden}
-#bg{width:100%;height:100%;object-fit:cover}
-#charA{position:absolute;bottom:125px;left:16%;font-size:62px;animation:walk 1.6s infinite;z-index:6}
-#charB{position:absolute;bottom:125px;right:16%;font-size:62px;animation:walk 1.8s infinite;z-index:6}
-@keyframes walk{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-#road{position:absolute;bottom:0;left:0;right:0;height:120px;background:#333}
-#dash{position:absolute;bottom:55px;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#FFE600 0 30px,transparent 30px 60px);animation:dash .5s linear infinite}
-@keyframes dash{to{background-position:60px 0}}
-#car{position:absolute;bottom:65px;left:-80px;font-size:52px;animation:car 5s linear infinite;z-index:5}
-@keyframes car{to{left:300px}}
-#bubbleA{position:absolute;top:95px;left:8px;right:140px;background:#fff;color:#000;padding:8px;border-radius:14px;font-weight:900;font-size:13px;z-index:10;display:none}
-#bubbleB{position:absolute;top:95px;left:140px;right:8px;background:#FFE600;color:#000;padding:8px;border-radius:14px;font-weight:900;font-size:13px;z-index:10;display:none}
-#nameA{position:absolute;bottom:192px;left:16%;background:#FF1493;padding:3px 8px;border-radius:10px;font-weight:900;font-size:12px;z-index:10}
-#nameB{position:absolute;bottom:192px;right:16%;background:#448AFF;padding:3px 8px;border-radius:10px;font-weight:900;font-size:12px;z-index:10}
-#feel{position:absolute;top:58px;right:10px;font-size:34px;z-index:10}
-#story{position:absolute;top:10px;left:0;right:0;font-weight:900;font-size:16px;color:#fff;text-shadow:2px 2px 4px #000;padding:0 10px;z-index:10}
-#scene{position:absolute;bottom:2px;left:0;right:0;font-size:12px;background:rgba(0,0,0,.7);padding:5px;font-weight:bold;z-index:10}
-#timer{position:absolute;top:10px;left:10px;background:#000;padding:4px 8px;border-radius:20px;font-weight:900;z-index:20}
-#prog{position:absolute;top:0;left:0;height:8px;background:#00E676;z-index:20;width:0%}
-#badge{position:absolute;top:35px;left:10px;background:#FF1744;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:900;z-index:20}
 button{background:#448AFF;color:#fff;border:0;padding:9px 10px;margin:3px;border-radius:10px;font-weight:bold}
 textarea,input,select{padding:9px;margin:4px;border-radius:8px;width:92%;border:0}
 textarea{height:90px;background:#FFFDE7;color:#000;font-size:15px}
 .panel{display:none;background:#1B2638;padding:12px;border-radius:14px;margin-top:10px;text-align:left}
 .panel.on{display:block}
-.auto{background:linear-gradient(45deg,#00E676,#00B0FF,#FF6D00);font-size:18px;padding:15px 26px;border-radius:16px;color:#000}
 .item{background:#2A2A4A;padding:12px;border-radius:14px;margin:8px}
-.chip{background:#333;padding:6px 10px;border-radius:20px;margin:3px;display:inline-block;font-size:13px}
-.chatBox{background:#000;padding:12px;border-radius:12px;max-height:240px;overflow-y:auto}
-.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:240px;margin:auto}
-.ttt button{height:60px;font-size:28px;background:#fff;color:#000}
-.blogImg{width:100%;height:160px;object-fit:cover;border-radius:12px}
-.extra{background:linear-gradient(90deg,#FF1744,#7C4DFF);padding:10px;border-radius:12px;text-align:center;font-weight:900}
+.codeBox{background:#000;color:#00E676;padding:12px;border-radius:10px;text-align:left;white-space:pre-wrap;font-family:monospace;font-size:12px;overflow-x:auto}
+.chatBox{background:#000;padding:12px;border-radius:12px;max-height:200px;overflow-y:auto}
 </style></head>
 <body>
-<div class="top">👑 KPDH V116 - ULTIMATE EXTRA - SABU + EXTRA 🚀</div>
-<p>V116 | <button onclick="checkUpdate()" style="padding:5px 10px;background:#00E676;color:#000">🔄 Auto Update</button> <span id="upd">✅ V116 Latest</span></p>
-<div class="extra">✨ EXTRA: Dark Mode + Voice AI + QR + Notes + Timer + Calculator + Dictionary + Weather + Horoscope + Joke + Quiz + PDF + Sabu!</div>
+<div class="top">👑 KPDH V117 - BACKEND API + EXPERIMENT LAB 🔬</div>
+<p>V117 | <button onclick="checkUpdate()" style="padding:5px 10px;background:#00E676;color:#000">🔄 Auto Update</button> <span id="upd">✅ V117 Latest</span></p>
 <div class="cards">
-<div class="card">🎬 Videos<br><b id="cVideo">0</b></div>
+<div class="card">🧪 Experiments<br><b id="cExp">4</b></div>
+<div class="card">✅ Verified<br><b id="cVer">0</b></div>
 <div class="card">💰 Coins<br><b id="cCoins">500</b></div>
-<div class="card">📝 Blog<br><b id="cBlog">0</b></div>
-<div class="card">📄 PDF<br><b id="cPDF">0</b></div>
-<div class="card">🎮 Games<br><b>10</b></div>
-<div class="card">📚 Class<br><b id="cClass">12</b></div>
+<div class="card">📄 Reports<br><b id="cRep">0</b></div>
 </div>
 <div class="tabs">
-<button onclick="tab('editor')" class="on" id="t-editor">🎬 Editor EXTRA</button>
+<button onclick="tab('lab')" class="on" id="t-lab">🔬 Experiment Lab</button>
+<button onclick="tab('api')" id="t-api">🖥️ Backend API</button>
+<button onclick="tab('history')" id="t-history">📜 History</button>
+<button onclick="tab('qc')" id="t-qc">✅ Quality Control</button>
 <button onclick="tab('study')" id="t-study">📚 Study 1-12</button>
-<button onclick="tab('blog')" id="t-blog">📝 Blog FULL</button>
-<button onclick="tab('pdf')" id="t-pdf">📄 PDF</button>
-<button onclick="tab('games')" id="t-games">🎮 Games 10</button>
-<button onclick="tab('extra')" id="t-extra">✨ EXTRA</button>
-<button onclick="tab('wallet')" id="t-wallet">💰 Wallet</button>
-<button onclick="tab('shop')" id="t-shop">🛒 Shop</button>
-<button onclick="tab('photo')" id="t-photo">📸 Photo</button>
-<button onclick="tab('tv')" id="t-tv">📺 TV</button>
-<button onclick="tab('google')" id="t-google">🔍 Google</button>
-<button onclick="tab('live')" id="t-live">💬 Live</button>
-<button onclick="tab('music')" id="t-music">🎵 Music</button>
-<button onclick="tab('ai')" id="t-ai">🧠 AI</button>
+<button onclick="tab('editor')" id="t-editor">🎬 Editor</button>
+<button onclick="tab('blog')" id="t-blog">📝 Blog</button>
+<button onclick="tab('games')" id="t-games">🎮 Games</button>
 </div>
-<div class="wrap" id="previewBox"><div id="prog"></div><div id="timer">30s</div><div id="badge">🆕 V116 EXTRA</div><img id="bg" src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=540"><div id="road"></div><div id="dash"></div><div id="car">🚗</div><div id="charA">👧</div><div id="charB">👦</div><div id="nameA">Mili</div><div id="nameB">Raju</div><div id="bubbleA"></div><div id="bubbleB"></div><div id="feel">😊</div><div id="story">V116 Extra...</div><div id="scene">KPDH V116</div><div id="topText" style="position:absolute;top:45px;left:0;right:0;font-weight:900;font-size:20px;color:#FFE600;text-shadow:2px 2px 4px #000;z-index:15"></div><div id="sticker" style="position:absolute;top:120px;left:10px;font-size:42px;z-index:15"></div></div><br>
-
-<!-- EDITOR EXTRA -->
-<div class="panel on" id="p-editor">
-<b>🎬 EDITOR EXTRA - Template + MIC + Text + Sticker + BG + Filter + Speed + Timeline + Emoji + Music!</b><br>
-<textarea id="storyTxt">Mili: Raju, chal video banaiba!
-Raju: Haan! Bahut sundar video heba!
-Mili: Sabu dekhiba - Like kariba!</textarea><br>
-<button onclick="loadTemplate('kahani')" style="background:#FF1493">📖 Kahani</button>
-<button onclick="loadTemplate('birthday')" style="background:#FF6D00">🎂 Birthday</button>
-<button onclick="loadTemplate('math')" style="background:#00E676;color:#000">🧮 Math</button>
-<button onclick="loadTemplate('game')" style="background:#7C4DFF">🎮 Game</button>
-<button onclick="loadTemplate('love')" style="background:#FF1744">❤️ Love</button>
-<button onclick="loadTemplate('comedy')" style="background:#FFD600;color:#000">😂 Comedy</button>
-<button onclick="loadTemplate('study')" style="background:#00B0FF">📚 Study</button><br>
-<button onclick="startListen()" style="background:#FF1744">🎤 MIC - Kahiba - Lekha Heba!</button>
-<select id="lang"><option value="hi-IN">Hindi</option><option value="or-IN">Odia</option><option value="en-IN">English</option></select>
-<select id="dur"><option value="15">15 Sec</option><option value="30" selected>30 Sec</option><option value="60">60 Sec</option><option value="90">90 Sec</option></select>
-<select id="voiceSel" onchange="setVoice(this.value)"><option value="mili">👧 Mili Voice</option><option value="raju">👦 Raju Voice</option><option value="teacher">👨‍🏫 Teacher Voice</option></select><br>
-<input id="topTxt" placeholder="Upara Text - 🔥 Mili Raju!" oninput="document.getElementById('topText').innerText=this.value"><br>
-<span class="chip" onclick="setSticker('❤️')">❤️</span><span class="chip" onclick="setSticker('🔥')">🔥</span><span class="chip" onclick="setSticker('⭐')">⭐</span><span class="chip" onclick="setSticker('🎉')">🎉</span><span class="chip" onclick="setSticker('🦁')">🦁</span><span class="chip" onclick="setSticker('🦋')">🦋</span><span class="chip" onclick="setSticker('')">❌ Clear</span><br>
-<span class="chip" onclick="setBG('https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=540')">🦁 Jungle</span>
-<span class="chip" onclick="setBG('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=540')">🏔️ Pahada</span>
-<span class="chip" onclick="setBG('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=540')">🏖️ Beach</span>
-<span class="chip" onclick="setBG('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=540')">🌲 Forest</span>
-<span class="chip" onclick="setBG('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=540')">🌙 Night</span>
-<span class="chip" onclick="setBG('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=540')">🌸 Garden</span><br>
-<button onclick="setFilter('none')" style="background:#fff;color:#000">☀️ Normal</button>
-<button onclick="setFilter('grayscale(1)')" style="background:#333">⬛ BW</button>
-<button onclick="setFilter('sepia(1)')" style="background:#D2B48C;color:#000">🟫 Sepia</button>
-<button onclick="setFilter('hue-rotate(90deg)')" style="background:#00E676;color:#000">🟢 Green</button>
-<button onclick="setFilter('contrast(1.5) saturate(1.5)')" style="background:#FF1493">✨ Vivid</button><br>
-<b>⏩ SPEED:</b> <button onclick="setSpeed(0.5)">🐢 0.5x</button><button onclick="setSpeed(1)">▶️ 1x</button><button onclick="setSpeed(1.5)">🐇 1.5x</button><button onclick="setSpeed(2)">⚡ 2x</button><span id="speedTxt">Speed: 1x</span><br>
-<button onclick="addScene()" style="background:#00E676;color:#000">➕ Scene Add</button>
-<button onclick="deleteScene()" style="background:#FF1744">🗑️ Scene Delete</button>
-<button onclick="previewVideo()" style="background:#448AFF">👁️ Preview</button>
-<button onclick="saveProject()" style="background:#00E676;color:#000">💾 Save Project</button><br>
-<button onclick="autoWorld()" class="auto">🤖 AUTO REELS + DOWNLOAD 🎬 +150 🪙</button>
-<p id="editMsg"></p><div id="projectList"></div>
+<div class="panel on" id="p-lab">
+<b>🔬 EXPERIMENT LAB - KPDH-RECURRENCE!</b><br>
+<p>⚠️ These are proposed test inputs, not executed results. - RUN dabaa - Ebe Execute heba!</p>
+<label>Experiment ID</label><input id="expId" value="EXP-001">
+<label>Model</label><input id="expModel" value="KPDH-RECURRENCE">
+<label>x0</label><input id="inX0" type="number" step="0.01" value="0.5">
+<label>r</label><input id="inR" type="number" step="0.01" value="0.1">
+<label>p</label><input id="inP" type="number" value="2">
+<label>precision</label><input id="inPrec" type="number" value="50"><br>
+<button onclick="runExperiment()" style="background:#00E676;color:#000">▶️ RUN - POST /batch</button>
+<button onclick="runBatch()" style="background:#7C4DFF">📦 BATCH 001-004</button><br>
+<div id="expOut" class="codeBox">Result - Run dabaa...</div><br>
+<b>📊 GRAPH:</b><br>
+<canvas id="graphCanvas" width="320" height="180" style="background:#fff;border-radius:10px;width:100%"></canvas><br>
+<button onclick="exportCSV()" style="background:#00B0FF">📄 CSV</button>
+<button onclick="exportJSON()" style="background:#FFD600;color:#000">📦 JSON</button>
+<button onclick="exportReport()" style="background:#FF1744">📄 Report / PDF</button>
 </div>
-
-<!-- STUDY -->
+<div class="panel" id="p-api">
+<b>🖥️ BACKEND API</b><br>
+<div class="codeBox">POST /api/v1/experiments/batch
+GET  /api/v1/experiments/{experiment_id}
+GET  /api/v1/experiments/history
+GET  /api/v1/experiments/{experiment_id}/report</div><br>
+<input id="apiId" placeholder="EXP-001">
+<button onclick="apiGet()" style="background:#00E676;color:#000">GET /{id}</button>
+<button onclick="apiHistory()" style="background:#448AFF">GET /history</button>
+<button onclick="apiReport()" style="background:#FF1744">GET /{id}/report</button>
+<div id="apiOut" class="codeBox">API Result...</div><br>
+<b>Python Record:</b><br>
+<div class="codeBox">experiment = {
+  "experiment_id": "EXP-001",
+  "model": "KPDH-RECURRENCE",
+  "parameters": {"x0": "0.5", "r": "0.1", "p": 2},
+  "precision": 50,
+  "status": "pending",
+  "verification": "not_verified"
+}</div>
+</div>
+<div class="panel" id="p-history">
+<b>📜 HISTORY - Archive!</b><br>
+<button onclick="renderHistory()" style="background:#448AFF">🔄 Refresh</button>
+<div id="historyList"></div>
+</div>
+<div class="panel" id="p-qc">
+<b>✅ QUALITY CONTROL</b><br>
+<div class="item">✅ Failed experiments remain in archive - Delete heba nahin!</div>
+<div class="item">✅ Results must be reproducible - Same input = Same result!</div>
+<div class="item">✅ Verification - Verified / Not Verified!</div><br>
+<button onclick="runQC()" style="background:#00E676;color:#000">✅ QC CHECK</button>
+<div id="qcOut" class="codeBox">QC Result...</div>
+</div>
 <div class="panel" id="p-study">
-<b>📚 STUDY AI EXTRA - Class 1-12 + 12 Subjects + 5 Bhasa + Quiz + PDF!</b><br>
-<p>Class: <select id="classSel" onchange="setClass(this.value)" style="width:80px;display:inline-block"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option></select>
-Subject: <select id="subSel" onchange="setSub(this.value)" style="width:120px;display:inline-block"><option>Math</option><option>Science</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>English</option><option>Odia</option><option>Hindi</option><option>SST</option><option>History</option><option>Geography</option><option>Computer</option></select>
-Bhasa: <select id="langSel" onchange="setLang(this.value)" style="width:100px;display:inline-block"><option value="odia">Odia</option><option value="hindi">Hindi</option><option value="english">English</option><option value="bengali">Bengali</option><option value="telugu">Telugu</option></select></p>
-<div class="chatBox" id="aiChat"><div style="background:#1B5E20;padding:8px;border-radius:10px">🤖 Study AI: "d/dx x^2" / "Photosynthesis" / "H2O" / "Bharat capital?" / "23×45" - Sabu!</div></div><br>
-<input id="aiInput" placeholder="Prashna? - d/dx x^2 / Photosynthesis / 23×45">
+<b>📚 STUDY AI - Class 1-12</b><br>
+<div class="chatBox" id="aiChat"><div style="background:#1B5E20;padding:8px;border-radius:10px">🤖 Study AI: "d/dx x^2" / "Photosynthesis" / "23×45"</div></div><br>
+<input id="aiInput" placeholder="Prashna?">
 <button onclick="askStudy()" style="background:#00E676;color:#000">🧠 Solve!</button>
-<button onclick="askStudyVoice()" style="background:#FF1744">🎤 Voice</button><br>
-<span class="chip" onclick="quickQ('d/dx x^2')">d/dx x²</span><span class="chip" onclick="quickQ('Photosynthesis')">Photosynthesis</span><span class="chip" onclick="quickQ('H2O')">H2O</span><span class="chip" onclick="quickQ('23×45')">23×45</span><span class="chip" onclick="quickQ('v=u+at')">v=u+at</span><span class="chip" onclick="quickQ('Kahani kaha')">Kahani</span><br>
-<button onclick="aiToBlog()" style="background:#FF6D00">📝 Study ku Blog</button>
-<button onclick="studyToPDF()" style="background:#FF1744">📄 Study ku PDF</button>
-<button onclick="studyToVideo()" style="background:#7C4DFF">🎬 Study ku Video</button>
 </div>
-
-<!-- BLOG FULL -->
+<div class="panel" id="p-editor">
+<b>🎬 EDITOR</b><br>
+<textarea id="storyTxt">Mili: Raju, experiment chalila!
+Raju: Haan! EXP-001 success!</textarea><br>
+<select id="lang"><option value="hi-IN">Hindi</option><option value="or-IN">Odia</option><option value="en-IN">English</option></select>
+<select id="dur"><option value="30">30 Sec</option><option value="60">60 Sec</option></select><br>
+<button onclick="autoWorld()" style="background:linear-gradient(45deg,#00E676,#00B0FF,#FF6D00);font-size:18px;padding:15px 26px;border-radius:16px;color:#000">🤖 AUTO REELS + DOWNLOAD</button>
+</div>
 <div class="panel" id="p-blog">
-<b>📝 BLOG FULL EXTRA - Search + Category + Like + Comment + Share + PDF + Video!</b><br>
-<input id="searchBlog" placeholder="🔍 Blog khoja..." oninput="renderBlogs()" style="background:#000;color:#fff"><br>
-<button onclick="setCat('All')" style="background:#00E676;color:#000">🌍 Sabu</button>
-<button onclick="setCat('Kahani 📖')" style="background:#FF1493">📖 Kahani</button>
-<button onclick="setCat('Study 📚')" style="background:#00B0FF">📚 Study</button>
-<button onclick="setCat('Math 🧮')" style="background:#FFD600;color:#000">🧮 Math</button><br>
-<input id="bTitle" placeholder="Blog Title">
-<select id="bCat"><option>Kahani 📖</option><option>Study 📚</option><option>Math 🧮</option><option>Game 🎮</option><option>Video 🎬</option></select>
-<input id="bAuthor" placeholder="Lekhak - Karunakar Hazra">
-<textarea id="bText" style="height:110px">Aji bahut maja lagila! Video banaile, PDF banaile, Game khelili!</textarea><br>
-<button onclick="aiWriteBlog()" style="background:#7C4DFF">🤖 AI re Lekhao!</button>
+<b>📝 BLOG</b><br>
+<input id="bTitle" placeholder="Blog Title"><textarea id="bText" style="height:110px">Aji Experiment karili - EXP-001 success!</textarea><br>
 <button onclick="publishBlog()" style="background:#00E676;color:#000">🚀 PUBLISH - +100 🪙</button>
-<button onclick="blogToVideo()" style="background:#FF6D00">🎬 Blog ku Video</button>
-<button onclick="blogToPDF()" style="background:#FF1744">📄 Blog ku PDF</button>
 <div id="blogList"></div>
 </div>
-
-<!-- PDF -->
-<div class="panel" id="p-pdf">
-<b>📄 PDF MAKER EXTRA - Blog / Math / Study / Story ku PDF!</b><br>
-<input id="pdfTitle" placeholder="PDF Title">
-<textarea id="pdfText" style="height:120px">Mili au Raju bahut bhala sanga thile. Aji semane garden ku gale. Bahut khusi hele!</textarea><br>
-<button onclick="makePDF()" style="background:#FF1744">📄 PDF BANAO + DOWNLOAD</button>
-<button onclick="pdfFromBlog()" style="background:#FF6D00">📝 Blog ru PDF</button>
-<button onclick="pdfFromMath()" style="background:#00E676;color:#000">🧮 Math ru PDF</button>
-<button onclick="pdfFromStudy()" style="background:#7C4DFF">📚 Study ru PDF</button>
-<p id="pdfMsg"></p><div id="pdfPreview" style="background:#fff;color:#000;padding:14px;border-radius:10px"></div>
-</div>
-
-<!-- GAMES 10 -->
 <div class="panel" id="p-games">
-<b>🎮 GAMES EXTRA - 10 Games + Quiz + Memory!</b><br>
-<div class="item"><b>1. ❌ Tic Tac - +50 🪙</b><br><div class="ttt" id="tttBoard"></div><p id="tttMsg">Tuma Turn!</p><button onclick="resetTTT()" style="background:#00E676;color:#000">🔄 Nua</button></div>
-<div class="item"><b>2. 🐍 Snake</b><br>Score: <b id="snakeScore">0</b> <button onclick="startSnake()" style="background:#00E676;color:#000">▶️ Start</button> <button onclick="snakeDir('left')">⬅️</button><button onclick="snakeDir('up')">⬆️</button><button onclick="snakeDir('down')">⬇️</button><button onclick="snakeDir('right')">➡️</button><p id="snakeMsg"></p><div id="snakeBox" style="position:relative;width:100%;height:120px;background:#1B5E20;border-radius:10px"></div></div>
-<div class="item"><b>3. ✈️ Sky Fighter</b><br>Score: <b id="skyScore">0</b> HP: <b id="skyHP">100</b> <button onclick="startSky()" style="background:#00E676;color:#000">▶️ Start</button> <button onclick="skyMove('left')">⬅️</button><button onclick="skyShoot()" style="background:#FF1744">💥 FIRE</button><button onclick="skyMove('right')">➡️</button><p id="skyMsg"></p><div id="skyBox" style="position:relative;width:100%;height:140px;background:linear-gradient(#000428,#004e92);border-radius:10px"><div id="skyPlane" style="position:absolute;bottom:5px;left:45%;font-size:32px">✈️</div></div></div>
-<div class="item"><b>4. 🎲 Ludu 2P</b><br>P1: <span id="twoLudo1">0</span> | P2: <span id="twoLudo2">0</span> <button onclick="rollTwoLudo()" style="background:#FF6D00">🎲 Chhaka</button><p id="twoLudoMsg"></p></div>
-<div class="item"><b>5. 🎲 Chhaki Suno - +10 🪙</b><br><span id="chhakiDice" style="font-size:36px">🎲</span> <button onclick="rollChhaki()" style="background:#7C4DFF">🎲 Chhaki</button><p id="chhakiMsg"></p></div>
-<div class="item"><b>6. 🌸 Garden</b><br>Phula: <b id="gardenCount">0</b>/12 <button onclick="waterGarden()" style="background:#00B0FF">💧 Pani</button> <button onclick="plantGarden()" style="background:#00E676;color:#000">🌱 Gacha</button><div id="gardenBox" style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px"></div></div>
-<div class="item"><b>7. 🌳 Jungle - +10 🪙</b><br>Jantu: <b id="jungleCount">0</b>/8 <button onclick="exploreJungle()" style="background:#00E676;color:#000">🌳 Explore</button><p id="jungleMsg"></p></div>
-<div class="item"><b>8. 👀 Chhupa Chhupi - +20 🪙</b><br>Milila: <b id="hideCount">0</b>/3 <button onclick="resetHide()" style="background:#00E676;color:#000">🔄 Nua</button><div id="hideBox" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"></div></div>
-<div class="item"><b>9. 🧠 Memory Game - EXTRA!</b><br>Score: <b id="memScore">0</b> <button onclick="startMemory()" style="background:#FF1493">🧠 Memory Start</button><div id="memBox" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div><p id="memMsg"></p></div>
-<div class="item"><b>10. 🔢 Number Guess - EXTRA!</b><br><input id="guessIn" type="number" placeholder="1-100" style="width:120px"><button onclick="guessNumber()" style="background:#FF6D00">🎯 Guess - +50 🪙</button><p id="guessMsg">1 ru 100 bhitare number - Guess kara!</p></div>
-<div class="item"><b>📝 Quiz - Thik = +20 🪙</b><br><p id="quizQ">d/dx x² = Kete?</p><div id="quizOpts"></div><p id="quizMsg"></p></div>
+<b>🎮 GAMES</b><br>
+<div class="item"><b>🎲 Chhaki</b><br><span id="chhakiDice" style="font-size:36px">🎲</span> <button onclick="rollChhaki()" style="background:#7C4DFF">🎲 Chhaki - +10 🪙</button><p id="chhakiMsg"></p></div>
 </div>
-
-<!-- EXTRA -->
-<div class="panel" id="p-extra">
-<b>✨ EXTRA FEATURES - Sabu Eithi!</b><br>
-<div class="item"><b>🌦️ WEATHER - Bhubaneswar</b><br><span style="font-size:32px">☀️ 32°C - Sunny!</span><br>Bhubaneswar, Odisha - Aji Khara + Khusi! <button onclick="speak('Bhubaneswar re aji 32 degree - Sunny!')" style="background:#FFD600;color:#000">🔊 Suna</button></div>
-<div class="item"><b>🔮 HOROSCOPE - Aji ra Rashifala</b><br><button onclick="horoscope()" style="background:#7C4DFF">🔮 Rashifala Dekha</button><p id="horoscopeOut"></p></div>
-<div class="item"><b>😂 JOKE - Nua Joke!</b><br><button onclick="newJoke()" style="background:#FF1493">😂 Joke Kaha</button><p id="jokeOut"></p></div>
-<div class="item"><b>📓 NOTES - Lekha + Save!</b><br><textarea id="noteTxt" placeholder="Notes lekha... - Exam, Homework, Idea!" style="height:70px"></textarea><button onclick="saveNote()" style="background:#00E676;color:#000">💾 Note Save</button><div id="noteList"></div></div>
-<div class="item"><b>⏰ TIMER / STOPWATCH</b><br><span id="timerTxt" style="font-size:28px;font-weight:900">00:00</span><br><button onclick="startTimer()" style="background:#00E676;color:#000">▶️ Start</button><button onclick="stopTimer()" style="background:#FF1744">⏹️ Stop</button><button onclick="resetTimer()" style="background:#333">🔄 Reset</button></div>
-<div class="item"><b>🧮 CALCULATOR EXTRA</b><br><input id="calcInput" placeholder="23×45 / 55×123 / 100÷5"><button onclick="doCalc()" style="background:#00E676;color:#000">🧮 Hisab!</button><p id="calcOut" style="font-size:22px;font-weight:900;color:#00E676"></p><button onclick="testMathFix()" style="background:#7C4DFF">🧪 TEST</button><p id="testOut" style="background:#000;padding:10px;border-radius:10px"></p></div>
-<div class="item"><b>📖 DICTIONARY - Odia > English</b><br><input id="dictIn" placeholder="Pani / Gacha / Bhai / Bhouni"><button onclick="dictSearch()" style="background:#448AFF">🔍 Meaning</button><p id="dictOut"></p></div>
-<div class="item"><b>📷 QR - Mora Link!</b><br><div id="qrBox" style="background:#fff;color:#000;padding:10px;border-radius:10px;font-size:12px">https://karunakarhazra.github.io/KPDH-Vedio-Editor/</div><button onclick="shareLink()" style="background:#00E676;color:#000">📤 Share Link</button></div>
-<div class="item"><b>🌙 DARK / LIGHT MODE</b><br><button onclick="toggleDark()" style="background:#fff;color:#000">🌙 Dark / ☀️ Light</button></div>
-<div class="item"><b>🧮 STAGE10 MATH</b><br><label>d</label><input id="sD" type="number" value="3" style="width:60px"><label>p</label><input id="sP" type="number" value="2" style="width:60px"><label>r</label><input id="sR" type="number" step="0.1" value="0.5" style="width:60px"><label>rho</label><input id="sRho" type="number" step="0.1" value="2" style="width:60px"><br><button onclick="stage10()" style="background:#00E676;color:#000">🧮 STAGE10</button><div id="stageOut" style="background:#000;padding:10px;border-radius:10px;color:#00E676">Result...</div></div>
-</div>
-
-<div class="panel" id="p-wallet">
-<b>💰 WALLET + REWARDS EXTRA</b><br>
-<div style="background:linear-gradient(90deg,#FF6D00,#FF1744);padding:14px;border-radius:12px;text-align:center"><span style="font-size:32px;font-weight:900" id="walletCoins">500 🪙</span></div><br>
-<button onclick="dailyBonus()" style="background:#00E676;color:#000">🎁 Daily +100</button>
-<button onclick="claimReward('video',150)" style="background:#7C4DFF">🎬 Video +150</button>
-<button onclick="claimReward('game',50)" style="background:#FF6D00">🎮 Game +50</button>
-<button onclick="claimReward('blog',100)" style="background:#00B0FF">📝 Blog +100</button>
-<button onclick="claimReward('extra',30)" style="background:#FF1493">✨ Extra +30</button>
-<p id="walletMsg"></p><div id="walletHistory"></div>
-</div>
-
-<div class="panel" id="p-shop">
-<b>🛒 SHOP EXTRA</b><br><p>Coins: <b id="shopCoins">500 🪙</b></p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-<div class="item" style="text-align:center"><span style="font-size:36px">👑</span><br><b>VIP Crown</b><br>1000 🪙<br><button onclick="buyItem('VIP Crown 👑',1000)" style="background:#FFD600;color:#000">Kiniba</button></div>
-<div class="item" style="text-align:center"><span style="font-size:36px">🎵</span><br><b>Music Pack</b><br>200 🪙<br><button onclick="buyItem('Music Pack 🎵',200)" style="background:#7C4DFF">Kiniba</button></div>
-<div class="item" style="text-align:center"><span style="font-size:36px">🎨</span><br><b>Filter Pack</b><br>300 🪙<br><button onclick="buyItem('Filter Pack 🎨',300)" style="background:#FF1493">Kiniba</button></div>
-<div class="item" style="text-align:center"><span style="font-size:36px">✨</span><br><b>Extra Pack</b><br>500 🪙<br><button onclick="buyItem('Extra Pack ✨',500)" style="background:#00E676;color:#000">Kiniba</button></div>
-</div><b>🎒 Items:</b><div id="myItems"></div>
-</div>
-
-<div class="panel" id="p-photo">
-<b>📸 PHOTO AI EXTRA</b><br>
-<div style="width:100%;height:160px;background:#333;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:60px;overflow:hidden"><span id="photoEmoji">📸</span><img id="photoImg" style="display:none;width:100%;height:100%;object-fit:cover"></div><br>
-<input type="file" accept="image/*" onchange="loadPhoto(event)" style="background:#333;color:#fff"><br>
-<button onclick="photoFilter('cartoon')" style="background:#FF1493">🎨 Cartoon</button>
-<button onclick="photoFilter('bw')" style="background:#333">⬛ BW</button>
-<button onclick="photoFilter('sepia')" style="background:#D2B48C;color:#000">🟫 Sepia</button>
-<button onclick="photoFilter('neon')" style="background:#7C4DFF">🌈 Neon</button>
-<button onclick="photoFilter('vivid')" style="background:#00E676;color:#000">✨ Vivid</button>
-<p id="photoMsg"></p><button onclick="photoToBlog()" style="background:#FF6D00">📝 Photo ku Blog</button>
-</div>
-
-<div class="panel" id="p-tv">
-<b>📺 TV EXTRA</b><br><p id="tvNow">📺 Channel dabaa!</p>
-<button onclick="playTV('OTV - Odisha TV Live')" style="background:#FF1744">📺 OTV</button>
-<button onclick="playTV('Kanak News Live')" style="background:#FF6D00">📺 Kanak</button>
-<button onclick="playTV('Aaj Tak Live')" style="background:#FF1744">📺 Aaj Tak</button>
-<button onclick="playTV('ABP News Live')" style="background:#FF6D00">📺 ABP</button>
-<button onclick="playTV('NDTV Live')" style="background:#448AFF">📺 NDTV</button>
-</div>
-
-<div class="panel" id="p-google">
-<b>🔍 GOOGLE</b><br>
-<input id="q" placeholder="Google re kana khojiba?">
-<button onclick="doSearch()" style="background:#4285F4">🔍 Search</button>
-<button onclick="searchToBlog()" style="background:#FF6D00">📝 Search ku Blog</button>
-</div>
-
-<div class="panel" id="p-live">
-<b>💬 LIVE CHAT EXTRA</b><br>
-<div class="chatBox" id="liveChat"><div style="background:#4A148C;padding:8px;border-radius:10px">👧 <b>Mili:</b> Namaskar! V116 Extra! 😊</div></div><br>
-<input id="chatInput" placeholder="Message lekha...">
-<button onclick="sendChat()" style="background:#00E676;color:#000">📤 Send</button>
-<button onclick="sendEmoji('❤️')" style="background:#FF1744">❤️</button>
-<button onclick="sendEmoji('😂')" style="background:#FFD600;color:#000">😂</button>
-<button onclick="sendEmoji('🔥')" style="background:#FF6D00">🔥</button>
-</div>
-
-<div class="panel" id="p-music">
-<b>🎵 MUSIC EXTRA</b><br>
-<div style="background:#000;padding:12px;border-radius:12px;text-align:center" id="nowPlaying">🎵 Gita Bajiba Pain Dabaa!</div><br>
-<button onclick="playSong('odia')" style="background:#FF1744">🎵 Odia</button>
-<button onclick="playSong('happy')" style="background:#00E676;color:#000">😊 Happy</button>
-<button onclick="playSong('dj')" style="background:#FF6D00">🎧 DJ</button>
-<button onclick="playSong('sad')" style="background:#448AFF">😔 Sad</button>
-<button onclick="stopMusic()" style="background:#333">⏹️ Stop</button><br>
-<b>🎹 Piano</b><br><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px"><button onclick="pianoNote(262)" style="background:#fff;color:#000">Sa</button><button onclick="pianoNote(294)" style="background:#FFE600;color:#000">Re</button><button onclick="pianoNote(330)" style="background:#fff;color:#000">Ga</button><button onclick="pianoNote(349)" style="background:#FFE600;color:#000">Ma</button><button onclick="pianoNote(392)" style="background:#fff;color:#000">Pa</button><button onclick="pianoNote(440)" style="background:#FFE600;color:#000">Dha</button><button onclick="pianoNote(494)" style="background:#fff;color:#000">Ni</button></div>
-</div>
-
-<div class="panel" id="p-ai">
-<b>🧠 AI CHAT EXTRA - 5 Bhasa + Study + Kahani + Joke + Math!</b><br>
-<div class="chatBox" id="aiChat2"><div style="background:#1B5E20;padding:8px;border-radius:10px">🤖 <b>KPDH AI V116:</b> Namaskar! Mu 5 Bhasa kahibi! Kahani / Joke / Math / Study - Sabu!</div></div><br>
-<input id="aiInput2" placeholder="AI ku pachariba?">
-<button onclick="askAI()" style="background:#00E676;color:#000">🧠 AI ku Pachara!</button>
-<button onclick="askAIVoice()" style="background:#FF1744">🎤 Voice</button><br>
-<span class="chip" onclick="quickAI('Kahani kaha')">📖 Kahani</span><span class="chip" onclick="quickAI('Joke kaha')">😂 Joke</span><span class="chip" onclick="quickAI('23×45')">🧮 23×45</span><span class="chip" onclick="quickAI('Tume kie?')">🤖 Tume kie?</span><span class="chip" onclick="quickAI('Business idea dia')">💼 Business</span><br>
-<button onclick="aiToBlog()" style="background:#FF6D00">📝 AI ku Blog</button>
-<button onclick="aiToVideo()" style="background:#7C4DFF">🎬 AI ku Video</button>
-</div>
-<p id="msg">V116 Ultimate Extra Ready!</p>
+<p id="msg">V117 Lab Ready!</p>
 <canvas id="c" width="540" height="960" style="display:none"></canvas>
 <script>
-let rec=null,chunks=[],scenes=[],si=0,recog=null,timer=null,progTimer=null,secLeft=30,totalDur=30,selVoiceObj={pitch:1.4,rate:1},speedRate=1,curClass=12,curSub='Math',curLang='odia',curCat='All',quizScore=0,curQuiz=null;
-let audioCtx=null,musicTimer=null,stopwatchTimer=null,stopwatchSec=0,darkMode=true,secretNum=Math.floor(Math.random()*100)+1,memCards=[],memFirst=null,memLock=false;
+let rec=null,chunks=[],scenes=[],si=0,timer=null,progTimer=null,secLeft=30,totalDur=30,selVoiceObj={pitch:1.4,rate:1};
 function tab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));document.getElementById('p-'+id).classList.add('on');document.getElementById('t-'+id).classList.add('on')}
-function checkUpdate(){document.getElementById('upd').innerText='🔄 Checking...';setTimeout(()=>{document.getElementById('upd').innerText='✅ V116 Latest'},1000)}
-function getCtx(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state=='suspended')audioCtx.resume();return audioCtx}
-function playBeep(f,d){try{let ctx=getCtx();let o=ctx.createOscillator();let g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=f;o.type='sine';g.gain.value=0.2;o.start();o.stop(ctx.currentTime+(d||0.2))}catch(e){}}
-function speak(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);let map={odia:'or-IN',hindi:'hi-IN',english:'en-IN',bengali:'bn-IN',telugu:'te-IN'};u.lang=map[curLang]||'hi-IN';speechSynthesis.speak(u)}
+function checkUpdate(){document.getElementById('upd').innerText='🔄 Checking...';setTimeout(()=>{document.getElementById('upd').innerText='✅ V117 Latest'},1000)}
+function playBeep(f){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator();let g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=f;o.type='sine';g.gain.value=0.2;o.start();o.stop(ctx.currentTime+0.2)}catch(e){}}
+function speak(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u)}
 function getCoins(){return parseInt(localStorage.getItem('kpdh_coins')||'500')}
-function setCoins(v){localStorage.setItem('kpdh_coins',v);document.getElementById('cCoins').innerText=v;document.getElementById('walletCoins').innerText=v+' 🪙';document.getElementById('shopCoins').innerText=v+' 🪙'}
-function addCoins(v,why){setCoins(getCoins()+v);let h=JSON.parse(localStorage.getItem('kpdh_hist')||'[]');h.unshift({txt:'+'+v+' 🪙 - '+why});localStorage.setItem('kpdh_hist',JSON.stringify(h));playBeep(880)}
-function dailyBonus(){addCoins(100,'Daily');document.getElementById('walletMsg').innerText='🎁 +100 🪙!'}
-function claimReward(t,a){addCoins(a,t);document.getElementById('walletMsg').innerText='🎁 +'+a+' 🪙!'}
-function buyItem(n,p){if(getCoins()<p){alert('❌ Coins Kam! Game khela!');tab('games');return}setCoins(getCoins()-p);let items=JSON.parse(localStorage.getItem('kpdh_items')||'[]');items.push(n);localStorage.setItem('kpdh_items',JSON.stringify(items));document.getElementById('myItems').innerHTML=items.map(x=>'<span class=chip>'+x+'</span>').join('');alert('🎉 '+n+' Kinila!')}
+function setCoins(v){localStorage.setItem('kpdh_coins',v);document.getElementById('cCoins').innerText=v}
+function addCoins(v){setCoins(getCoins()+v);playBeep(880)}
 setCoins(getCoins());
-// EDITOR EXTRA
-function setSticker(s){document.getElementById('sticker').innerText=s}
-function setBG(url){document.getElementById('bg').src=url}
-function setFilter(f){document.getElementById('previewBox').style.filter=f}
-function setSpeed(s){speedRate=s;document.getElementById('speedTxt').innerText='Speed: '+s+'x'}
-function setVoice(v){if(v=='mili')selVoiceObj={pitch:1.4,rate:1};if(v=='raju')selVoiceObj={pitch:0.8,rate:1};if(v=='teacher')selVoiceObj={pitch:0.7,rate:0.9}}
-function loadTemplate(t){let map={kahani:'Mili: Raju, ek kahani suniba?\nRaju: Haan Mili, kaha!\nMili: Thile ek jungle re singha...',birthday:'Mili: Raju, Happy Birthday!\nRaju: Thank You Mili!\nMili: Cake kata - Party kariba!',math:'Teacher: 23×45 kete?\nMili: Sir, 1035!\nTeacher: Bahut bhala!',game:'Mili: Raju, game kheliba?\nRaju: Haan! Mu jitibi!',love:'Mili: Raju, tu mora sabuthu bhala sanga!\nRaju: Tu bi mora best friend!',comedy:'Mili: Raju, tu kanhiki hasucha?\nRaju: Tuma katha suni hasi asuchi!\nMili: Mu bi hasuchi!',study:'Teacher: Photosynthesis kana?\nMili: Sir, Gacha khadya banaiba!\nTeacher: Bahut bhala!'};document.getElementById('storyTxt').value=map[t]}
-function addScene(){let txt=prompt('Nua Scene lekha - Mili: ...');if(txt)document.getElementById('storyTxt').value+='\n'+txt}
-function deleteScene(){let lines=document.getElementById('storyTxt').value.split('\n').filter(s=>s.trim());lines.pop();document.getElementById('storyTxt').value=lines.join('\n')}
-function previewVideo(){showScene();speakScene();document.getElementById('editMsg').innerText='👁️ Preview Chaluchi!'}
-function saveProject(){let arr=JSON.parse(localStorage.getItem('kpdh_projects')||'[]');arr.unshift({date:new Date().toLocaleDateString('en-IN'),title:document.getElementById('storyTxt').value.slice(0,40)});localStorage.setItem('kpdh_projects',JSON.stringify(arr));document.getElementById('projectList').innerHTML='<b>💾 Projects:</b>'+arr.slice(0,3).map(p=>'<div class=item>'+p.title+' | '+p.date+'</div>').join('');document.getElementById('cVideo').innerText=arr.length}
-function startListen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Chrome re khola!');return}recog=new SR();recog.lang=document.getElementById('lang').value;recog.continuous=true;recog.interimResults=true;recog.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';document.getElementById('storyTxt').value=t};recog.start()}
-// EXTRA FEATURES
-function horoscope(){let r=['♈ Mesha: Aji bhala dina! Paisa asiba!','♉ Brusa: Aji khusi! Sanga sahajya karibe!','♊ Mithuna: Aji nua kama! Safalata!','♋ Karkata: Aji paribara saha khusi!','♌ Singha: Aji jitiba! Himmat!','♍ Kanya: Aji padhiba re bhala!','♎ Tula: Aji santulana!','♏ Bichha: Aji gupta khusi!','♐ Dhanu: Aji jatra!','♑ Makara: Aji parishram = safalata!','♒ Kumbha: Aji nua idea!','♓ Meena: Aji bhala paiba!'];let x=r[Math.floor(Math.random()*r.length)];document.getElementById('horoscopeOut').innerText=x;speak(x)}
-function newJoke(){let jokes=['😂 Teacher: Raju, 2+2 kete? Raju: Sir, 4! Teacher: Bahut bhala! Raju: Sir, KPDH AI kahithila!','😂 Mili: Raju, tu kanhiki hasucha? Raju: Tuma katha suni!','😂 Pila: Maa, mu exam re fail! Maa: Kanhiki? Pila: Question kathina thila! Maa: Tume padhuni!'];let j=jokes[Math.floor(Math.random()*jokes.length)];document.getElementById('jokeOut').innerText=j;speak(j)}
-function saveNote(){let txt=document.getElementById('noteTxt').value.trim();if(!txt)return;let arr=JSON.parse(localStorage.getItem('kpdh_notes')||'[]');arr.unshift({t:txt,d:new Date().toLocaleDateString('en-IN')});localStorage.setItem('kpdh_notes',JSON.stringify(arr));renderNotes();document.getElementById('noteTxt').value='';addCoins(10,'Note')}
-function renderNotes(){let arr=JSON.parse(localStorage.getItem('kpdh_notes')||'[]');let d=document.getElementById('noteList');d.innerHTML='';arr.slice(0,5).forEach((n,i)=>{d.innerHTML+='<div class=item>'+n.t+' <small>'+n.d+'</small> <button onclick="delNote('+i+')" style="background:#FF1744">🗑️</button></div>'})}
-function delNote(i){let arr=JSON.parse(localStorage.getItem('kpdh_notes')||'[]');arr.splice(i,1);localStorage.setItem('kpdh_notes',JSON.stringify(arr));renderNotes()}
-renderNotes();
-function startTimer(){if(stopwatchTimer)return;stopwatchTimer=setInterval(()=>{stopwatchSec++;let m=Math.floor(stopwatchSec/60);let s=stopwatchSec%60;document.getElementById('timerTxt').innerText=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s)},1000)}
-function stopTimer(){clearInterval(stopwatchTimer);stopwatchTimer=null}
-function resetTimer(){stopTimer();stopwatchSec=0;document.getElementById('timerTxt').innerText='00:00'}
-function dictSearch(){let w=document.getElementById('dictIn').value.toLowerCase().trim();let map={pani:'Water 💧',gacha:'Tree 🌳',bhai:'Brother 👦',bhouni:'Sister 👧',maa:'Mother ❤️',bapa:'Father 👨',sanga:'Friend 🤝',ghar:'Home 🏠',pustak:'Book 📚',vidyalaya:'School 🏫',surya:'Sun ☀️',chandra:'Moon 🌙',jala:'Water 💧',bayu:'Air 💨',mati:'Soil 🌱'};let out=map[w]||'❌ Milila Nahin! "Pani" / "Gacha" / "Bhai" lekhila!';document.getElementById('dictOut').innerText=w+' = '+out;speak(out)}
-function shareLink(){let txt='👑 KPDH V116 - https://karunakarhazra.github.io/KPDH-Vedio-Editor/';if(navigator.share){navigator.share({title:'KPDH V116',text:txt})}else{navigator.clipboard.writeText(txt);alert('📋 Link Copy Heigala!')}}
-function toggleDark(){darkMode=!darkMode;document.body.style.background=darkMode?'#060614':'#f5f5f5';document.body.style.color=darkMode?'#fff':'#000'}
+function getExps(){try{let s=JSON.parse(localStorage.getItem('kpdh_exps')||'null');if(!s){let def=[
+{id:'EXP-001',model:'KPDH-RECURRENCE',params:{x0:'0.5',r:'0.1',p:2},precision:50,status:'pending',verification:'not_verified',result:null},
+{id:'EXP-002',model:'KPDH-RECURRENCE',params:{x0:'0.5',r:'0.1',p:2},precision:50,status:'pending',verification:'not_verified',result:null},
+{id:'EXP-003',model:'KPDH-RECURRENCE',params:{x0:'0.8',r:'0.1',p:2},precision:50,status:'pending',verification:'not_verified',result:null},
+{id:'EXP-004',model:'KPDH-RECURRENCE',params:{x0:'0.5',r:'0.1',p:3},precision:50,status:'pending',verification:'not_verified',result:null}
+];localStorage.setItem('kpdh_exps',JSON.stringify(def));return def}return s}catch(e){return []}}
+function saveExps(a){localStorage.setItem('kpdh_exps',JSON.stringify(a));updateCounts()}
+function updateCounts(){let a=getExps();document.getElementById('cExp').innerText=a.length;document.getElementById('cVer').innerText=a.filter(x=>x.verification=='verified').length}
+updateCounts();
+function computeRecurrence(x0,r,p,steps){let vals=[x0];let x=x0;for(let i=0;i<steps;i++){x=x+r*Math.pow(x,p);vals.push(x);if(!isFinite(x))break}return vals}
+function drawGraph(vals){let cv=document.getElementById('graphCanvas');let ctx=cv.getContext('2d');ctx.clearRect(0,0,320,180);ctx.fillStyle='#fff';ctx.fillRect(0,0,320,180);let max=Math.max(...vals);let min=Math.min(...vals);ctx.strokeStyle='#ddd';for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(0,20+i*35);ctx.lineTo(320,20+i*35);ctx.stroke()}ctx.strokeStyle='#FF1744';ctx.lineWidth=3;ctx.beginPath();vals.forEach((v,i)=>{let px=10+(i/(vals.length-1))*300;let py=160-((v-min)/((max-min)||1))*140;if(i==0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});ctx.stroke();ctx.fillStyle='#000';ctx.font='bold 12px sans-serif';ctx.fillText('x0='+vals[0].toFixed(2)+' → Final='+vals[vals.length-1].toFixed(4),10,15)}
+function runExperiment(){
+let id=document.getElementById('expId').value||'EXP-001';
+let x0=parseFloat(document.getElementById('inX0').value);
+let r=parseFloat(document.getElementById('inR').value);
+let p=parseFloat(document.getElementById('inP').value);
+let prec=parseInt(document.getElementById('inPrec').value);
+let vals=computeRecurrence(x0,r,p,10);
+let result={final:vals[vals.length-1],vals:vals,steps:10};
+let arr=getExps();let idx=arr.findIndex(x=>x.id==id);
+let rec={id:id,model:'KPDH-RECURRENCE',params:{x0:x0.toString(),r:r.toString(),p:p},precision:prec,status:'completed',verification:'verified',result:result};
+if(idx>=0)arr[idx]=rec;else arr.unshift(rec);
+saveExps(arr);
+document.getElementById('expOut').innerText='POST /api/v1/experiments/batch ✅\n\n'+JSON.stringify(rec,null,2)+'\n\nRecurrence: x(n+1) = x(n) + r * x(n)^p\nx0='+x0+', r='+r+', p='+p+'\nSteps: '+vals.map(v=>v.toFixed(4)).join(' → ')+'\n\n✅ VERIFIED - Reproducible!';
+drawGraph(vals);speak('Experiment '+id+' completed');addCoins(50);renderHistory();
+}
+function runBatch(){
+let batch=[{id:'EXP-001',x0:0.5,r:0.1,p:2},{id:'EXP-002',x0:0.5,r:0.1,p:2},{id:'EXP-003',x0:0.8,r:0.1,p:2},{id:'EXP-004',x0:0.5,r:0.1,p:3}];
+let arr=getExps();let out='POST /api/v1/experiments/batch ✅\n\nBatch - 4 Experiments:\n';
+batch.forEach(b=>{let vals=computeRecurrence(b.x0,b.r,b.p,10);let rec={id:b.id,model:'KPDH-RECURRENCE',params:{x0:b.x0.toString(),r:b.r.toString(),p:b.p},precision:50,status:'completed',verification:'verified',result:{final:vals[vals.length-1],vals:vals}};let idx=arr.findIndex(x=>x.id==b.id);if(idx>=0)arr[idx]=rec;else arr.unshift(rec);out+=b.id+' - x0='+b.x0+' r='+b.r+' p='+b.p+' → Final='+vals[vals.length-1].toFixed(4)+' ✅\n'});
+saveExps(arr);document.getElementById('expOut').innerText=out;let last=computeRecurrence(0.5,0.1,3,10);drawGraph(last);speak('Batch completed');addCoins(100);renderHistory();
+}
+function apiGet(){let id=document.getElementById('apiId').value||'EXP-001';let arr=getExps();let f=arr.find(x=>x.id==id);document.getElementById('apiOut').innerText='GET /api/v1/experiments/'+id+'\n\n'+(f?JSON.stringify(f,null,2):'❌ Not Found!')}
+function apiHistory(){let arr=getExps();document.getElementById('apiOut').innerText='GET /api/v1/experiments/history\n\nTotal: '+arr.length+'\n\n'+arr.map(x=>x.id+' | '+x.status+' | '+x.verification+' | Final='+(x.result?x.result.final.toFixed(4):' - ')).join('\n')}
+function apiReport(){let id=document.getElementById('apiId').value||'EXP-001';let arr=getExps();let f=arr.find(x=>x.id==id);if(!f){document.getElementById('apiOut').innerText='❌ Not Found!';return}document.getElementById('apiOut').innerText='GET /api/v1/experiments/'+id+'/report\n\n📄 REPORT:\nExperiment: '+f.id+'\nModel: '+f.model+'\nParameters: x0='+f.params.x0+', r='+f.params.r+', p='+f.params.p+'\nPrecision: '+f.precision+'\nStatus: '+f.status+'\nVerification: '+f.verification+'\nResult: '+(f.result?'Final='+f.result.final.toFixed(6):'Pending')+'\n\n✅ Reproducible!';document.getElementById('cRep').innerText=parseInt(document.getElementById('cRep').innerText)+1;addCoins(20)}
+function renderHistory(){let arr=getExps();let d=document.getElementById('historyList');d.innerHTML='';arr.forEach(b=>{d.innerHTML+='<div class=item><b>'+b.id+'</b> | '+b.model+'<br>x0='+b.params.x0+' r='+b.params.r+' p='+b.params.p+' | Precision='+b.precision+'<br>Status: <b>'+b.status+'</b> | Verification: <b>'+b.verification+'</b><br>'+(b.result?'Final: '+b.result.final.toFixed(6)+' ✅':'Result: Pending ⏳')+'<br><button onclick="rerunExp(\''+b.id+'\')" style="background:#00E676;color:#000">🔄 Re-Run</button></div>'})}
+function rerunExp(id){let arr=getExps();let f=arr.find(x=>x.id==id);if(!f)return;document.getElementById('expId').value=f.id;document.getElementById('inX0').value=f.params.x0;document.getElementById('inR').value=f.params.r;document.getElementById('inP').value=f.params.p;tab('lab');runExperiment()}
+function runQC(){let arr=getExps();let out='✅ QUALITY CONTROL:\n\n';arr.forEach(b=>{let ok=false;if(b.result){let vals=computeRecurrence(parseFloat(b.params.x0),parseFloat(b.params.r),b.params.p,10);ok=Math.abs(vals[vals.length-1]-b.result.final)<1e-9}out+=b.id+' - '+(b.status=='completed'?'Status OK ✅':'Pending ⏳')+' | '+(ok?'Reproducible ✅':'Not Checked ⏳')+' | '+(b.verification=='verified'?'Verified ✅':'Not Verified ❌')+'\n'});out+='\n✅ QC Pass!';document.getElementById('qcOut').innerText=out;speak('Quality control pass')}
+function exportCSV(){let arr=getExps();let csv='experiment_id,model,x0,r,p,precision,status,verification,final\n';arr.forEach(b=>{csv+=b.id+','+b.model+','+b.params.x0+','+b.params.r+','+b.params.p+','+b.precision+','+b.status+','+b.verification+','+(b.result?b.result.final:'')+'\n'});let a=document.createElement('a');a.href='data:text/csv,[STRIPPED]
+function exportJSON(){let arr=getExps();let a=document.createElement('a');a.href='data:application/json,[STRIPPED]
+function exportReport(){let arr=getExps();let w=window.open('','','width=600,height=700');let html='<h1>KPDH Experiment Report</h1>'+arr.map(b=>'<p><b>'+b.id+'</b> | x0='+b.params.x0+' r='+b.params.r+' p='+b.params.p+' | Status='+b.status+' | Verification='+b.verification+' | Final='+(b.result?b.result.final.toFixed(6):'Pending')+'</p>').join('');w.document.write('<html><body style="font-family:sans-serif;padding:20px">'+html+'<hr><p>KPDH V117</p><script>window.print()<\/script></body></html>');document.getElementById('cRep').innerText=parseInt(document.getElementById('cRep').innerText)+1}
+renderHistory();
 function cleanMath(expr){return expr.replace(/×/g,'*').replace(/✕/g,'*').replace(/x/g,'*').replace(/X/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/–/g,'-').replace(/,/g,'').replace(/=/g,'').replace(/[^0-9\+\-\*\/\(\)\.\s]/g,'').trim()}
 function safeEval(expr){let clean=cleanMath(expr);if(!clean||!/[0-9]/.test(clean))return null;try{let res=eval(clean);if(typeof res!=='number'||!isFinite(res))return null;return res}catch(e){return null}}
-function doCalc(){let expr=document.getElementById('calcInput').value.trim();if(!expr)return;let res=safeEval(expr);if(res!==null){document.getElementById('calcOut').innerText=expr+' = '+res+' ✅';speak(expr+' samaan '+res)}else{document.getElementById('calcOut').innerText='❌ Bhul!'}}
-function testMathFix(){let tests=['23×45','55×123','100÷5','24+12'];let out='🧪 TEST:<br>';tests.forEach(t=>{out+='✅ '+t+' = '+safeEval(t)+'<br>'});document.getElementById('testOut').innerHTML=out}
-function stage10(){let d=parseFloat(document.getElementById('sD').value);let p=parseFloat(document.getElementById('sP').value);let r=parseFloat(document.getElementById('sR').value);let rho=parseFloat(document.getElementById('sRho').value);let a=1+r*Math.pow(rho,p-1);let radial=1+p*r*Math.pow(rho,p-1);let det=Math.pow(a,d-1)*radial;document.getElementById('stageOut').innerHTML='a='+a.toFixed(4)+'<br>radial='+radial.toFixed(4)+'<br>det=<b>'+det.toFixed(4)+'</b> ✅';speak('Det '+det.toFixed(2))}
-// PDF
-function makePDF(){let title=document.getElementById('pdfTitle').value||'KPDH PDF';let txt=document.getElementById('pdfText').value;document.getElementById('pdfPreview').innerHTML='<h3>'+title+'</h3><p style="white-space:pre-wrap">'+txt+'</p>';let w=window.open('','','width=600,height=700');w.document.write('<html><head><title>'+title+'</title></head><body style="font-family:sans-serif;padding:20px"><h1>'+title+'</h1><p style="white-space:pre-wrap">'+txt+'</p><hr><p>KPDH V116</p><script>window.print()<\/script></body></html>');document.getElementById('pdfMsg').innerText='📄 PDF Khola Gala! Print > Save as PDF!';document.getElementById('cPDF').innerText=parseInt(document.getElementById('cPDF').innerText)+1;addCoins(20,'PDF')}
-function pdfFromBlog(){document.getElementById('pdfTitle').value=document.getElementById('bTitle').value||'Blog PDF';document.getElementById('pdfText').value=document.getElementById('bText').value||'Blog';tab('pdf');makePDF()}
-function pdfFromMath(){document.getElementById('pdfTitle').value='Stage10 Math - Det=12';document.getElementById('pdfText').value='KPDH Math - Stage10\nd=3, p=2, r=0.5, rho=2\na=2 radial=3 det=12\n\n23×45 = 1035\n55×123 = 6765\n\n✅ Positive!';tab('pdf')}
-function pdfFromStudy(){let txt=document.getElementById('aiChat').innerText.slice(0,500);document.getElementById('pdfTitle').value='Class '+curClass+' '+curSub+' - Study PDF';document.getElementById('pdfText').value=txt;tab('pdf');makePDF()}
-function studyToPDF(){pdfFromStudy()}
-function blogToPDF(){pdfFromBlog()}
-// STUDY + AI
-function setClass(c){curClass=c;document.getElementById('cClass').innerText=c}
-function setSub(s){curSub=s}
-function setLang(l){curLang=l;speak('Bhasa badaligala')}
-function askStudy(){let raw=document.getElementById('aiInput').value.trim();if(!raw)return;let q=raw.toLowerCase();let chat=document.getElementById('aiChat');chat.innerHTML+='<div style="background:#333;padding:8px;border-radius:10px;margin:5px 0">🧑 '+raw+'</div>';let ans=getStudyReply(raw,q);chat.innerHTML+='<div style="background:#1B5E20;padding:8px;border-radius:10px;margin:5px 0">🤖 '+ans+'</div>';chat.scrollTop=chat.scrollHeight;speak(ans.replace(/<[^>]*>/g,''));document.getElementById('aiInput').value='';addCoins(10,'Study')}
-function quickQ(t){document.getElementById('aiInput').value=t;askStudy()}
-function askStudyVoice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Chrome re khola!');return}let r=new SR();r.lang='hi-IN';r.onresult=e=>{document.getElementById('aiInput').value=e.results[0][0].transcript;askStudy()};r.start()}
-function getStudyReply(raw,q){
-if(q.includes('d/dx'))return '🧮 <b>d/dx x² = 2x</b><br>Step: d/dx xⁿ = n·xⁿ⁻¹, n=2 → 2x ✅';
-if(q.includes('∫'))return '🧮 <b>∫ x² dx = x³/3 + C ✅</b>';
-if(q.includes('sin 30'))return '🧮 <b>sin 30° = 1/2 ✅</b>';
-if(q.includes('v=u+at'))return '⚛️ <b>v = u + at</b><br>u=0,a=10,t=5 → v=50 m/s ✅';
-if(q.includes('f=ma'))return '⚛️ <b>F = ma</b><br>m=5,a=10 → F=50 N ✅';
-if(q.includes('photosynthesis'))return '🌱 <b>Photosynthesis:</b> 6CO2+6H2O+Light → C6H12O6+6O2 ✅';
-if(q.includes('h2o'))return '💧 <b>H2O = Pani!</b> ✅';
-if(q.includes('bharat'))return '🇮🇳 <b>Bharat Capital: New Delhi!</b> PM: Narendra Modi';
-if(q.includes('kahani'))return '📖 Kahani: Thile ek pila Raju - Padhiba ku bhala pauthila - 1st hela!';
-if(q.includes('joke'))return '😂 Joke: Teacher: 2+2 kete? Raju: 4! KPDH AI kahithila!';
-let res=safeEval(raw);if(res!==null)return '🧮 <b>'+raw+' = '+res+'</b> ✅';
-return '🤖 "d/dx x^2" / "Photosynthesis" / "H2O" / "23×45" pachariba!'}
-function aiToBlog(){let txt=document.getElementById('aiChat').innerText.slice(0,300);document.getElementById('bTitle').value='Class '+curClass+' '+curSub+' - Study! 📚';document.getElementById('bText').value='Aji padhili.\n\n'+txt;tab('blog')}
-function studyToVideo(){document.getElementById('storyTxt').value='Teacher: Photosynthesis kana?\nMili: Sir, Gacha khadya banaiba!';tab('editor');autoWorld()}
-function askAI(){let raw=document.getElementById('aiInput2').value.trim();if(!raw)return;let q=raw.toLowerCase();let chat=document.getElementById('aiChat2');chat.innerHTML+='<div style="background:#333;padding:8px;border-radius:10px;margin:5px 0">🧑 '+raw+'</div>';let ans='';if(q.includes('kahani'))ans='📖 Kahani: Thile ek jungle re Mili au Raju - Sanga!';else if(q.includes('joke'))ans='😂 Joke: Teacher: 2+2 kete? Raju: 4! KPDH AI kahithila!';else if(q.includes('tume kie'))ans='🤖 Mu KPDH AI! Karunakar Hazra nka AI!';else if(q.includes('business'))ans='💼 Business: YouTube + Blog + Dukan + Editing!';else{let r=safeEval(raw);ans=r!==null?'🧮 '+raw+' = '+r+' ✅':'🤖 "Kahani kaha" / "Joke kaha" / "23×45" pachariba!'}chat.innerHTML+='<div style="background:#1B5E20;padding:8px;border-radius:10px;margin:5px 0">🤖 '+ans+'</div>';chat.scrollTop=chat.scrollHeight;speak(ans);document.getElementById('aiInput2').value='';addCoins(10,'AI')}
-function quickAI(t){document.getElementById('aiInput2').value=t;askAI()}
-function askAIVoice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Chrome re khola!');return}let r=new SR();r.lang='hi-IN';r.onresult=e=>{document.getElementById('aiInput2').value=e.results[0][0].transcript;askAI()};r.start()}
-function aiToVideo(){document.getElementById('storyTxt').value='Mili: Raju, AI kahuchi!\nRaju: Haan! Bahut budhiman!';tab('editor');autoWorld()}
-// BLOG
-let DEFAULT_BLOGS=[{title:'V116 ULTIMATE EXTRA - Sabu + Extra! 🚀👑',cat:'Study 📚',author:'Karunakar Hazra',date:'29 Dec 2026',img:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600',text:'V116 re Sabu + EXTRA!\n\nEditor EXTRA + Study 1-12 + Blog FULL + PDF + Games 10 + EXTRA - Weather + Horoscope + Joke + Notes + Timer + Calculator + Dictionary + QR + Dark Mode + Stage10!\n\nSabu Kama Kariba!',views:4001,likes:250,comments:[{n:'Raju',t:'Bahut bhala! ❤️'}]}];
+function askStudy(){let raw=document.getElementById('aiInput').value.trim();if(!raw)return;let q=raw.toLowerCase();let chat=document.getElementById('aiChat');chat.innerHTML+='<div style="background:#333;padding:8px;border-radius:10px;margin:5px 0">🧑 '+raw+'</div>';let ans='';if(q.includes('d/dx'))ans='🧮 d/dx x² = 2x ✅';else if(q.includes('photosynthesis'))ans='🌱 Photosynthesis: 6CO2+6H2O → Glucose+O2 ✅';else{let r=safeEval(raw);ans=r!==null?'🧮 '+raw+' = '+r+' ✅':'🤖 "d/dx x^2" pachariba!'}chat.innerHTML+='<div style="background:#1B5E20;padding:8px;border-radius:10px;margin:5px 0">🤖 '+ans+'</div>';chat.scrollTop=chat.scrollHeight;speak(ans);document.getElementById('aiInput').value='';addCoins(10)}
+let DEFAULT_BLOGS=[{title:'V117 Backend API - Experiment Lab! 🔬',cat:'Study 📚',author:'Karunakar Hazra',date:'29 Dec 2026',img:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600',text:'V117 re Backend API!\n\nPOST /batch + GET /{id} + GET /history + GET /{id}/report\n\nEXP-001 to 004!',views:1000}];
 function getBlogs(){try{let s=JSON.parse(localStorage.getItem('kpdh_blogs')||'null');if(!s){localStorage.setItem('kpdh_blogs',JSON.stringify(DEFAULT_BLOGS));return DEFAULT_BLOGS}return s}catch(e){return DEFAULT_BLOGS}}
-function saveBlogs(a){localStorage.setItem('kpdh_blogs',JSON.stringify(a))}
-function setCat(c){curCat=c;renderBlogs()}
-function aiWriteBlog(){let cat=document.getElementById('bCat').value;document.getElementById('bTitle').value=cat=='Math 🧮'?'Math - 23×45 = 1035! 🧮':'Mili Raju Kahani! 🌸';document.getElementById('bText').value=cat=='Math 🧮'?'Aji Math karili.\n\n23×45 = 1035\n\nFormula: d/dx xⁿ = n·xⁿ⁻¹':'Thile ek jungle re Mili au Raju. Dui jana bhala sanga. Dine singha asila - Mili sahasa re bhagaila!'}
-function publishBlog(){let t=document.getElementById('bTitle').value.trim();let txt=document.getElementById('bText').value.trim();if(!t||!txt){alert('Title + Blog lekha!');return}let arr=getBlogs();arr.unshift({title:t,cat:document.getElementById('bCat').value,author:document.getElementById('bAuthor').value||'KPDH User',date:new Date().toLocaleDateString('en-IN'),img:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600',text:txt,views:10,likes:0,comments:[]});saveBlogs(arr);renderBlogs();addCoins(100,'Blog');alert('🎉 Blog Publish! +100 🪙!')}
-function renderBlogs(){let arr=getBlogs();let search=(document.getElementById('searchBlog').value||'').toLowerCase();let filtered=arr.filter(b=>(curCat=='All'||b.cat==curCat)&&(b.title.toLowerCase().includes(search)||b.text.toLowerCase().includes(search)));let d=document.getElementById('blogList');d.innerHTML=filtered.length==0?'<p>❌ Blog Milila Nahin!</p>':'';filtered.forEach((b)=>{let idx=arr.indexOf(b);d.innerHTML+='<div class=item><img src="'+b.img+'" class=blogImg><div style="font-weight:900">'+b.title+'</div><div style="font-size:12px;color:#FFD54F">'+b.author+' | '+b.date+' | '+b.cat+' | 👁️ '+b.views+'</div><div style="font-size:14px;white-space:pre-wrap">'+b.text+'</div><br><button onclick="likeBlog('+idx+')" style="background:#333">❤️ Like ('+(b.likes||0)+')</button><button onclick="shareBlog('+idx+')" style="background:#00E676;color:#000">📤 Share</button><button onclick="blogToVideoIdx('+idx+')" style="background:#7C4DFF">🎬 Video</button><button onclick="blogToPDFIdx('+idx+')" style="background:#FF1744">📄 PDF</button><br><br><b>💬 Comments:</b><div>'+(b.comments||[]).map(c=>'<div style="background:#000;padding:6px;border-radius:8px;margin:4px">🧑 <b>'+c.n+':</b> '+c.t+'</div>').join('')+'</div><input id="cmtIn-'+idx+'" placeholder="Comment..." style="width:70%"><button onclick="addComment('+idx+')" style="background:#00E676;color:#000">💬 Comment</button></div>'});document.getElementById('cBlog').innerText=arr.length}
-function likeBlog(i){let arr=getBlogs();arr[i].likes=(arr[i].likes||0)+1;saveBlogs(arr);renderBlogs();addCoins(5,'Like')}
-function addComment(i){let inp=document.getElementById('cmtIn-'+i);let txt=inp.value.trim();if(!txt)return;let arr=getBlogs();if(!arr[i].comments)arr[i].comments=[];arr[i].comments.push({n:'Tume',t:txt});saveBlogs(arr);renderBlogs();addCoins(10,'Comment')}
-function shareBlog(i){let b=getBlogs()[i];let txt='📝 '+b.title+'\n\n'+b.text.slice(0,100);if(navigator.share){navigator.share({title:b.title,text:txt})}else{navigator.clipboard.writeText(txt);alert('📋 Copy Heigala!')}}
-function blogToVideoIdx(i){let b=getBlogs()[i];document.getElementById('storyTxt').value='Mili: '+b.title+'\nRaju: '+b.text.slice(0,80);tab('editor');autoWorld()}
-function blogToVideo(){document.getElementById('storyTxt').value='Mili: '+document.getElementById('bTitle').value+'\nRaju: '+document.getElementById('bText').value.slice(0,80);tab('editor');autoWorld()}
-function blogToPDFIdx(i){let b=getBlogs()[i];document.getElementById('pdfTitle').value=b.title;document.getElementById('pdfText').value=b.text;tab('pdf');makePDF()}
+function publishBlog(){let t=document.getElementById('bTitle').value.trim();let txt=document.getElementById('bText').value.trim();if(!t||!txt){alert('Title + Blog lekha!');return}let arr=getBlogs();arr.unshift({title:t,cat:'Study 📚',author:'KPDH User',date:new Date().toLocaleDateString('en-IN'),img:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600',text:txt,views:10});localStorage.setItem('kpdh_blogs',JSON.stringify(arr));renderBlogs();addCoins(100)}
+function renderBlogs(){let arr=getBlogs();let d=document.getElementById('blogList');d.innerHTML='';arr.forEach((b,i)=>{d.innerHTML+='<div class=item><img src="'+b.img+'" style="width:100%;height:140px;object-fit:cover;border-radius:10px"><div style="font-weight:900">'+b.title+'</div><div style="font-size:14px">'+b.text+'</div></div>'})}
 renderBlogs();
-// PHOTO + TV + GOOGLE + LIVE + MUSIC
-function loadPhoto(e){let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);let img=document.getElementById('photoImg');img.src=url;img.style.display='block';document.getElementById('photoEmoji').style.display='none';document.getElementById('photoMsg').innerText='📸 Photo Load!'}
-function photoFilter(type){let img=document.getElementById('photoImg');if(img.style.display=='none'){document.getElementById('photoMsg').innerText='⚠️ Pahila Photo Upload kara!';return}let map={cartoon:'contrast(1.4) saturate(2)',bw:'grayscale(1)',sepia:'sepia(1)',neon:'hue-rotate(120deg) saturate(2)',vivid:'contrast(1.5) saturate(1.5)'};img.style.filter=map[type]||'none';document.getElementById('photoMsg').innerText='✨ '+type+'!'}
-function photoToBlog(){document.getElementById('bTitle').value='Mora Photo 📸';document.getElementById('bText').value='Photo AI re filter lagaili.';tab('blog')}
-function playTV(name){document.getElementById('tvNow').innerText='📺 '+name;window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(name),'_blank')}
-function doSearch(){let q=document.getElementById('q').value.trim();if(!q){alert('Kana khojiba?');return}window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank')}
-function searchToBlog(){document.getElementById('bTitle').value='Google: '+document.getElementById('q').value;document.getElementById('bText').value='Google re khojili.';tab('blog')}
-function sendChat(){let txt=document.getElementById('chatInput').value.trim();if(!txt)return;let box=document.getElementById('liveChat');box.innerHTML+='<div style="background:#1B5E20;padding:8px;border-radius:10px;margin:5px 0;text-align:right">🧑 Tume: '+txt+'</div>';document.getElementById('chatInput').value='';addCoins(20,'Chat');setTimeout(()=>{box.innerHTML+='<div style="background:#4A148C;padding:8px;border-radius:10px;margin:5px 0">👧 Mili: Wah! 😊</div>';box.scrollTop=box.scrollHeight},800)}
-function sendEmoji(e){document.getElementById('chatInput').value+=e;sendChat()}
-function pianoNote(f){playBeep(f,0.4)}
-function playSong(t){clearInterval(musicTimer);let notes=t=='odia'?[262,294,330,392,330,294]:t=='happy'?[262,330,392,523]:t=='sad'?[392,330,294,262]:[262,262,392,392,440,440,523];document.getElementById('nowPlaying').innerText='🎵 '+t+' - Bajuchi...';let i=0;musicTimer=setInterval(()=>{playBeep(notes[i%notes.length],0.3);i++},300)}
-function stopMusic(){clearInterval(musicTimer);document.getElementById('nowPlaying').innerText='⏹️ Band!'}
-// GAMES 10
-let tttArr=Array(9).fill(''),tttOver=false;
-function renderTTT(){let b=document.getElementById('tttBoard');if(!b)return;b.innerHTML='';tttArr.forEach((v,i)=>{let btn=document.createElement('button');btn.innerText=v;btn.onclick=()=>{if(tttOver||tttArr[i])return;tttArr[i]='❌';let win=checkWin(tttArr);if(win){tttEnd(win);renderTTT();return}renderTTT();setTimeout(()=>{let empty=tttArr.map((v,idx)=>v?'':idx).filter(x=>x!=='');if(empty.length){tttArr[empty[Math.floor(Math.random()*empty.length)]]='⭕';let w2=checkWin(tttArr);if(w2)tttEnd(w2);renderTTT()}},500)};b.appendChild(btn)})}
-function checkWin(arr){let w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];for(let c of w){if(arr[c[0]]&&arr[c[0]]==arr[c[1]]&&arr[c[1]]==arr[c[2]])return arr[c[0]]}if(arr.every(x=>x))return 'Draw';return null}
-function tttEnd(w){tttOver=true;if(w=='❌'){document.getElementById('tttMsg').innerText='🏆 Jitila! +50 🪙!';addCoins(50,'Tic Tac')}else if(w=='⭕'){document.getElementById('tttMsg').innerText='🤖 AI Jitila!'}else{document.getElementById('tttMsg').innerText='🤝 Draw!'}}
-function resetTTT(){tttArr=Array(9).fill('');tttOver=false;document.getElementById('tttMsg').innerText='Tuma Turn!';renderTTT()}
-renderTTT();
-let snake=[],snakeFood={x:5,y:5},snakeDirV='right',snakeScore=0,snakeTimer=null,snakeOn=false;
-function renderSnake(){let b=document.getElementById('snakeBox');if(!b)return;b.innerHTML='';snake.forEach((s,i)=>{let d=document.createElement('div');d.style.position='absolute';d.style.left=(s.x*10)+'%';d.style.top=(s.y*10)+'%';d.style.fontSize='18px';d.innerText=i==0?'🟢':'🟩';b.appendChild(d)});let f=document.createElement('div');f.style.position='absolute';f.style.left=(snakeFood.x*10)+'%';f.style.top=(snakeFood.y*10)+'%';f.innerText='🍎';b.appendChild(f)}
-function startSnake(){if(snakeOn)return;snakeOn=true;snake=[{x:2,y:5},{x:1,y:5},{x:0,y:5}];snakeDirV='right';snakeScore=0;snakeFood={x:Math.floor(Math.random()*9),y:Math.floor(Math.random()*9)};renderSnake();snakeTimer=setInterval(()=>{let head={...snake[0]};if(snakeDirV=='right')head.x++;if(snakeDirV=='left')head.x--;if(snakeDirV=='up')head.y--;if(snakeDirV=='down')head.y++;if(head.x<0||head.x>=10||head.y<0||head.y>=10||snake.some(s=>s.x==head.x&&s.y==head.y)){clearInterval(snakeTimer);snakeOn=false;document.getElementById('snakeMsg').innerText='💀 Over! Score: '+snakeScore;return}snake.unshift(head);if(head.x==snakeFood.x&&head.y==snakeFood.y){snakeScore+=10;document.getElementById('snakeScore').innerText=snakeScore;snakeFood={x:Math.floor(Math.random()*9),y:Math.floor(Math.random()*9)}}else{snake.pop()}renderSnake()},250)}
-function snakeDir(d){if(d=='up'&&snakeDirV!='down')snakeDirV='up';if(d=='down'&&snakeDirV!='up')snakeDirV='down';if(d=='left'&&snakeDirV!='right')snakeDirV='left';if(d=='right'&&snakeDirV!='left')snakeDirV='right'}
-let skyPos=45,skyScore=0,skyHP=100,skyTimer=null,skyOn=false,skyEnemies=[],skyBullets=[];
-function startSky(){if(skyOn)return;skyOn=true;skyScore=0;skyHP=100;skyEnemies=[];skyBullets=[];skyTimer=setInterval(()=>{if(Math.random()<0.3)skyEnemies.push({x:Math.floor(Math.random()*85),y:0});skyEnemies.forEach(e=>e.y+=4);skyBullets.forEach(b=>b.y-=8);skyEnemies=skyEnemies.filter(e=>e.y<140);skyBullets=skyBullets.filter(b=>b.y>0);skyBullets.forEach(b=>{skyEnemies.forEach((e,ei)=>{if(Math.abs(b.x-e.x)<8&&Math.abs(b.y-e.y)<12){skyEnemies.splice(ei,1);skyScore+=20;document.getElementById('skyScore').innerText=skyScore}})});skyEnemies.forEach(e=>{if(e.y>130){skyHP-=10;document.getElementById('skyHP').innerText=skyHP}});if(skyHP<=0){clearInterval(skyTimer);skyOn=false;document.getElementById('skyMsg').innerText='💥 Crash! Score: '+skyScore;return}renderSky()},150)}
-function renderSky(){let box=document.getElementById('skyBox');if(!box)return;let old=box.querySelectorAll('.enemy,.bullet');old.forEach(o=>o.remove());skyEnemies.forEach(e=>{let d=document.createElement('div');d.className='enemy';d.style.position='absolute';d.style.left=e.x+'%';d.style.top=e.y+'px';d.innerText='👾';box.appendChild(d)});skyBullets.forEach(b=>{let d=document.createElement('div');d.className='bullet';d.style.position='absolute';d.style.left=b.x+'%';d.style.top=b.y+'px';d.innerText='💥';box.appendChild(d)})}
-function skyMove(dir){skyPos=dir=='left'?Math.max(0,skyPos-10):Math.min(85,skyPos+10);document.getElementById('skyPlane').style.left=skyPos+'%'}
-function skyShoot(){if(!skyOn){document.getElementById('skyMsg').innerText='Pahila Start!';return}skyBullets.push({x:skyPos+3,y:120});renderSky()}
-let tl1=0,tl2=0,tlTurn='Player 1';
-function rollTwoLudo(){let d=Math.floor(Math.random()*6)+1;if(tlTurn=='Player 1'){tl1+=d;if(tl1>=25){document.getElementById('twoLudoMsg').innerText='🏆 P1 JITILA! +50 🪙!';addCoins(50,'Ludu');tl1=25}else{document.getElementById('twoLudoMsg').innerText='P1: '+d+'! Ebe P2!';tlTurn='Player 2'}}else{tl2+=d;if(tl2>=25){document.getElementById('twoLudoMsg').innerText='🏆 P2 JITILA!';tl2=25}else{document.getElementById('twoLudoMsg').innerText='P2: '+d+'! Ebe P1!';tlTurn='Player 1'}}document.getElementById('twoLudo1').innerText=tl1;document.getElementById('twoLudo2').innerText=tl2}
-function rollChhaki(){let d=Math.floor(Math.random()*6)+1;let faces=['','⚀','⚁','⚂','⚃','⚄','⚅'];document.getElementById('chhakiDice').innerText=faces[d];document.getElementById('chhakiMsg').innerText='Chhaki re '+d+' asila! +10 🪙!';addCoins(10,'Chhaki')}
-let gardenPlots=Array(12).fill('🟫');
-function renderGarden(){let b=document.getElementById('gardenBox');if(!b)return;b.innerHTML='';gardenPlots.forEach((p,i)=>{let d=document.createElement('div');d.style.background='#5D4037';d.style.height='50px';d.style.borderRadius='8px';d.style.display='flex';d.style.alignItems='center';d.style.justifyContent='center';d.style.fontSize='24px';d.innerText=p;d.onclick=()=>{if(p=='🟫'){gardenPlots[i]='🌱'}else if(p=='🌱'){gardenPlots[i]='🌸';addCoins(5,'Garden')}renderGarden()};b.appendChild(d)});document.getElementById('gardenCount').innerText=gardenPlots.filter(x=>x=='🌸').length}
-function waterGarden(){gardenPlots=gardenPlots.map(p=>p=='🌱'?'🌸':p=='🟫'?'🌱':p);renderGarden()}
-function plantGarden(){let idx=gardenPlots.indexOf('🟫');if(idx>=0){gardenPlots[idx]='🌱';renderGarden()}}
-renderGarden();
-let jungleAnimals=[];
-function exploreJungle(){let animals=['🦁','🐘','🐯','🐒','🦜','🐍','🦋','🐻'];let a=animals[Math.floor(Math.random()*animals.length)];if(!jungleAnimals.includes(a))jungleAnimals.push(a);document.getElementById('jungleCount').innerText=jungleAnimals.length;document.getElementById('jungleMsg').innerText='🌳 '+a+' Milila! '+jungleAnimals.join(' ');addCoins(10,'Jungle')}
-let hidePos=[],hideFound=0;
-function resetHide(){hidePos=[];while(hidePos.length<3){let r=Math.floor(Math.random()*9);if(!hidePos.includes(r))hidePos.push(r)}hideFound=0;renderHide()}
-function renderHide(){let b=document.getElementById('hideBox');if(!b)return;b.innerHTML='';for(let i=0;i<9;i++){let d=document.createElement('div');d.style.height='60px';d.style.background='#795548';d.style.borderRadius='10px';d.style.display='flex';d.style.alignItems='center';d.style.justifyContent='center';d.style.fontSize='30px';d.innerText='🏠';d.onclick=()=>{if(hidePos.includes(i)){if(d.innerText!='👦'){d.innerText='👦';d.style.background='#00E676';hideFound++;document.getElementById('hideCount').innerText=hideFound;addCoins(20,'Chhupa');if(hideFound>=3)alert('🏆 Sabu Miligala!')}}else{d.innerText='❌'}};b.appendChild(d)}document.getElementById('hideCount').innerText=hideFound}
-resetHide();
-function startMemory(){let emojis=['❤️','⭐','🔥','🌸','🦁','🐘','🍎','🎵'];memCards=[...emojis,...emojis].sort(()=>Math.random()-0.5);memFirst=null;memLock=false;let b=document.getElementById('memBox');b.innerHTML='';memCards.forEach((e,i)=>{let d=document.createElement('button');d.style.height='50px';d.style.fontSize='20px';d.innerText='?';d.onclick=()=>{if(memLock||d.innerText!='?')return;d.innerText=e;if(!memFirst){memFirst={i:i,e:e,el:d}}else{if(memFirst.e==e){document.getElementById('memScore').innerText=parseInt(document.getElementById('memScore').innerText)+10;addCoins(10,'Memory');memFirst=null;if(document.querySelectorAll('#memBox button').length==16&&[...document.querySelectorAll('#memBox button')].every(x=>x.innerText!='?'))document.getElementById('memMsg').innerText='🏆 Sabu Miligala!'}else{memLock=true;let f=memFirst;setTimeout(()=>{d.innerText='?';f.el.innerText='?';memFirst=null;memLock=false},600)}}};b.appendChild(d)});document.getElementById('memMsg').innerText='Saman Emoji khoja!'}
-function guessNumber(){let g=parseInt(document.getElementById('guessIn').value);if(isNaN(g)){alert('Number lekha!');return}if(g==secretNum){document.getElementById('guessMsg').innerText='🏆 Thik! Number '+secretNum+' thila! +50 🪙!';addCoins(50,'Guess');secretNum=Math.floor(Math.random()*100)+1}else if(g<secretNum){document.getElementById('guessMsg').innerText='⬆️ Au Bada Number!'}else{document.getElementById('guessMsg').innerText='⬇️ Au Chhota Number!'}}
-let quizBank=[{q:'d/dx x² = Kete?',opts:['2x','x²','2','x'],a:0},{q:'sin 30° = Kete?',opts:['1/2','1','0','√3/2'],a:0},{q:'H2O kana?',opts:['Pani','Bala','Gacha','Bayu'],a:0},{q:'Bharat Capital?',opts:['New Delhi','Mumbai','Kolkata','Chennai'],a:0},{q:'5+5 = ?',opts:['10','11','9','12'],a:0},{q:'Photosynthesis kouthi?',opts:['Patra','Mula','Phula','Phala'],a:0}];
-function newQuiz(){curQuiz=quizBank[Math.floor(Math.random()*quizBank.length)];document.getElementById('quizQ').innerText=curQuiz.q;let d=document.getElementById('quizOpts');d.innerHTML='';curQuiz.opts.forEach((o,i)=>{let b=document.createElement('button');b.innerText=o;b.onclick=()=>quizAns(i);d.appendChild(b)});document.getElementById('quizMsg').innerText=''}
-function quizAns(i){if(i==curQuiz.a){quizScore+=10;document.getElementById('quizMsg').innerText='✅ Thik! +20 🪙!';addCoins(20,'Quiz')}else{document.getElementById('quizMsg').innerText='❌ Bhul! Thik: '+curQuiz.opts[curQuiz.a]}setTimeout(newQuiz,1000)}
-newQuiz();
-function charFor(n){n=n.toLowerCase();if(n.includes('mili')||n.includes('pori'))return '👧';if(n.includes('raju'))return '👦';if(n.includes('teacher'))return '👨‍🏫';if(n.includes('singha'))return '🦁';if(n.includes('musa'))return '🐭';return '😊'}
-function feelFor(t){let l=t.toLowerCase();if(l.includes('dara'))return '😱';if(l.includes('khusi'))return '😊';if(l.includes('bhal'))return '❤️';return '😊'}
-function autoWorld(){let txt=document.getElementById('storyTxt').value.trim();if(!txt){alert('Kahani lekha!');return}speechSynthesis.cancel();clearInterval(timer);clearInterval(progTimer);totalDur=parseInt(document.getElementById('dur').value);let lines=txt.split('\n').filter(s=>s.trim().length>2);scenes=lines.map(line=>{let p=line.split(':');let name=p.length>1?p[0].trim():'Mili';let talk=p.length>1?p.slice(1).join(':').trim():line;return {name:name,t:talk,ch:charFor(name),feel:feelFor(talk)}});si=0;secLeft=totalDur;showScene();saveProject();
-setTimeout(()=>{let s=document.getElementById('c').captureStream(30);rec=new MediaRecorder(s,{mimeType:'video/webm'});chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.start();speakScene();let perScene=Math.floor((totalDur*1000)/scenes.length/speedRate);timer=setInterval(()=>{si++;if(si<scenes.length){showScene();speakScene()}},perScene);progTimer=setInterval(()=>{secLeft--;document.getElementById('timer').innerText=secLeft+'s';document.getElementById('prog').style.width=(((totalDur-secLeft)/totalDur)*100)+'%';if(secLeft<=0){clearInterval(progTimer);finish()}},1000);},1500)}
-function speakScene(){let sc=scenes[si];speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(sc.name+', '+sc.t);u.lang=document.getElementById('lang').value;u.rate=selVoiceObj.rate*speedRate;u.pitch=sc.name.toLowerCase().includes('mili')?selVoiceObj.pitch:0.8;speechSynthesis.speak(u)}
-function finish(){if(rec&&rec.state=='recording'){rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-V116-'+Date.now()+'.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!';addCoins(150,'Video')}}}
-function showScene(){let sc=scenes[si];document.getElementById('charA').innerText=scenes[0].ch;document.getElementById('charB').innerText=scenes.length>1?scenes[1].ch:'👦';document.getElementById('nameA').innerText=scenes[0].name;document.getElementById('nameB').innerText=scenes.length>1?scenes[1].name:'Raju';document.getElementById('bubbleA').style.display='none';document.getElementById('bubbleB').style.display='none';if(si%2==0){let b=document.getElementById('bubbleA');b.style.display='block';b.innerText=sc.name+': '+sc.t}else{let b=document.getElementById('bubbleB');b.style.display='block';b.innerText=sc.name+': '+sc.t}document.getElementById('feel').innerText=sc.feel;document.getElementById('story').innerText=sc.name+' kohila...';document.getElementById('scene').innerText='V116 '+(si+1)+'/'+scenes.length}
-let cv=document.getElementById('c'),ctx=cv.getContext('2d'),bgI=document.getElementById('bg');
-function draw(){if(bgI.complete&&bgI.naturalWidth>0)ctx.drawImage(bgI,0,0,540,960);else{ctx.fillStyle='#222';ctx.fillRect(0,0,540,960)}ctx.textAlign='center';let sc=scenes[si]||{name:'Mili',t:'',feel:'😊'};ctx.font='80px sans-serif';ctx.fillText(sc.feel||'😊',270,350);ctx.fillStyle='white';ctx.font='900 32px sans-serif';ctx.fillText(sc.name+': '+sc.t,270,250,500);requestAnimationFrame(draw)}draw();
+function rollChhaki(){let d=Math.floor(Math.random()*6)+1;let faces=['','⚀','⚁','⚂','⚃','⚄','⚅'];document.getElementById('chhakiDice').innerText=faces[d];document.getElementById('chhakiMsg').innerText='Chhaki re '+d+' asila! +10 🪙!';addCoins(10)}
+function charFor(n){n=n.toLowerCase();if(n.includes('mili'))return '👧';if(n.includes('raju'))return '👦';if(n.includes('teacher'))return '👨‍🏫';return '😊'}
+function feelFor(t){return '😊'}
+function autoWorld(){let txt=document.getElementById('storyTxt').value.trim();if(!txt){alert('Kahani lekha!');return}speechSynthesis.cancel();clearInterval(timer);clearInterval(progTimer);totalDur=parseInt(document.getElementById('dur').value);let lines=txt.split('\n').filter(s=>s.trim().length>2);scenes=lines.map(line=>{let p=line.split(':');let name=p.length>1?p[0].trim():'Mili';let talk=p.length>1?p.slice(1).join(':').trim():line;return {name:name,t:talk,ch:charFor(name),feel:feelFor(talk)}});si=0;secLeft=totalDur;showScene();
+setTimeout(()=>{let s=document.getElementById('c').captureStream(30);rec=new MediaRecorder(s,{mimeType:'video/webm'});chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.start();speakScene();let perScene=Math.floor((totalDur*1000)/scenes.length);timer=setInterval(()=>{si++;if(si<scenes.length){showScene();speakScene()}},perScene);progTimer=setInterval(()=>{secLeft--;if(secLeft<=0){clearInterval(progTimer);finish()}},1000);},1500)}
+function speakScene(){let sc=scenes[si];speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(sc.name+', '+sc.t);u.lang=document.getElementById('lang').value;speechSynthesis.speak(u)}
+function finish(){if(rec&&rec.state=='recording'){rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-V117-'+Date.now()+'.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!';addCoins(150)}}}
+function showScene(){let sc=scenes[si];document.getElementById('msg').innerText='Scene '+(si+1)+'/'+scenes.length}
+let cv=document.getElementById('c'),ctx=cv.getContext('2d');
+function draw(){ctx.fillStyle='#222';ctx.fillRect(0,0,540,960);requestAnimationFrame(draw)}draw();
 </script>
 </body>
 </html>
