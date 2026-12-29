@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KPDH AUTO UPDATE V28</title>
+<title>KPDH ALL IN ONE V27</title>
 <style>
 body{background:#0A0A1A;color:#fff;font-family:sans-serif;text-align:center;padding:10px}
-.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:8px}
 .tabs button{background:#333;color:#fff;border:0;padding:8px 10px;border-radius:20px;font-weight:bold;font-size:12px}
-.tabs button.on{background:#00E676;color:#000}
+.tabs button.on{background:#FF6D00}
 .wrap{position:relative;width:270px;height:480px;margin:auto;background:linear-gradient(#87CEEB,#90EE90);border-radius:20px;overflow:hidden}
 #bg{width:100%;height:100%;object-fit:cover;animation:zoom 4s infinite}
 @keyframes zoom{0%,100%{transform:scale(1.05)}50%{transform:scale(1.15)}}
@@ -17,6 +17,8 @@ body{background:#0A0A1A;color:#fff;font-family:sans-serif;text-align:center;padd
 @keyframes dash{to{background-position:60px 0}}
 #car{position:absolute;bottom:65px;left:-80px;font-size:52px;animation:car 5s linear infinite;z-index:5}
 @keyframes car{to{left:300px}}
+#city{position:absolute;bottom:120px;left:0;right:0;font-size:44px;z-index:3}
+#jungle{position:absolute;bottom:115px;left:0;right:0;font-size:55px;z-index:3}
 #bubbleA{position:absolute;top:95px;left:8px;right:140px;background:#fff;color:#000;padding:8px;border-radius:14px;font-weight:900;font-size:13px;z-index:10;display:none}
 #bubbleB{position:absolute;top:95px;left:140px;right:8px;background:#FFE600;color:#000;padding:8px;border-radius:14px;font-weight:900;font-size:13px;z-index:10;display:none}
 #nameA{position:absolute;bottom:192px;left:16%;background:#FF1493;padding:3px 8px;border-radius:10px;font-weight:900;font-size:12px;z-index:10}
@@ -26,126 +28,161 @@ body{background:#0A0A1A;color:#fff;font-family:sans-serif;text-align:center;padd
 #scene{position:absolute;bottom:2px;left:0;right:0;font-size:12px;background:rgba(0,0,0,.7);padding:5px;font-weight:bold;z-index:10}
 #timer{position:absolute;top:10px;left:10px;background:#000;padding:4px 8px;border-radius:20px;font-weight:900;z-index:20}
 #prog{position:absolute;top:0;left:0;height:8px;background:#00E676;z-index:20;width:0%}
-#updateBadge{position:absolute;top:35px;left:10px;background:#FF1744;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:900;z-index:20}
+#filter{position:absolute;inset:0;z-index:1;pointer-events:none}
 button{background:#448AFF;color:#fff;border:0;padding:9px 10px;margin:3px;border-radius:10px;font-weight:bold}
 #storyTxt{width:92%;height:90px;padding:10px;border-radius:12px;font-size:15px;border:2px solid #00E676;background:#FFFDE7;color:#000}
-.box,.panel{background:#1B2638;padding:12px;border-radius:14px;margin-top:10px}
-.panel{display:none;text-align:left}
-.panel.on{display:block}
+.box{background:#1B2638;padding:12px;border-radius:14px;margin-top:10px}
 select,input{padding:9px;margin:4px;border-radius:8px;width:92%}
 .auto{background:linear-gradient(45deg,#00E676,#00B0FF,#FF6D00);font-size:18px;padding:15px 26px;border-radius:16px;color:#000}
-.grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.grid img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:3px solid #333}
-.grid img.sel{border-color:#00E676;transform:scale(1.1)}
-.voiceCard{background:#2A2A4A;padding:10px;border-radius:12px;margin:5px;display:flex;justify-content:space-between;align-items:center}
-.voiceCard.sel{border:2px solid #00E676;background:#003A2A}
+.panel{display:none;background:#1B2638;padding:12px;border-radius:14px;margin-top:10px;text-align:left}
+.panel.on{display:block}
+.imgGrid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.imgGrid img{width:70px;height:70px;object-fit:cover;border-radius:10px;border:2px solid #FF6D00}
+.blog{font-size:14px;line-height:1.6;text-align:left}
 </style></head>
 <body>
-<h2>🚀 KPDH AUTO UPDATE V28</h2>
-<p id="ver">Version: V28 | <span id="updMsg">🔄 Checking Update...</span> <button onclick="checkUpdate()" style="background:#00E676;color:#000;padding:5px 10px">🔄 Check Update</button></p>
+<h2>🚀 KPDH ALL IN ONE V27</h2>
 <div class="tabs">
 <button onclick="tab('video')" class="on" id="t-video">🎬 Video</button>
-<button onclick="tab('image')" id="t-image">🖼️ Image Gallery</button>
-<button onclick="tab('voice')" id="t-voice">🎙️ Voice Gallery</button>
+<button onclick="tab('audio')" id="t-audio">🎙️ Audio</button>
+<button onclick="tab('edit')" id="t-edit">✂️ Edit</button>
+<button onclick="tab('voice')" id="t-voice">🤖 AI Voice</button>
+<button onclick="tab('image')" id="t-image">🖼️ Image</button>
 <button onclick="tab('world')" id="t-world">🌍 World</button>
+<button onclick="tab('blog')" id="t-blog">📝 Blog</button>
 <button onclick="tab('reels')" id="t-reels">📱 Reels</button>
 </div>
-<div class="wrap"><div id="prog"></div><div id="timer">30s</div><div id="updateBadge">🆕 V28</div><img id="bg" src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=540"><div id="road"></div><div id="dash"></div><div id="car">🚗</div><div id="charA">👧</div><div id="charB">👦</div><div id="nameA">Mili</div><div id="nameB">Raju</div><div id="bubbleA"></div><div id="bubbleB"></div><div id="feel">😊</div><div id="story">Auto Update...</div><div id="scene">V28 Gallery</div></div><br>
+<div class="wrap"><div id="filter"></div><div id="prog"></div><div id="timer">30s</div><img id="bg" src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=540"><div id="city">🏢🏪🏫🏥</div><div id="jungle">🌳🌲🦋</div><div id="road"></div><div id="dash"></div><div id="car">🚗</div><div id="charA">👧</div><div id="charB">👦</div><div id="nameA">Mili</div><div id="nameB">Raju</div><div id="bubbleA"></div><div id="bubbleB"></div><div id="feel">😊</div><div id="story">All In One...</div><div id="scene">KPDH V27</div></div><br>
 
+<!-- VIDEO / MAIN -->
 <div class="panel on" id="p-video">
 <textarea id="storyTxt">Mili: Raju, chal jungle road ku jiba!
 Raju: Haan Mili, chal! Building dekhila?
 Mili: Haan, bada sahar! Car chaluchi!
 Raju: Dekha, jungle asigala!
-Mili: Wah! Gacha, pakhi, phula!</textarea><br>
+Mili: Wah! Gacha, pakhi, phula!
+Raju: Mu dara laguchi!
+Mili: Dara nahi, mu achhi!
+Raju: Tu mora bhala sanga!</textarea><br>
 <button onclick="aiStory()" style="background:#7C4DFF">🤖 AI Story</button>
-<button onclick="startListen()" style="background:#FF1744">🎤 MIC</button>
+<button onclick="sample1()" style="background:#FF1493">📖 Mili Raju</button>
+<button onclick="sample2()" style="background:#FF9800">📖 Singha Musa</button>
+<button onclick="startListen()" style="background:#FF1744">🎤 MIC</button><br>
 <select id="lang"><option value="hi-IN">Hindi</option><option value="or-IN">Odia</option><option value="en-IN">English</option></select>
-<select id="dur"><option value="30">30 Sec</option><option value="60">60 Sec</option><option value="15">15 Sec</option></select><br>
-<button onclick="autoWorld()" class="auto">🤖 AUTO REELS + DOWNLOAD</button><br>
+<select id="dur"><option value="30">30 Sec Reels</option><option value="60">60 Sec</option><option value="15">15 Sec</option></select><br>
+<button onclick="autoWorld()" class="auto">🤖 AUTO REELS BANAO + DOWNLOAD</button><br>
 <button onclick="manualStart()" style="background:#FF1744">🔴 Manual Record</button>
 <button onclick="manualStop()" style="background:#00C853">⬇️ Manual Export</button>
 </div>
 
-<div class="panel" id="p-image">
-<b>🖼️ IMAGE GALLERY - AUTO UPDATE - Dabaa - Background Badaliba!</b><br>
-<button onclick="showImgCat('all')">All</button><button onclick="showImgCat('lion')">🦁 Lion</button><button onclick="showImgCat('girl')">👧 Pori</button><button onclick="showImgCat('jungle')">🌳 Jungle</button><button onclick="showImgCat('city')">🏙️ City</button><button onclick="showImgCat('animal')">🐶 Animal</button><br>
-<div class="grid" id="imgGrid"></div>
-<p>✅ Selected Image: <span id="selImg">Lion</span> | Gallery har thare AUTO Update heba!</p>
-<input id="customImg" placeholder="Nija Image Link Paste Kara - https://...">
-<button onclick="addCustomImg()" style="background:#00E676;color:#000">➕ Add My Image</button>
+<!-- AUDIO -->
+<div class="panel" id="p-audio">
+<b>🎙️ AUDIO - Voice Record + Play</b><br>
+<button onclick="startListen()" style="background:#FF1744">🎤 MIC Record</button>
+<button onclick="stopListen()" style="background:#666">⏹️ Stop</button>
+<button onclick="playVoice()" style="background:#00C853">▶️ Voice Play</button>
+<button onclick="stopVoice()" style="background:#FF6D00">⏹️ Voice Stop</button><br>
+<label>Voice Speed</label><input type="range" id="vRate" min="0.5" max="1.5" step="0.1" value="1">
+<label>Pitch - Pori / Pua</label><input type="range" id="vPitch" min="0.5" max="1.8" step="0.1" value="1">
+<p id="audioMsg">Voice record kara, play kara, speed badala!</p>
 </div>
 
+<!-- EDIT -->
+<div class="panel" id="p-edit">
+<b>✂️ EDIT - Filter + Text + Speed</b><br>
+<button onclick="setFilter('none')">Normal</button>
+<button onclick="setFilter('sepia(1)')">Sepia 🎞️</button>
+<button onclick="setFilter('grayscale(1)')">Black-White ⚫</button>
+<button onclick="setFilter('hue-rotate(90deg)')">Color 🌈</button>
+<button onclick="setFilter('brightness(1.4)')">Bright ☀️</button>
+<button onclick="setFilter('contrast(1.5)')">Contrast ✨</button><br>
+<input id="myText" placeholder="Tuma Text Lekha - Jemiti KPDH ❤️" oninput="document.getElementById('story').innerText=this.value">
+<button onclick="addEmoji('🔥')">🔥</button><button onclick="addEmoji('❤️')">❤️</button><button onclick="addEmoji('🎉')">🎉</button><button onclick="addEmoji('🌸')">🌸</button>
+<p>Edit: Filter dabaa - Video upare effect asiba!</p>
+</div>
+
+<!-- AI VOICE -->
 <div class="panel" id="p-voice">
-<b>🎙️ VOICE GALLERY - Dabaa - Voice Suna!</b><br>
-<div id="voiceGrid"></div>
-<p>✅ Selected Voice: <span id="selVoice">Google Female - Pori</span></p>
-<button onclick="testVoice()" style="background:#00E676;color:#000">▶️ Test Selected Voice</button>
-<label>Speed</label><input type="range" id="vRate" min="0.5" max="1.5" step="0.1" value="1">
-<label>Pitch</label><input type="range" id="vPitch" min="0.5" max="1.8" step="0.1" value="1">
+<b>🤖 AI GOOGLE VOICE</b><br>
+<button onclick="googleVoice('female')" style="background:#FF1493">👧 Google Female Voice</button>
+<button onclick="googleVoice('male')" style="background:#448AFF">👦 Google Male Voice</button>
+<button onclick="googleVoice('child')" style="background:#00C853">🧒 Google Child Voice</button>
+<button onclick="googleVoice('old')" style="background:#FF9800">👴 Google Old Voice</button><br>
+<p>AI Voice: Google voice engine - Pori, Pua, Pila, Budha - Sabu voice!</p>
 </div>
 
+<!-- IMAGE -->
+<div class="panel" id="p-image">
+<b>🖼️ AUTO IMAGE COLLECTION - Dabaa - Image Badaliba!</b><br>
+<div class="imgGrid" id="imgGrid"></div>
+<button onclick="loadImages('lion')">🦁 Lion</button>
+<button onclick="loadImages('girl')">👧 Pori</button>
+<button onclick="loadImages('jungle')">🌳 Jungle</button>
+<button onclick="loadImages('city')">🏙️ City</button>
+<button onclick="loadImages('sadhu')">🧘 Sadhu</button>
+<p>Image dabaa - Background aapne badaliba!</p>
+</div>
+
+<!-- WORLD -->
 <div class="panel" id="p-world">
 <b>🌍 VIRTUAL WORLD</b><br>
-<button onclick="setWorld('jungle')">🌳 Jungle</button><button onclick="setWorld('city')">🏙️ City</button><button onclick="setWorld('village')">🏡 Village</button><button onclick="setWorld('night')">🌙 Night</button><button onclick="setWorld('rain')">🌧️ Rain</button><button onclick="setWorld('beach')">🏖️ Beach</button>
+<button onclick="setWorld('jungle')">🌳 Jungle</button>
+<button onclick="setWorld('city')">🏙️ City</button>
+<button onclick="setWorld('village')">🏡 Village</button>
+<button onclick="setWorld('school')">🏫 School</button>
+<button onclick="setWorld('night')">🌙 Night</button>
+<button onclick="setWorld('rain')">🌧️ Rain</button>
+<button onclick="setWorld('beach')">🏖️ Beach</button><br>
+<p>World dabaa - Pura duniya badaliba!</p>
 </div>
 
-<div class="panel" id="p-reels">
-<b>📱 REELS</b><br>
-<button onclick="autoWorld()" class="auto">🤖 AUTO REELS</button><br>
-<button onclick="manualStart()" style="background:#FF1744">🔴 MANUAL Record</button>
-<button onclick="manualStop()" style="background:#00C853">⬇️ MANUAL Export</button><br>
-<p>Auto Update: Nua Image + Nua Voice har saptahe aapne asiba - <b>?v=28</b> re khola!</p>
+<!-- BLOG -->
+<div class="panel" id="p-blog">
+<b>📝 BLOG - Tuma Kahani Blog</b><br>
+<div class="blog" id="blogBox">Blog lekha - Tapa re Copy kara - Instagram / YouTube re paste kara!</div><br>
+<button onclick="makeBlog()" style="background:#00C853">📝 Blog Banao</button>
+<button onclick="copyBlog()" style="background:#FF6D00">📋 Blog Copy</button><br>
+<textarea id="blogTxt" style="width:92%;height:80px;padding:10px;border-radius:10px">Mili au Raju kahani...</textarea>
 </div>
-<p id="msg">V28 - Gallery + Auto Update Ready!</p>
+
+<!-- REELS -->
+<div class="panel" id="p-reels">
+<b>📱 REELS - AUTO + MANUAL</b><br>
+<button onclick="autoWorld()" class="auto">🤖 AUTO REELS - 1 Click</button><br>
+<button onclick="manualStart()" style="background:#FF1744">🔴 MANUAL - Record Start</button>
+<button onclick="manualStop()" style="background:#00C853">⬇️ MANUAL - Export</button><br>
+<p><b>Manual:</b> Record dabaa > Video dekha > Export dabaa<br><b>Auto:</b> 1 Click - Sabu aapne heba!</p>
+</div>
+
+<p id="msg">All In One - Sabu ekathare!</p>
 <canvas id="c" width="540" height="960" style="display:none"></canvas>
 <script>
-let rec=null,chunks=[],scenes=[],si=0,recog=null,timer=null,progTimer=null,secLeft=30,totalDur=30,selVoiceObj={name:'Google Female - Pori',pitch:1.4,rate:1},selImgUrl='https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=540';
-// AUTO UPDATE - Check
-let CURRENT_VER='V28';
-function checkUpdate(){document.getElementById('updMsg').innerText='🔄 Checking...';setTimeout(()=>{let latest='V28';if(latest==CURRENT_VER){document.getElementById('updMsg').innerText='✅ Latest - V28 - Update Nahi!';document.getElementById('updateBadge').innerText='✅ Latest'}else{document.getElementById('updMsg').innerText='🆕 Nua Update Achhi! '+latest+' - ?v='+latest.replace('V','')+' re khola!';document.getElementById('updateBadge').innerText='🆕 UPDATE!'}},1200)}
-setTimeout(checkUpdate,2000);
+let rec=null,chunks=[],scenes=[],si=0,recog=null,timer=null,progTimer=null,secLeft=30,totalDur=30;
 function tab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));document.getElementById('p-'+id).classList.add('on');document.getElementById('t-'+id).classList.add('on')}
-// IMAGE GALLERY - 24 Images - Auto Update List
-let IMAGES=[
-{id:'photo-1546182990-dffeafbe841d',name:'Lion 🦁',cat:'lion'}, {id:'photo-1425082661705-1834bfd09dca',name:'Mouse 🐭',cat:'animal'},
-{id:'photo-1544005313-94ddf0286df2',name:'Pori 👧',cat:'girl'}, {id:'photo-1531123897727-8f129e1688ce',name:'Pori 2 👧',cat:'girl'},
-{id:'photo-1503454537195-1dcabb73ffb9',name:'Pila 👦',cat:'girl'}, {id:'photo-1441974231531-c6227db76b6e',name:'Jungle 🌳',cat:'jungle'},
-{id:'photo-1447752875215-b2761acb3c5d',name:'Forest 🌲',cat:'jungle'}, {id:'photo-1449824913935-59a10b8d2000',name:'City 🏙️',cat:'city'},
-{id:'photo-1477959858617-67f85cf4f1df',name:'City Night 🌃',cat:'city'}, {id:'photo-1543466835-00a7907e9de1',name:'Kukur 🐶',cat:'animal'},
-{id:'photo-1557050542-4aaa5a7f8c8f',name:'Hati 🐘',cat:'animal'}, {id:'photo-1585110396000-c9ffd4e4b308',name:'Khargosh 🐰',cat:'animal'},
-{id:'photo-1604608672516-f1b9b1d37076',name:'Sadhu 🧘',cat:'jungle'}, {id:'photo-1561361513-2d000a50f0dc',name:'Mandir 🛕',cat:'city'},
-{id:'photo-1504674900247-0877df9cc836',name:'Khaiba 🍲',cat:'all'}, {id:'photo-1490750967868-88aa4486c946',name:'Phula 🌸',cat:'jungle'},
-{id:'photo-1519681393784-d120267933ba',name:'Pari ✨',cat:'girl'}, {id:'photo-1580582932707-520aed937b7b',name:'School 🏫',cat:'city'},
-{id:'photo-1568605114967-8130f3a36994',name:'Ghara 🏠',cat:'city'}, {id:'photo-1437622368342-7a3d73a34c8f',name:'Kachhua 🐢',cat:'animal'},
-{id:'photo-1552728089-57bdde30beb3',name:'Pakhi 🐦',cat:'animal'}, {id:'photo-1500530855697-b586d89ba3ee',name:'Pahada 🏔️',cat:'jungle'},
-{id:'photo-1507525428034-b723cf961d3e',name:'Beach 🏖️',cat:'jungle'}, {id:'photo-1519681393784-d120267933ba',name:'Night 🌙',cat:'city'}];
-function showImgCat(cat){let g=document.getElementById('imgGrid');g.innerHTML='';IMAGES.filter(i=>cat=='all'||i.cat==cat||i.cat=='all').forEach(im=>{let e=document.createElement('img');e.src='https://images.unsplash.com/'+im.id+'?w=200';e.title=im.name;e.onclick=()=>{document.querySelectorAll('.grid img').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');selImgUrl='https://images.unsplash.com/'+im.id+'?w=540';document.getElementById('bg').src=selImgUrl;document.getElementById('selImg').innerText=im.name;document.getElementById('msg').innerText='🖼️ Image: '+im.name};g.appendChild(e)})}
-showImgCat('all');
-function addCustomImg(){let u=document.getElementById('customImg').value.trim();if(!u){alert('Link paste kara!');return}IMAGES.push({id:'',name:'My Image',cat:'all'});selImgUrl=u;document.getElementById('bg').src=u;document.getElementById('msg').innerText='✅ Tuma Image Add Heigala!'}
-// VOICE GALLERY - 8 Voices
-let VOICES=[
-{name:'Google Female - Pori 👧',pitch:1.4,rate:1,emoji:'👧'}, {name:'Google Male - Pua 👦',pitch:0.7,rate:1,emoji:'👦'},
-{name:'Google Child - Pila 🧒',pitch:1.8,rate:1.2,emoji:'🧒'}, {name:'Google Old - Budha 👴',pitch:0.5,rate:0.7,emoji:'👴'},
-{name:'Google Slow - Dheere 🐢',pitch:1,rate:0.7,emoji:'🐢'}, {name:'Google Fast - Fast 💨',pitch:1,rate:1.4,emoji:'💨'},
-{name:'Google Sadhu - Gambhir 🧘',pitch:0.6,rate:0.8,emoji:'🧘'}, {name:'Google Cartoon - Maja 🤣',pitch:1.6,rate:1.1,emoji:'🤣'}];
-function renderVoices(){let g=document.getElementById('voiceGrid');g.innerHTML='';VOICES.forEach((v,i)=>{let d=document.createElement('div');d.className='voiceCard'+(i==0?' sel':'');d.innerHTML='<span>'+v.emoji+' <b>'+v.name+'</b><br><small>Pitch '+v.pitch+' | Speed '+v.rate+'</small></span><button onclick="selectVoice('+i+')" style="background:#00E676;color:#000">Select</button> <button onclick="playVoiceIdx('+i+')">▶️</button>';g.appendChild(d)})}
-function selectVoice(i){selVoiceObj=VOICES[i];document.getElementById('selVoice').innerText=selVoiceObj.name;document.querySelectorAll('.voiceCard').forEach((c,idx)=>c.classList.toggle('sel',idx==i));document.getElementById('msg').innerText='🎙️ Voice: '+selVoiceObj.name}
-function playVoiceIdx(i){let v=VOICES[i];speechSynthesis.cancel();let u=new SpeechSynthesisUtterance('Namaskar! Mu '+v.name+'! KPDH kahani suniba?');u.lang=document.getElementById('lang').value;u.pitch=v.pitch;u.rate=v.rate;speechSynthesis.speak(u)}
-function testVoice(){playVoiceIdx(VOICES.indexOf(selVoiceObj))}
-renderVoices();
-function aiStory(){let s=['Mili: Raju, chal jungle ku jiba!\nRaju: Haan, chal!\nMili: Dekha, singha asuchi!\nRaju: Dara nahi, mu achhi!','Singha: Musa, tu kouthi?\nMusa: Mu ethi achhi bhai!\nSingha: Chal khela!\nMusa: Haan chal!'];document.getElementById('storyTxt').value=s[Math.floor(Math.random()*s.length)]}
-function startListen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Chrome re khola!');return}recog=new SR();recog.lang=document.getElementById('lang').value;recog.continuous=true;recog.interimResults=true;recog.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';document.getElementById('storyTxt').value=t};recog.start()}
-function setWorld(w){let world=document.querySelector('.wrap');if(w=='jungle')world.style.background='linear-gradient(#2E7D32,#81C784)';if(w=='city')world.style.background='linear-gradient(#87CEEB,#E3F2FD)';if(w=='village')world.style.background='linear-gradient(#A1887F,#D7CCC8)';if(w=='night')world.style.background='linear-gradient(#0D47A1,#000)';if(w=='rain')world.style.background='linear-gradient(#546E7A,#90A4AE)';if(w=='beach')world.style.background='linear-gradient(#00BCD4,#B2EBF2)';document.getElementById('msg').innerText='🌍 World: '+w}
-function charFor(n){n=n.toLowerCase();if(n.includes('mili')||n.includes('pori'))return '👧';if(n.includes('raju'))return '👦';if(n.includes('maa'))return '👩';if(n.includes('singha'))return '🦁';if(n.includes('musa'))return '🐭';return '😊'}
-function feelFor(t){let l=t.toLowerCase();if(l.includes('dara'))return '😱';if(l.includes('khusi')||l.includes('sundar'))return '😊';if(l.includes('bhalpae'))return '❤️';return '😊'}
-function autoWorld(){let txt=document.getElementById('storyTxt').value.trim();if(!txt){alert('Kahani lekha!');return}speechSynthesis.cancel();clearInterval(timer);clearInterval(progTimer);totalDur=parseInt(document.getElementById('dur').value);let lines=txt.split('\n').filter(s=>s.trim().length>2);scenes=lines.map(line=>{let p=line.split(':');let name=p.length>1?p[0].trim():'Mili';let talk=p.length>1?p.slice(1).join(':').trim():line;return {name:name,t:talk,ch:charFor(name),feel:feelFor(talk)}});si=0;secLeft=totalDur;showScene();
+function aiStory(){let s=['Mili: Raju, chal jungle ku jiba!\nRaju: Haan, chal!\nMili: Dekha, singha asuchi!\nRaju: Dara nahi, mu achhi!\nMili: Tu mora hero!','Singha: Musa, tu kouthi?\nMusa: Mu ethi achhi bhai!\nSingha: Chal khela!\nMusa: Haan chal!\nSingha: Tu mora sanga!','Pori: Maa, mu school ku jauchhi!\nMaa: Bhalare jaa!\nPori: Mu first hebi!\nMaa: Mu jani thili!'];document.getElementById('storyTxt').value=s[Math.floor(Math.random()*s.length)]}
+function sample1(){document.getElementById('storyTxt').value='Mili: Raju, chal jungle road ku jiba!\nRaju: Haan Mili, chal! Building dekhila?\nMili: Haan, bada sahar! Car chaluchi!\nRaju: Dekha, jungle asigala!\nMili: Wah! Gacha, pakhi, phula!\nRaju: Mu dara laguchi!\nMili: Dara nahi, mu achhi!'}
+function sample2(){document.getElementById('storyTxt').value='Singha: Musa, tu kouthi jauchu?\nMusa: Singha bhai, mu ghara ku jauchhi!\nSingha: Mu tote dharibi!\nMusa: Mote chhada dia, mu to sahajya karibi!\nSingha: Thik achhi, jaa!\nMusa: Dhanyabad bhai!'}
+function startListen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Chrome re khola!');return}recog=new SR();recog.lang=document.getElementById('lang').value;recog.continuous=true;recog.interimResults=true;recog.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';document.getElementById('storyTxt').value=t};recog.start();document.getElementById('msg').innerText='🔴 Sunuchi...'}
+function stopListen(){if(recog)recog.stop();document.getElementById('msg').innerText='✅ Voice lekhagala!'}
+function playVoice(){let u=new SpeechSynthesisUtterance(document.getElementById('storyTxt').value);u.lang=document.getElementById('lang').value;u.rate=parseFloat(document.getElementById('vRate').value);u.pitch=parseFloat(document.getElementById('vPitch').value);speechSynthesis.speak(u)}
+function stopVoice(){speechSynthesis.cancel()}
+function googleVoice(type){let txt=document.getElementById('storyTxt').value;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(txt);u.lang=document.getElementById('lang').value;if(type=='female')u.pitch=1.4;if(type=='male')u.pitch=0.7;if(type=='child')u.pitch=1.8,u.rate=1.2;if(type=='old')u.pitch=0.5,u.rate=0.7;let vs=speechSynthesis.getVoices();let f=vs.find(a=>a.lang.includes(document.getElementById('lang').value)&&(type=='female'?a.name.toLowerCase().includes('female'):true));if(f)u.voice=f;speechSynthesis.speak(u);document.getElementById('msg').innerText='🤖 Google '+type+' Voice Chaluchi...'}
+function setFilter(f){document.getElementById('bg').style.filter=f;document.getElementById('filter').style.background=f=='none'?'transparent':'rgba(255,200,0,0.1)';document.getElementById('msg').innerText='✂️ Filter: '+f}
+function addEmoji(e){document.getElementById('feel').innerText=e}
+function loadImages(cat){let imgs={lion:['photo-1546182990-dffeafbe841d','photo-1544005313-94ddf0286df2'],girl:['photo-1544005313-94ddf0286df2','photo-1531123897727-8f129e1688ce','photo-1490750967868-88aa4486c946'],jungle:['photo-1441974231531-c6227db76b6e','photo-1447752875215-b2761acb3c5d'],city:['photo-1449824913935-59a10b8d2000','photo-1477959858617-67f85cf4f1df'],sadhu:['photo-1604608672516-f1b9b1d37076','photo-1561361513-2d000a50f0dc']};let list=imgs[cat]||imgs.lion;let g=document.getElementById('imgGrid');g.innerHTML='';list.forEach(id=>{let im=document.createElement('img');im.src='https://images.unsplash.com/'+id+'?w=200';im.onclick=()=>{document.getElementById('bg').src='https://images.unsplash.com/'+id+'?w=540'};g.appendChild(im)})}
+loadImages('lion');
+function setWorld(w){let world=document.querySelector('.wrap');if(w=='jungle')world.style.background='linear-gradient(#2E7D32,#81C784)';if(w=='city')world.style.background='linear-gradient(#87CEEB,#E3F2FD)';if(w=='village')world.style.background='linear-gradient(#A1887F,#D7CCC8)';if(w=='school')world.style.background='linear-gradient(#4FC3F7,#B3E5FC)';if(w=='night')world.style.background='linear-gradient(#0D47A1,#000)';if(w=='rain')world.style.background='linear-gradient(#546E7A,#90A4AE)';if(w=='beach')world.style.background='linear-gradient(#00BCD4,#B2EBF2)';document.getElementById('msg').innerText='🌍 World: '+w}
+function makeBlog(){let t=document.getElementById('storyTxt').value;document.getElementById('blogBox').innerHTML='<b>🎬 KPDH Story - Aji ra Kahani</b><br>'+t.replace(/\n/g,'<br>')+'<br><br>#KPDH #OdiaStory #Reels #Viral #MiliRaju';document.getElementById('blogTxt').value=t+'\n\n#KPDH #OdiaStory #Reels';}
+function copyBlog(){let b=document.getElementById('blogTxt');b.select();document.execCommand('copy');document.getElementById('msg').innerText='📋 Blog Copy Heigala!'}
+function charFor(n){n=n.toLowerCase();if(n.includes('mili')||n.includes('pori'))return '👧';if(n.includes('raju')||n.includes('pila'))return '👦';if(n.includes('maa'))return '👩';if(n.includes('singha'))return '🦁';if(n.includes('musa'))return '🐭';if(n.includes('sadhu'))return '🧘';return '😊'}
+function feelFor(t){let l=t.toLowerCase();if(l.includes('dara'))return '😱';if(l.includes('khusi')||l.includes('sundar')||l.includes('wah'))return '😊';if(l.includes('bhalpae')||l.includes('sanga'))return '❤️';return '😊'}
+function autoWorld(){let txt=document.getElementById('storyTxt').value.trim();if(!txt){alert('Kahani lekha!');return}speechSynthesis.cancel();clearInterval(timer);clearInterval(progTimer);totalDur=parseInt(document.getElementById('dur').value);let lines=txt.split('\n').filter(s=>s.trim().length>2);scenes=lines.map(line=>{let p=line.split(':');let name=p.length>1?p[0].trim():'Mili';let talk=p.length>1?p.slice(1).join(':').trim():line;return {name:name,t:talk,ch:charFor(name),feel:feelFor(talk)}});si=0;secLeft=totalDur;showScene();document.getElementById('msg').innerText='🌍 AUTO Start... '+totalDur+' Sec';
 setTimeout(()=>{let s=document.getElementById('c').captureStream(30);rec=new MediaRecorder(s,{mimeType:'video/webm'});chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.start();speakScene();let perScene=Math.floor((totalDur*1000)/scenes.length);timer=setInterval(()=>{si++;if(si<scenes.length){showScene();speakScene()}},perScene);progTimer=setInterval(()=>{secLeft--;document.getElementById('timer').innerText=secLeft+'s';document.getElementById('prog').style.width=(((totalDur-secLeft)/totalDur)*100)+'%';if(secLeft<=0){clearInterval(progTimer);finish()}},1000);},1500)}
-function manualStart(){autoWorld()}
+function manualStart(){autoWorld();document.getElementById('msg').innerText='🔴 MANUAL Record Start - Export dabaa sesa hele!'}
 function manualStop(){finish()}
-function speakScene(){let sc=scenes[si];speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(sc.name+', '+sc.t);u.lang=document.getElementById('lang').value;u.rate=selVoiceObj.rate;u.pitch=sc.name.toLowerCase().includes('mili')?selVoiceObj.pitch:0.8;speechSynthesis.speak(u)}
-function finish(){if(rec&&rec.state=='recording'){rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-V28-'+Date.now()+'.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!';}}}
-function showScene(){let sc=scenes[si];document.getElementById('charA').innerText=scenes[0].ch;document.getElementById('charB').innerText=scenes.length>1?scenes[1].ch:'👦';document.getElementById('nameA').innerText=scenes[0].name;document.getElementById('nameB').innerText=scenes.length>1?scenes[1].name:'Raju';document.getElementById('bubbleA').style.display='none';document.getElementById('bubbleB').style.display='none';if(si%2==0){let b=document.getElementById('bubbleA');b.style.display='block';b.innerText=sc.name+': '+sc.t}else{let b=document.getElementById('bubbleB');b.style.display='block';b.innerText=sc.name+': '+sc.t}document.getElementById('feel').innerText=sc.feel;document.getElementById('story').innerText=sc.name+' kohila...';document.getElementById('scene').innerText='V28 '+(si+1)+'/'+scenes.length+' - '+sc.name}
+function speakScene(){let sc=scenes[si];speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(sc.name+', '+sc.t);u.lang=document.getElementById('lang').value;u.rate=parseFloat(document.getElementById('vRate')?document.getElementById('vRate').value:1);u.pitch=sc.name.toLowerCase().includes('mili')||sc.name.toLowerCase().includes('pori')?1.4:0.8;speechSynthesis.speak(u)}
+function finish(){if(rec&&rec.state=='recording'){rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-ALL-IN-ONE-'+Date.now()+'.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!';document.getElementById('timer').innerText=totalDur+'s';document.getElementById('prog').style.width='100%';}}}
+function showScene(){let sc=scenes[si];document.getElementById('charA').innerText=scenes[0].ch;document.getElementById('charB').innerText=scenes.length>1?scenes[1].ch:'👦';document.getElementById('nameA').innerText=scenes[0].name;document.getElementById('nameB').innerText=scenes.length>1?scenes[1].name:'Raju';document.getElementById('bubbleA').style.display='none';document.getElementById('bubbleB').style.display='none';if(si%2==0){let b=document.getElementById('bubbleA');b.style.display='block';b.innerText=sc.name+': '+sc.t}else{let b=document.getElementById('bubbleB');b.style.display='block';b.innerText=sc.name+': '+sc.t}document.getElementById('feel').innerText=sc.feel;document.getElementById('story').innerText=sc.name+' kohila...';document.getElementById('scene').innerText='V27 '+(si+1)+'/'+scenes.length+' - '+sc.name}
 let cv=document.getElementById('c'),ctx=cv.getContext('2d'),bgI=document.getElementById('bg');
 function draw(){if(bgI.complete&&bgI.naturalWidth>0)ctx.drawImage(bgI,0,0,540,960);else{ctx.fillStyle='#222';ctx.fillRect(0,0,540,960)}ctx.textAlign='center';let sc=scenes[si]||{name:'Mili',t:'',feel:'😊'};ctx.font='80px sans-serif';ctx.fillText(sc.feel||'😊',270,350);ctx.fillStyle='white';ctx.font='900 32px sans-serif';ctx.fillText(sc.name+': '+sc.t,270,250,500);requestAnimationFrame(draw)}draw();
 </script>
