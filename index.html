@@ -1,45 +1,38 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KPDH Editor V3</title>
+<title>KPDH Editor V4</title>
 <style>
 body{background:#101522;color:#fff;font-family:sans-serif;text-align:center;padding:12px}
-canvas{width:100%;max-width:480px;border-radius:14px;background:#000}
+.wrap{position:relative;max-width:480px;margin:auto}
+video{width:100%;border-radius:14px;background:#000}
+#over{position:absolute;left:0;right:0;bottom:18px;font-weight:bold;font-size:26px;color:#fff;text-shadow:2px 2px 4px #000}
 button{background:#448AFF;color:#fff;border:0;padding:10px 13px;margin:4px;border-radius:10px;font-weight:bold}
 input,select{padding:9px;margin:4px;border-radius:8px;width:92%}
 .box{background:#1B2638;padding:12px;border-radius:14px;margin-top:10px}
 </style></head>
 <body>
-<h2>🎬 KPDH Editor V3</h2>
+<h2>🎬 KPDH Editor V4</h2>
 <input type="file" id="file" accept="video/*"><br><br>
-<canvas id="c" width="480" height="270"></canvas><br>
-<input id="txt" placeholder="Video upare lekha...">
+<div class="wrap"><video id="v" controls playsinline></video><div id="over"></div></div><br>
+<input id="txt" placeholder="Video upare lekha..." oninput="document.getElementById('over').innerText=this.value">
 <div class="box">
-<select id="filter" onchange="setFilter()">
+<select id="filter" onchange="v.style.filter=this.value">
 <option value="none">No Filter</option>
 <option value="grayscale(1)">Black & White</option>
 <option value="sepia(1)">Sepia</option>
 <option value="brightness(1.4)">Bright</option>
 <option value="contrast(1.5)">Contrast</option>
 <option value="saturate(2)">Color Pop</option>
+<option value="blur(2px)">Blur</option>
 </select><br>
-<button onclick="setSpeed(0.5)">0.5x</button>
-<button onclick="setSpeed(1)">1x</button>
-<button onclick="setSpeed(2)">2x</button><br>
-<button onclick="playV()">▶️ Play</button>
-<button onclick="v.pause()">⏸️ Pause</button><br>
-<button onclick="startRec()" style="background:#FF1744">🔴 Record</button>
-<button onclick="stopRec()" style="background:#00C853">⬇️ Export</button>
+<button onclick="v.playbackRate=0.5">0.5x</button>
+<button onclick="v.playbackRate=1">1x</button>
+<button onclick="v.playbackRate=2">2x</button><br>
+<button onclick="v.play()">▶️ Play</button>
+<button onclick="v.pause()">⏸️ Pause</button>
 </div>
-<p id="msg">Video bacha</p>
-<video id="v" style="display:none" playsinline muted></video>
+<p id="msg">Video bacha, pade Play dabaa</p>
 <script>
-let v=document.getElementById('v'),c=document.getElementById('c'),x=c.getContext('2d'),filter='none',rec=null,chunks=[];
-v.muted=true;
-document.getElementById('file').onchange=e=>{v.src=URL.createObjectURL(e.target.files[0]);v.load();v.onloadeddata=()=>{v.play();document.getElementById('msg').innerText='✅ Video chaluchi! Text lekha, Record dabaa'}}
-function playV(){v.play();document.getElementById('msg').innerText='▶️ Playing...'}
-function setFilter(){filter=document.getElementById('filter').value}
-function setSpeed(s){v.playbackRate=s}
-function draw(){if(v.readyState>=2){x.filter=filter;x.drawImage(v,0,0,480,270);let t=document.getElementById('txt').value;if(t){x.filter='none';x.font='bold 28px sans-serif';x.fillStyle='white';x.strokeStyle='black';x.lineWidth=4;x.strokeText(t,20,250);x.fillText(t,20,250)}}requestAnimationFrame(draw)}draw();
-function startRec(){let s=c.captureStream(30);rec=new MediaRecorder(s,{mimeType:'video/webm'});chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.start();document.getElementById('msg').innerText='🔴 Recording...'}
-function stopRec(){if(!rec)return;rec.stop();rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-Edited-Video.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!'}}}
+let v=document.getElementById('v');
+document.getElementById('file').onchange=e=>{v.src=URL.createObjectURL(e.target.files[0]);v.play();document.getElementById('msg').innerText='✅ Video chaluchi!'}
 </script></body></html>
