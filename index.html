@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KPDH V94 ALL ADD</title>
+<title>KPDH V95 MATH ENGINE</title>
 <style>
 body{background:#060614;color:#fff;font-family:sans-serif;text-align:center;padding:10px}
 .top{background:linear-gradient(90deg,#FF1744,#7C4DFF,#00E676,#FF6D00);padding:14px;border-radius:16px;font-weight:900;font-size:19px}
@@ -43,122 +43,116 @@ textarea{height:90px;background:#FFFDE7;color:#000;font-size:15px}
 .blogMeta{font-size:12px;color:#FFD54F}
 .blogText{font-size:14px;line-height:1.7;white-space:pre-wrap}
 .chip{background:#333;padding:6px 10px;border-radius:20px;margin:3px;display:inline-block;font-size:13px}
-.grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.grid img{width:68px;height:68px;object-fit:cover;border-radius:10px;border:3px solid #333}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.calc button{padding:14px;font-size:18px}
+#calcOut{background:#000;padding:14px;border-radius:12px;font-size:24px;font-weight:900;text-align:right;margin-bottom:8px}
 </style></head>
 <body>
-<div class="top">👑 KPDH V94 - ALL ADD - BLOG + TV + SEARCH + BACKEND</div>
-<p>V94 | <span style="color:#00E676">● ALL ONLINE</span> | <button onclick="checkUpdate()" style="padding:5px 10px;background:#00E676;color:#000">🔄 Auto Update</button> <span id="upd">✅ V94 Latest</span></p>
+<div class="top">👑 KPDH V95 - MATH ENGINE + BLOG + TV + SEARCH</div>
+<p>V95 | Math Engine: <span style="color:#00E676">● ONLINE</span> | <button onclick="checkUpdate()" style="padding:5px 10px;background:#00E676;color:#000">🔄 Auto Update</button> <span id="upd">✅ V95 Latest</span></p>
 <div class="cards">
+<div class="card">🧮 Math Solved<br><b id="cMath">0</b></div>
 <div class="card">📝 Blog<br><b id="cBlog">3</b></div>
 <div class="card">🎬 Reels<br><b id="cReels">0</b></div>
 <div class="card">📺 TV<br><b>12</b></div>
-<div class="card">📝 Journal<br><b id="cJournal">0</b></div>
-<div class="card">🎓 Student<br><b id="cStudent">0</b></div>
 </div>
 <div class="tabs">
-<button onclick="tab('blog')" class="on" id="t-blog">📝 BlogPost</button>
+<button onclick="tab('math')" class="on" id="t-math">🧮 Math Engine</button>
+<button onclick="tab('blog')" id="t-blog">📝 BlogPost</button>
 <button onclick="tab('editor')" id="t-editor">🎬 Editor</button>
 <button onclick="tab('search')" id="t-search">🔍 Search</button>
 <button onclick="tab('odia')" id="t-odia">📺 Odia TV</button>
 <button onclick="tab('hindi')" id="t-hindi">📺 Hindi TV</button>
-<button onclick="tab('journal')" id="t-journal">📝 Journal</button>
 <button onclick="tab('student')" id="t-student">🎓 Student</button>
-<button onclick="tab('gallery')" id="t-gallery">🖼️ Gallery</button>
-<button onclick="tab('voice')" id="t-voice">🎙️ Voice</button>
 <button onclick="tab('backend')" id="t-backend">📊 Backend</button>
 </div>
-<div class="wrap"><div id="prog"></div><div id="timer">30s</div><div id="badge">🆕 V94 ALL ADD</div><img id="bg" src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=540"><div id="road"></div><div id="dash"></div><div id="car">🚗</div><div id="charA">👧</div><div id="charB">👦</div><div id="nameA">Mili</div><div id="nameB">Raju</div><div id="bubbleA"></div><div id="bubbleB"></div><div id="feel">😊</div><div id="story">V94 All Add...</div><div id="scene">KPDH V94</div></div><br>
+<div class="wrap"><div id="prog"></div><div id="timer">30s</div><div id="badge">🆕 V95 MATH</div><img id="bg" src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=540"><div id="road"></div><div id="dash"></div><div id="car">🚗</div><div id="charA">👧</div><div id="charB">👦</div><div id="nameA">Mili</div><div id="nameB">Raju</div><div id="bubbleA"></div><div id="bubbleB"></div><div id="feel">😊</div><div id="story">V95 Math...</div><div id="scene">KPDH V95</div></div><br>
 
-<div class="panel on" id="p-blog">
-<b>📝 BLOGPOST - Publish + Share + Video!</b><br>
-<input id="bTitle" placeholder="Blog Title - Mili au Raju ra Jungle Yatra">
-<select id="bCat"><option>Kahani 📖</option><option>News 📰</option><option>Journal 📝</option><option>Student 🎓</option><option>Odia TV 📺</option><option>Motivation 💪</option></select>
+<div class="panel on" id="p-math">
+<b>🧮 KPDH MATH ENGINE - Python Engine bhali - Phone re!</b><br>
+<div id="calcOut">0</div>
+<div class="calc">
+<button onclick="calcPress('7')">7</button><button onclick="calcPress('8')">8</button><button onclick="calcPress('9')">9</button><button onclick="calcPress('/')" style="background:#FF6D00">÷</button>
+<button onclick="calcPress('4')">4</button><button onclick="calcPress('5')">5</button><button onclick="calcPress('6')">6</button><button onclick="calcPress('*')" style="background:#FF6D00">×</button>
+<button onclick="calcPress('1')">1</button><button onclick="calcPress('2')">2</button><button onclick="calcPress('3')">3</button><button onclick="calcPress('-')" style="background:#FF6D00">-</button>
+<button onclick="calcPress('0')">0</button><button onclick="calcPress('.')">.</button><button onclick="calcClear()" style="background:#FF1744">C</button><button onclick="calcPress('+')" style="background:#FF6D00">+</button>
+</div>
+<button onclick="calcEqual()" style="background:#00E676;color:#000;width:100%;padding:14px;font-size:18px">= SOLVE - Uttar Dekha!</button><br>
+<input id="mathQ" placeholder="Math Question Lekha - Jemiti: 25*4 + 100 = ?">
+<button onclick="solveMath()" style="background:#7C4DFF">🤖 AI Math Solve</button>
+<button onclick="mathToBlog()" style="background:#FF6D00">📝 Math ku Blog</button>
+<button onclick="mathToVideo()" style="background:#00E676;color:#000">🎬 Math ku Video</button><br>
+<span class="chip" onclick="quickMath('25*4')">25×4</span>
+<span class="chip" onclick="quickMath('100/4')">100÷4</span>
+<span class="chip" onclick="quickMath('15*15')">15²</span>
+<span class="chip" onclick="quickMath('(50+50)*2')">Gote Hisab</span>
+<div id="mathHistory"></div>
+<p><b>Student Pain:</b> Hisab lekha > Solve dabaa > Step-by-step uttar asiba!</p>
+</div>
+
+<div class="panel" id="p-blog">
+<b>📝 BLOGPOST</b><br>
+<input id="bTitle" placeholder="Blog Title">
+<select id="bCat"><option>Kahani 📖</option><option>News 📰</option><option>Math 🧮</option><option>Student 🎓</option></select>
 <input id="bAuthor" placeholder="Lekhak - Karunakar Hazra">
-<input id="bImg" placeholder="Blog Image Link - Khali thile Auto">
-<textarea id="bText" style="height:130px">Mili au Raju aji jungle ku gale. Seta sundar dina thila. Gacha, pakhi, phula - sabu dekhile. Singha asila, kintu dara nahin.
-
-Moral: Sanga thile dara nahi!</textarea><br>
-<button onclick="publishBlog()" style="background:#00E676;color:#000;font-size:16px;padding:12px 20px">🚀 PUBLISH BLOGPOST</button>
+<textarea id="bText" style="height:110px">Mili au Raju aji jungle ku gale. Sundar dina thila. Moral: Sanga thile dara nahi!</textarea><br>
+<button onclick="publishBlog()" style="background:#00E676;color:#000">🚀 PUBLISH BLOG</button>
 <button onclick="aiBlog()" style="background:#7C4DFF">🤖 AI Blog</button>
-<button onclick="blogToVideo()" style="background:#FF6D00">🎬 Blog ku Video</button><br>
-<span class="chip" onclick="loadSampleBlog(0)">📖 Sample 1</span><span class="chip" onclick="loadSampleBlog(1)">📖 Sample 2</span><span class="chip" onclick="loadSampleBlog(2)">📖 Sample 3</span>
-<hr><b>📰 SABU BLOGPOST</b><div id="blogList"></div>
+<button onclick="blogToVideo()" style="background:#FF6D00">🎬 Blog ku Video</button>
+<div id="blogList"></div>
 </div>
 
 <div class="panel" id="p-editor">
-<b>🎬 EDITOR - Auto + Manual + Edit</b><br>
-<textarea id="storyTxt">Mili: Raju, chal jungle road ku jiba!
+<b>🎬 EDITOR</b><br>
+<textarea id="storyTxt">Mili: Raju, chal jungle ku jiba!
 Raju: Haan Mili, chal! Building dekhila?
-Mili: Haan, bada sahar! Car chaluchi!</textarea><br>
+Mili: Haan, bada sahar!</textarea><br>
 <button onclick="aiStory()" style="background:#7C4DFF">🤖 AI Story</button>
 <button onclick="startListen()" style="background:#FF1744">🎤 MIC</button>
 <select id="lang"><option value="hi-IN">Hindi</option><option value="or-IN">Odia</option><option value="en-IN">English</option></select>
-<select id="dur"><option value="30">30 Sec</option><option value="60">60 Sec</option><option value="15">15 Sec</option></select>
-<select id="projType"><option>Reels</option><option>Blog Video</option><option>Journal</option><option>Student</option></select><br>
+<select id="dur"><option value="30">30 Sec</option><option value="60">60 Sec</option></select>
+<select id="projType"><option>Reels</option><option>Blog Video</option><option>Math Video</option></select><br>
 <button onclick="saveProject()" style="background:#00E676;color:#000">💾 Save Backend</button>
 <button onclick="autoWorld()" class="auto">🤖 AUTO REELS + DOWNLOAD</button><br>
 <button onclick="manualStart()" style="background:#FF1744">🔴 Manual</button>
 <button onclick="manualStop()" style="background:#00C853">⬇️ Export</button><br>
-<b>✂️ Edit:</b> <button onclick="setFilter('none')">Normal</button><button onclick="setFilter('sepia(1)')">Sepia</button><button onclick="setFilter('grayscale(1)')">B/W</button><button onclick="setFilter('hue-rotate(90deg)')">Color</button><button onclick="setFilter('brightness(1.4)')">Bright</button><br>
-<input id="myText" placeholder="Tuma Text - KPDH ❤️" oninput="document.getElementById('story').innerText=this.value">
-<button onclick="addEmoji('🔥')">🔥</button><button onclick="addEmoji('❤️')">❤️</button><button onclick="addEmoji('🎉')">🎉</button>
+<b>✂️ Edit:</b> <button onclick="setFilter('none')">Normal</button><button onclick="setFilter('sepia(1)')">Sepia</button><button onclick="setFilter('grayscale(1)')">B/W</button><button onclick="setFilter('hue-rotate(90deg)')">Color</button>
 </div>
 
 <div class="panel" id="p-search">
 <b>🔍 GOOGLE SEARCH</b><br>
 <input id="q" placeholder="Google re kana khojiba?">
 <button onclick="doSearch()" style="background:#00E676;color:#000">🔍 Search</button>
-<button onclick="searchToBlog()" style="background:#FF6D00">📝 Search ku Blog</button>
-<button onclick="searchToVideo()" style="background:#7C4DFF">🎬 Search ku Video</button><br>
+<button onclick="searchToBlog()" style="background:#FF6D00">📝 Search ku Blog</button><br>
 <span class="chip" onclick="quickSearch('Odia News Today')">📰 Odia News</span>
-<span class="chip" onclick="quickSearch('Odisha Weather')">🌧️ Weather</span>
-<span class="chip" onclick="quickSearch('Cricket Live')">🏏 Cricket</span>
-<span class="chip" onclick="quickSearch('Odia Song')">🎵 Odia Song</span>
-<div id="searchHistory"></div>
+<span class="chip" onclick="quickSearch('Math Formula')">🧮 Math Formula</span>
 </div>
 
 <div class="panel" id="p-odia">
-<b>📺 ODIA TV LIVE - 6 Channels</b><br>
+<b>📺 ODIA TV</b><br>
 <button onclick="playTV('odia','OTV - Odisha TV Live')" style="background:#FF1744">📺 OTV</button>
 <button onclick="playTV('odia','Kanak News Live')" style="background:#FF6D00">📺 Kanak</button>
 <button onclick="playTV('odia','Nandighosha TV Live')" style="background:#00C853">📺 Nandighosha</button>
-<button onclick="playTV('odia','News18 Odia Live')" style="background:#448AFF">📺 News18 Odia</button>
-<button onclick="playTV('odia','Zee Odisha Live')" style="background:#7C4DFF">📺 Zee Odisha</button>
-<button onclick="playTV('odia','Kalinga TV Live')" style="background:#FF1493">📺 Kalinga</button><br>
-<p id="odiaName">📺 Channel dabaa - YouTube Live kholiba!</p>
+<button onclick="playTV('odia','News18 Odia Live')" style="background:#448AFF">📺 News18 Odia</button><br>
+<p id="odiaName">📺 Channel dabaa!</p>
 <button onclick="tvToBlog('Odia')" style="background:#FF6D00">📝 TV ku Blog</button>
-<button onclick="tvToVideo('Odia')" style="background:#00E676;color:#000">🎬 TV ku Video</button>
 </div>
 
 <div class="panel" id="p-hindi">
-<b>📺 HINDI TV LIVE - 6 Channels</b><br>
+<b>📺 HINDI TV</b><br>
 <button onclick="playTV('hindi','Aaj Tak Live')" style="background:#FF1744">📺 Aaj Tak</button>
 <button onclick="playTV('hindi','ABP News Live')" style="background:#FF6D00">📺 ABP News</button>
 <button onclick="playTV('hindi','NDTV India Live')" style="background:#00C853">📺 NDTV</button>
-<button onclick="playTV('hindi','Zee News Live')" style="background:#448AFF">📺 Zee News</button>
-<button onclick="playTV('hindi','India TV Live')" style="background:#7C4DFF">📺 India TV</button>
-<button onclick="playTV('hindi','News24 Live')" style="background:#FF1493">📺 News24</button><br>
-<p id="hindiName">📺 Channel dabaa - YouTube Live kholiba!</p>
+<button onclick="playTV('hindi','Zee News Live')" style="background:#448AFF">📺 Zee News</button><br>
+<p id="hindiName">📺 Channel dabaa!</p>
 <button onclick="tvToBlog('Hindi')" style="background:#FF6D00">📝 TV ku Blog</button>
-<button onclick="tvToVideo('Hindi')" style="background:#00E676;color:#000">🎬 TV ku Video</button>
-</div>
-
-<div class="panel" id="p-journal">
-<b>📝 JOURNAL</b><br>
-<input id="jTitle" placeholder="Journal Title">
-<textarea id="jText">Aji TV re khabar dekhili. Sundar dina thila.</textarea><br>
-<button onclick="saveJournal()" style="background:#00E676;color:#000">💾 Journal Save</button>
-<button onclick="journalToVideo()" style="background:#FF6D00">🎬 Journal ku Video</button>
-<button onclick="journalToBlog()" style="background:#7C4DFF">📝 Journal ku Blog</button>
-<div id="journalList"></div>
 </div>
 
 <div class="panel" id="p-student">
-<b>🎓 STUDENT</b><br>
+<b>🎓 STUDENT - Math + Project</b><br>
 <input id="sName" placeholder="Student Naam">
 <select id="sClass"><option>Class 1</option><option>Class 5</option><option>Class 8</option><option>Class 10</option><option>College</option></select>
-<input id="sSubject" placeholder="Subject">
+<input id="sSubject" placeholder="Subject - Math">
 <textarea id="sText">Musa au Singha kahani - Moral: Chhota loka bi bada sahajya kari pare!</textarea><br>
 <button onclick="saveStudent()" style="background:#448AFF">💾 Student Save</button>
 <button onclick="studentToVideo()" style="background:#FF1493">🎬 Student Video</button>
@@ -166,87 +160,61 @@ Mili: Haan, bada sahar! Car chaluchi!</textarea><br>
 <div id="studentList"></div>
 </div>
 
-<div class="panel" id="p-gallery">
-<b>🖼️ IMAGE GALLERY - Dabaa - Background Badaliba!</b><br>
-<button onclick="showImgCat('all')">All</button><button onclick="showImgCat('lion')">🦁 Lion</button><button onclick="showImgCat('girl')">👧 Pori</button><button onclick="showImgCat('jungle')">🌳 Jungle</button><button onclick="showImgCat('city')">🏙️ City</button><button onclick="showImgCat('animal')">🐶 Animal</button>
-<div class="grid" id="imgGrid"></div><p>Selected: <span id="selImg">Lion</span></p>
-</div>
-
-<div class="panel" id="p-voice">
-<b>🎙️ VOICE GALLERY - 8 Voices</b><br>
-<div id="voiceGrid"></div><p>Selected: <span id="selVoice">Pori Voice</span></p>
-<label>Speed</label><input type="range" id="vRate" min="0.5" max="1.5" step="0.1" value="1">
-</div>
-
 <div class="panel" id="p-backend">
-<b>📊 BACKEND - Sabu Data!</b><br>
+<b>📊 BACKEND</b><br>
 <table style="width:100%;font-size:13px"><tr><th>Date</th><th>Title</th><th>Type</th></tr><tbody id="backendTable"></tbody></table><br>
-<button onclick="exportBackend()" style="background:#00E676;color:#000">⬇️ Backend JSON Download</button>
-<button onclick="clearBackend()" style="background:#FF1744">🗑️ Sabu Clear</button>
-<p>Backend: Blog + Reels + Journal + Student - Sabu LocalStorage re - Phone band hele bi rahiba!</p>
+<button onclick="exportBackend()" style="background:#00E676;color:#000">⬇️ Backend JSON</button>
+<button onclick="clearBackend()" style="background:#FF1744">🗑️ Clear</button>
 </div>
-<p id="msg">V94 ALL ADD Ready!</p>
+<p id="msg">V95 Math Engine Ready!</p>
 <canvas id="c" width="540" height="960" style="display:none"></canvas>
 <script>
-let rec=null,chunks=[],scenes=[],si=0,recog=null,timer=null,progTimer=null,secLeft=30,totalDur=30,selVoiceObj={pitch:1.4,rate:1};
+let rec=null,chunks=[],scenes=[],si=0,recog=null,timer=null,progTimer=null,secLeft=30,totalDur=30,selVoiceObj={pitch:1.4,rate:1},calcVal='';
 function tab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));document.getElementById('p-'+id).classList.add('on');document.getElementById('t-'+id).classList.add('on')}
-function checkUpdate(){document.getElementById('upd').innerText='🔄 Checking...';setTimeout(()=>{document.getElementById('upd').innerText='✅ V94 Latest'},1000)}
-function addEmoji(e){document.getElementById('feel').innerText=e}
-function setFilter(f){document.getElementById('bg').style.filter=f}
+function checkUpdate(){document.getElementById('upd').innerText='🔄 Checking...';setTimeout(()=>{document.getElementById('upd').innerText='✅ V95 Latest'},1000)}
+// MATH ENGINE - Python Engine bhali - JS re!
+function calcPress(v){calcVal+=v;document.getElementById('calcOut').innerText=calcVal}
+function calcClear(){calcVal='';document.getElementById('calcOut').innerText='0'}
+function calcEqual(){try{let ans=eval(calcVal);document.getElementById('calcOut').innerText=calcVal+' = '+ans;addMathHistory(calcVal,ans);calcVal=''+ans}catch(e){document.getElementById('calcOut').innerText='Bhula Hisab!'} }
+function solveMath(){let q=document.getElementById('mathQ').value.trim().replace('=','').replace('?','');if(!q){alert('Hisab lekha!');return}try{let ans=eval(q);document.getElementById('calcOut').innerText=q+' = '+ans;addMathHistory(q,ans);speechSynthesis.cancel();let u=new SpeechSynthesisUtterance('Uttar hela '+ans);u.lang='hi-IN';speechSynthesis.speak(u)}catch(e){document.getElementById('calcOut').innerText='Bhula Hisab - Thik se lekha!'}}
+function quickMath(q){document.getElementById('mathQ').value=q;solveMath()}
+function addMathHistory(q,a){let h=JSON.parse(localStorage.getItem('kpdh_math')||'[]');h.unshift({q:q,a:a,d:new Date().toLocaleDateString('en-IN')});localStorage.setItem('kpdh_math',JSON.stringify(h));renderMath();document.getElementById('cMath').innerText=h.length}
+function renderMath(){let h=JSON.parse(localStorage.getItem('kpdh_math')||'[]');let d=document.getElementById('mathHistory');d.innerHTML='<b>� history:</b><br>';h.slice(0,5).forEach(x=>{d.innerHTML+='<div class=item>🧮 '+x.q+' = <b>'+x.a+'</b> | '+x.d+'</div>'});document.getElementById('cMath').innerText=h.length}
+renderMath();
+function mathToBlog(){let q=document.getElementById('mathQ').value||calcVal;document.getElementById('bTitle').value='Math Hisab - '+q;document.getElementById('bCat').value='Math 🧮';document.getElementById('bText').value='Aji Math Engine re hisab kali: '+q+'\n\nUttar milila! Math bahut maja!\n\nTume bi try kara - KPDH V95!';tab('blog')}
+function mathToVideo(){let q=document.getElementById('mathQ').value||'25*4';let ans='';try{ans=eval(q)}catch(e){ans='100'}document.getElementById('storyTxt').value='Teacher: Pila mane, '+q+' ra uttar kana?\nPila: Sir, uttar '+ans+'!\nTeacher: Bahut bhala! Thik heichi!';tab('editor');autoWorld()}
 // BLOG
 let DEFAULT_BLOGS=[
-{title:'Mili au Raju ra Jungle Yatra 🌳',cat:'Kahani 📖',author:'Karunakar Hazra',date:'29 Dec 2026',img:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600',text:'Mili au Raju aji jungle ku gale. Seta sundar dina thila.\n\nGacha, pakhi, phula - sabu dekhile. Singha asila, kintu dara nahin.\n\nMoral: Sanga thile dara nahi!\n\n#KPDH #OdiaStory',views:342},
-{title:'Singha au Musa - Chhota Sanga 🦁🐭',cat:'Kahani 📖',author:'Karunakar Hazra',date:'28 Dec 2026',img:'https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600',text:'Singha jungle ra raja. Musa chhota pila.\n\nSingha jala re fasigala. Musa jala katila.\n\nMoral: Chhota loka bi bada sahajya kari pare!',views:287},
-{title:'Odisha News - Aji ra Bada Khabar 📰',cat:'News 📰',author:'KPDH News',date:'29 Dec 2026',img:'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600',text:'Bhubaneswar re aji sundar pagu. Loka mane khusi.\n\nKPDH V94 re ebe Blog, TV, Search sabu ekathare!',views:512}
+{title:'Mili au Raju ra Jungle Yatra 🌳',cat:'Kahani 📖',author:'Karunakar Hazra',date:'29 Dec 2026',img:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600',text:'Mili au Raju aji jungle ku gale. Sundar dina thila.\n\nMoral: Sanga thile dara nahi!',views:342},
+{title:'Singha au Musa 🦁🐭',cat:'Kahani 📖',author:'Karunakar Hazra',date:'28 Dec 2026',img:'https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600',text:'Singha jala re fasigala. Musa jala katila.\n\nMoral: Chhota loka bi bada sahajya kari pare!',views:287},
+{title:'Math Hisab - 25 x 4 = 100 🧮',cat:'Math 🧮',author:'KPDH Math',date:'29 Dec 2026',img:'https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=600',text:'Aji Math Engine re 25 x 4 kali.\n\nUttar: 100!\n\nMath bahut maja!',views:198}
 ];
 function getBlogs(){try{let s=JSON.parse(localStorage.getItem('kpdh_blogs')||'null');if(!s){localStorage.setItem('kpdh_blogs',JSON.stringify(DEFAULT_BLOGS));return DEFAULT_BLOGS}return s}catch(e){return DEFAULT_BLOGS}}
-function publishBlog(){let t=document.getElementById('bTitle').value.trim();let txt=document.getElementById('bText').value.trim();if(!t||!txt){alert('Title + Blog lekha!');return}let arr=getBlogs();arr.unshift({title:t,cat:document.getElementById('bCat').value,author:document.getElementById('bAuthor').value||'KPDH User',date:new Date().toLocaleDateString('en-IN'),img:document.getElementById('bImg').value.trim()||'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600',text:txt,views:Math.floor(Math.random()*100)+10});localStorage.setItem('kpdh_blogs',JSON.stringify(arr));renderBlogs();updateCounts();document.getElementById('msg').innerText='🚀 Blog Publish! '+t}
-function aiBlog(){let a=['Mili au Raju ra Nua Yatra 🌳\n\nMili kahila: Raju, chal nua jagaku jiba!\nRaju kahila: Haan chal!\n\nDui jana bahut khusi hele.','Singha au Musa ra Sanga 🦁\n\nSingha bhoka thila. Musa kahila: Mu tote sahajya karibi!','Odisha ra Sundar Dina ☀️\n\nAji Bhubaneswar re sundar pagu. Pila mane school ku gale.'];let r=a[Math.floor(Math.random()*a.length)];document.getElementById('bTitle').value=r.split('\n')[0];document.getElementById('bText').value=r}
-function loadSampleBlog(i){let b=DEFAULT_BLOGS[i];document.getElementById('bTitle').value=b.title;document.getElementById('bCat').value=b.cat;document.getElementById('bAuthor').value=b.author;document.getElementById('bImg').value=b.img;document.getElementById('bText').value=b.text}
-function renderBlogs(){let arr=getBlogs();let d=document.getElementById('blogList');d.innerHTML='';arr.forEach((b,i)=>{d.innerHTML+='<div class=item><img class=blogImg src="'+b.img+'"><div class=blogTitle>'+b.title+'</div><div class=blogMeta>✍️ '+b.author+' | 📅 '+b.date+' | '+b.cat+' | 👁️ '+b.views+'</div><div class=blogText>'+b.text+'</div><br><button onclick="shareBlog('+i+')" style="background:#25D366">📲 WhatsApp</button><button onclick="copyBlog('+i+')" style="background:#FF6D00">📋 Copy</button><button onclick="blogToVideoIdx('+i+')" style="background:#7C4DFF">🎬 Video</button><button onclick="deleteBlog('+i+')" style="background:#FF1744">🗑️ Delete</button></div>'});document.getElementById('cBlog').innerText=arr.length}
-function shareBlog(i){let b=getBlogs()[i];window.open('https://wa.me/?text='+encodeURIComponent('📝 *'+b.title+'*\n\n'+b.text+'\n\n- '+b.author+' | KPDH V94'),'_blank')}
-function copyBlog(i){let b=getBlogs()[i];let ta=document.createElement('textarea');ta.value=b.title+'\n\n'+b.text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();document.getElementById('msg').innerText='📋 Blog Copy Heigala!'}
+function publishBlog(){let t=document.getElementById('bTitle').value.trim();let txt=document.getElementById('bText').value.trim();if(!t||!txt){alert('Title + Blog lekha!');return}let arr=getBlogs();arr.unshift({title:t,cat:document.getElementById('bCat').value,author:document.getElementById('bAuthor').value||'KPDH User',date:new Date().toLocaleDateString('en-IN'),img:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600',text:txt,views:10});localStorage.setItem('kpdh_blogs',JSON.stringify(arr));renderBlogs();document.getElementById('msg').innerText='🚀 Blog Publish!'}
+function aiBlog(){let a=['Mili au Raju ra Nua Yatra 🌳\n\nMili kahila: Raju, chal nua jagaku jiba!\nRaju kahila: Haan chal!','Math ra Maja 🧮\n\nAji 25 x 4 = 100 kali. Math bahut maja!'];let r=a[Math.floor(Math.random()*a.length)];document.getElementById('bTitle').value=r.split('\n')[0];document.getElementById('bText').value=r}
+function renderBlogs(){let arr=getBlogs();let d=document.getElementById('blogList');d.innerHTML='';arr.forEach((b,i)=>{d.innerHTML+='<div class=item><img class=blogImg src="'+b.img+'"><div class=blogTitle>'+b.title+'</div><div class=blogMeta>✍️ '+b.author+' | '+b.date+' | '+b.cat+' | 👁️ '+b.views+'</div><div class=blogText>'+b.text+'</div><br><button onclick="shareBlog('+i+')" style="background:#25D366">📲 WhatsApp</button><button onclick="blogToVideoIdx('+i+')" style="background:#7C4DFF">🎬 Video</button></div>'});document.getElementById('cBlog').innerText=arr.length}
+function shareBlog(i){let b=getBlogs()[i];window.open('https://wa.me/?text='+encodeURIComponent('📝 *'+b.title+'*\n\n'+b.text), '_blank')}
 function blogToVideoIdx(i){let b=getBlogs()[i];document.getElementById('storyTxt').value='Mili: '+b.title+'\nRaju: '+b.text.slice(0,80)+'\nMili: Bahut sundar!';tab('editor');autoWorld()}
-function blogToVideo(){document.getElementById('storyTxt').value='Mili: '+document.getElementById('bTitle').value+'\nRaju: '+document.getElementById('bText').value.slice(0,80)+'\nMili: Bahut sundar!';tab('editor');autoWorld()}
-function deleteBlog(i){if(confirm('Delete?')){let arr=getBlogs();arr.splice(i,1);localStorage.setItem('kpdh_blogs',JSON.stringify(arr));renderBlogs();updateCounts()}}
+function blogToVideo(){document.getElementById('storyTxt').value='Mili: '+document.getElementById('bTitle').value+'\nRaju: '+document.getElementById('bText').value.slice(0,80);tab('editor');autoWorld()}
 renderBlogs();
-// SEARCH
-function doSearch(){let q=document.getElementById('q').value.trim();if(!q){alert('Kana khojiba?');return}let h=JSON.parse(localStorage.getItem('kpdh_search')||'[]');h.unshift(q);localStorage.setItem('kpdh_search',JSON.stringify(h));renderSearch();window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');document.getElementById('msg').innerText='🔍 '+q}
+function doSearch(){let q=document.getElementById('q').value.trim();if(!q){alert('Kana khojiba?');return}window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank')}
 function quickSearch(q){document.getElementById('q').value=q;doSearch()}
-function renderSearch(){let h=JSON.parse(localStorage.getItem('kpdh_search')||'[]');let d=document.getElementById('searchHistory');d.innerHTML='';h.slice(0,5).forEach(q=>{d.innerHTML+='<span class=chip onclick="quickSearch(\''+q+'\')">🔍 '+q+'</span>'})}
-renderSearch();
-function searchToBlog(){let q=document.getElementById('q').value||'Google News';document.getElementById('bTitle').value='Google Search: '+q;document.getElementById('bCat').value='News 📰';document.getElementById('bText').value='Aji Google re '+q+' khojili.\n\nBahut khabar milila. Mu Blog re lekhili.';tab('blog')}
-function searchToVideo(){let q=document.getElementById('q').value||'Google News';document.getElementById('storyTxt').value='Mili: Raju, Google re '+q+' khojili!\nRaju: Kana milila?\nMili: Bahut sundar khabar!';tab('editor');autoWorld()}
-// TV
+function searchToBlog(){let q=document.getElementById('q').value||'Google News';document.getElementById('bTitle').value='Google Search: '+q;document.getElementById('bText').value='Aji Google re '+q+' khojili. Bahut khabar milila.';tab('blog')}
 function playTV(lang,name){document.getElementById(lang+'Name').innerText='📺 '+name+' - LIVE!';window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(name),'_blank')}
-function tvToBlog(lang){document.getElementById('bTitle').value=lang+' TV Khabar - Aji ra Bada Khabar';document.getElementById('bCat').value='Odia TV 📺';document.getElementById('bText').value='Aji '+lang+' TV re khabar dekhili.\n\nBada khabar asila. Loka khusi.';tab('blog')}
-function tvToVideo(lang){document.getElementById('storyTxt').value='Mili: Raju, '+lang+' TV re khabar dekhila?\nRaju: Haan!\nMili: Bahut sundar!';tab('editor');autoWorld()}
-// JOURNAL + STUDENT
+function tvToBlog(lang){document.getElementById('bTitle').value=lang+' TV Khabar';document.getElementById('bText').value='Aji '+lang+' TV re khabar dekhili. Bada khabar asila.';tab('blog')}
 function getData(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}}
 function setData(k,v){localStorage.setItem(k,JSON.stringify(v));updateCounts();renderBackend()}
 function saveProject(){let arr=getData('kpdh_projects');arr.unshift({date:new Date().toLocaleDateString('en-IN'),title:document.getElementById('storyTxt').value.slice(0,40),type:document.getElementById('projType').value});setData('kpdh_projects',arr)}
-function saveJournal(){let arr=getData('kpdh_journal');arr.unshift({date:new Date().toLocaleDateString('en-IN'),title:document.getElementById('jTitle').value||'Journal',text:document.getElementById('jText').value});setData('kpdh_journal',arr);renderJournal()}
 function saveStudent(){let arr=getData('kpdh_student');arr.unshift({date:new Date().toLocaleDateString('en-IN'),name:document.getElementById('sName').value||'Student',cls:document.getElementById('sClass').value,sub:document.getElementById('sSubject').value,text:document.getElementById('sText').value});setData('kpdh_student',arr);renderStudent()}
-function journalToVideo(){document.getElementById('storyTxt').value='Mili: '+document.getElementById('jText').value.slice(0,100)+'\nRaju: Wah! Sundar!';tab('editor');autoWorld()}
 function studentToVideo(){document.getElementById('storyTxt').value='Pila: '+document.getElementById('sText').value.slice(0,100)+'\nTeacher: Bahut bhala!';tab('editor');autoWorld()}
-function journalToBlog(){document.getElementById('bTitle').value=document.getElementById('jTitle').value||'Journal';document.getElementById('bCat').value='Journal 📝';document.getElementById('bText').value=document.getElementById('jText').value;tab('blog')}
-function studentToBlog(){document.getElementById('bTitle').value='Student Project - '+(document.getElementById('sName').value||'Student');document.getElementById('bCat').value='Student 🎓';document.getElementById('bText').value=document.getElementById('sText').value;tab('blog')}
-function renderJournal(){let arr=getData('kpdh_journal');let d=document.getElementById('journalList');d.innerHTML='';arr.slice(0,5).forEach(j=>{d.innerHTML+='<div class=item><b>📝 '+j.title+'</b> - '+j.date+'<br>'+j.text.slice(0,100)+'</div>'})}
+function studentToBlog(){document.getElementById('bTitle').value='Student - '+(document.getElementById('sName').value||'Student');document.getElementById('bText').value=document.getElementById('sText').value;tab('blog')}
 function renderStudent(){let arr=getData('kpdh_student');let d=document.getElementById('studentList');d.innerHTML='';arr.slice(0,5).forEach(s=>{d.innerHTML+='<div class=item><b>🎓 '+s.name+'</b> - '+s.cls+'<br>'+s.text.slice(0,100)+'</div>'})}
-function renderBackend(){let tb=document.getElementById('backendTable');tb.innerHTML='';getBlogs().slice(0,5).forEach(b=>{tb.innerHTML+='<tr><td>'+b.date+'</td><td>'+b.title.slice(0,30)+'</td><td>BlogPost</td></tr>'});getData('kpdh_projects').slice(0,5).forEach(p=>{tb.innerHTML+='<tr><td>'+p.date+'</td><td>'+p.title.slice(0,30)+'</td><td>'+p.type+'</td></tr>'});if(tb.innerHTML=='')tb.innerHTML='<tr><td colspan=3>Khali</td></tr>'}
-function updateCounts(){document.getElementById('cReels').innerText=getData('kpdh_projects').length;document.getElementById('cJournal').innerText=getData('kpdh_journal').length;document.getElementById('cStudent').innerText=getData('kpdh_student').length}
-function exportBackend(){let data={blogs:getBlogs(),projects:getData('kpdh_projects'),journal:getData('kpdh_journal'),student:getData('kpdh_student')};let b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-V94-backend.json';a.click()}
-function clearBackend(){if(confirm('Sabu delete?')){localStorage.removeItem('kpdh_projects');localStorage.removeItem('kpdh_journal');localStorage.removeItem('kpdh_student');localStorage.removeItem('kpdh_blogs');renderBlogs();renderJournal();renderStudent();updateCounts();renderBackend()}}
-updateCounts();renderBackend();renderJournal();renderStudent();
-// GALLERY + VOICE
-let IMAGES=[{id:'photo-1546182990-dffeafbe841d',name:'Lion',cat:'lion'},{id:'photo-1544005313-94ddf0286df2',name:'Pori',cat:'girl'},{id:'photo-1531123897727-8f129e1688ce',name:'Pori 2',cat:'girl'},{id:'photo-1441974231531-c6227db76b6e',name:'Jungle',cat:'jungle'},{id:'photo-1447752875215-b2761acb3c5d',name:'Forest',cat:'jungle'},{id:'photo-1449824913935-59a10b8d2000',name:'City',cat:'city'},{id:'photo-1477959858617-67f85cf4f1df',name:'City Night',cat:'city'},{id:'photo-1543466835-00a7907e9de1',name:'Kukur',cat:'animal'},{id:'photo-1557050542-4aaa5a7f8c8f',name:'Hati',cat:'animal'},{id:'photo-1585110396000-c9ffd4e4b308',name:'Khargosh',cat:'animal'},{id:'photo-1490750967868-88aa4486c946',name:'Phula',cat:'jungle'},{id:'photo-1507525428034-b723cf961d3e',name:'Beach',cat:'jungle'}];
-function showImgCat(cat){let g=document.getElementById('imgGrid');g.innerHTML='';IMAGES.filter(i=>cat=='all'||i.cat==cat).forEach(im=>{let e=document.createElement('img');e.src='https://images.unsplash.com/'+im.id+'?w=200';e.onclick=()=>{document.getElementById('bg').src='https://images.unsplash.com/'+im.id+'?w=540';document.getElementById('selImg').innerText=im.name};g.appendChild(e)})}
-showImgCat('all');
-let VOICES=[{name:'Pori Voice 👧',pitch:1.4,rate:1},{name:'Pua Voice 👦',pitch:0.7,rate:1},{name:'Pila Voice 🧒',pitch:1.8,rate:1.2},{name:'Budha Voice 👴',pitch:0.5,rate:0.7},{name:'Teacher Voice 🎓',pitch:1,rate:0.8},{name:'News Voice 📰',pitch:0.9,rate:1},{name:'Cartoon Voice 🤣',pitch:1.6,rate:1.1},{name:'Sadhu Voice 🧘',pitch:0.6,rate:0.8}];
-function renderVoices(){let g=document.getElementById('voiceGrid');g.innerHTML='';VOICES.forEach((v,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML='<span>'+v.name+'</span> <button onclick="selV('+i+')">Select</button> <button onclick="playV('+i+')">▶️</button>';g.appendChild(d)})}
-function selV(i){selVoiceObj=VOICES[i];document.getElementById('selVoice').innerText=selVoiceObj.name}
-function playV(i){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance('Namaskar! Mu '+VOICES[i].name);u.lang=document.getElementById('lang').value;u.pitch=VOICES[i].pitch;u.rate=VOICES[i].rate;speechSynthesis.speak(u)}
-renderVoices();
+function renderBackend(){let tb=document.getElementById('backendTable');tb.innerHTML='';getBlogs().slice(0,5).forEach(b=>{tb.innerHTML+='<tr><td>'+b.date+'</td><td>'+b.title.slice(0,30)+'</td><td>Blog</td></tr>'});getData('kpdh_projects').slice(0,5).forEach(p=>{tb.innerHTML+='<tr><td>'+p.date+'</td><td>'+p.title.slice(0,30)+'</td><td>'+p.type+'</td></tr>'});if(tb.innerHTML=='')tb.innerHTML='<tr><td colspan=3>Khali</td></tr>'}
+function updateCounts(){document.getElementById('cReels').innerText=getData('kpdh_projects').length}
+function exportBackend(){let data={blogs:getBlogs(),projects:getData('kpdh_projects'),math:JSON.parse(localStorage.getItem('kpdh_math')||'[]')};let b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-V95-backend.json';a.click()}
+function clearBackend(){if(confirm('Sabu delete?')){localStorage.removeItem('kpdh_projects');localStorage.removeItem('kpdh_blogs');localStorage.removeItem('kpdh_math');renderBlogs();renderMath();renderBackend()}}
+updateCounts();renderBackend();renderStudent();
+function setFilter(f){document.getElementById('bg').style.filter=f}
 function aiStory(){document.getElementById('storyTxt').value='Mili: Raju, chal jungle ku jiba!\nRaju: Haan, chal!\nMili: Dekha, singha asuchi!\nRaju: Dara nahi, mu achhi!'}
 function startListen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Chrome re khola!');return}recog=new SR();recog.lang=document.getElementById('lang').value;recog.continuous=true;recog.interimResults=true;recog.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';document.getElementById('storyTxt').value=t};recog.start()}
 function charFor(n){n=n.toLowerCase();if(n.includes('mili')||n.includes('pori'))return '👧';if(n.includes('raju'))return '👦';if(n.includes('teacher'))return '👨‍🏫';if(n.includes('singha'))return '🦁';if(n.includes('musa'))return '🐭';return '😊'}
@@ -256,8 +224,8 @@ setTimeout(()=>{let s=document.getElementById('c').captureStream(30);rec=new Med
 function manualStart(){autoWorld()}
 function manualStop(){finish()}
 function speakScene(){let sc=scenes[si];speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(sc.name+', '+sc.t);u.lang=document.getElementById('lang').value;u.rate=selVoiceObj.rate;u.pitch=sc.name.toLowerCase().includes('mili')?selVoiceObj.pitch:0.8;speechSynthesis.speak(u)}
-function finish(){if(rec&&rec.state=='recording'){rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-V94-'+Date.now()+'.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!'}}}
-function showScene(){let sc=scenes[si];document.getElementById('charA').innerText=scenes[0].ch;document.getElementById('charB').innerText=scenes.length>1?scenes[1].ch:'👦';document.getElementById('nameA').innerText=scenes[0].name;document.getElementById('nameB').innerText=scenes.length>1?scenes[1].name:'Raju';document.getElementById('bubbleA').style.display='none';document.getElementById('bubbleB').style.display='none';if(si%2==0){let b=document.getElementById('bubbleA');b.style.display='block';b.innerText=sc.name+': '+sc.t}else{let b=document.getElementById('bubbleB');b.style.display='block';b.innerText=sc.name+': '+sc.t}document.getElementById('feel').innerText=sc.feel;document.getElementById('story').innerText=sc.name+' kohila...';document.getElementById('scene').innerText='V94 '+(si+1)+'/'+scenes.length}
+function finish(){if(rec&&rec.state=='recording'){rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-V95-'+Date.now()+'.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!'}}}
+function showScene(){let sc=scenes[si];document.getElementById('charA').innerText=scenes[0].ch;document.getElementById('charB').innerText=scenes.length>1?scenes[1].ch:'👦';document.getElementById('nameA').innerText=scenes[0].name;document.getElementById('nameB').innerText=scenes.length>1?scenes[1].name:'Raju';document.getElementById('bubbleA').style.display='none';document.getElementById('bubbleB').style.display='none';if(si%2==0){let b=document.getElementById('bubbleA');b.style.display='block';b.innerText=sc.name+': '+sc.t}else{let b=document.getElementById('bubbleB');b.style.display='block';b.innerText=sc.name+': '+sc.t}document.getElementById('feel').innerText=sc.feel;document.getElementById('story').innerText=sc.name+' kohila...';document.getElementById('scene').innerText='V95 '+(si+1)+'/'+scenes.length}
 let cv=document.getElementById('c'),ctx=cv.getContext('2d'),bgI=document.getElementById('bg');
 function draw(){if(bgI.complete&&bgI.naturalWidth>0)ctx.drawImage(bgI,0,0,540,960);else{ctx.fillStyle='#222';ctx.fillRect(0,0,540,960)}ctx.textAlign='center';let sc=scenes[si]||{name:'Mili',t:'',feel:'😊'};ctx.font='80px sans-serif';ctx.fillText(sc.feel||'😊',270,350);ctx.fillStyle='white';ctx.font='900 32px sans-serif';ctx.fillText(sc.name+': '+sc.t,270,250,500);requestAnimationFrame(draw)}draw();
 </script>
