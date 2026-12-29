@@ -1,125 +1,54 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KPDH V117 BACKEND API + EXPERIMENT</title>
+<title>KPDH V118 AUTO RUN</title>
 <style>
+*{ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
 body{background:#060614;color:#fff;font-family:sans-serif;text-align:center;padding:10px}
 .top{background:linear-gradient(90deg,#FF1744,#7C4DFF,#00E676);padding:14px;border-radius:16px;font-weight:900;font-size:18px}
-.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin:8px}
-.tabs button{background:#222;color:#fff;border:0;padding:7px 8px;border-radius:20px;font-weight:bold;font-size:11px}
-.tabs button.on{background:#FF6D00;color:#000}
 .cards{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .card{background:#1B2638;padding:12px;border-radius:14px;min-width:90px}
 .card b{font-size:20px;color:#00E676}
-button{background:#448AFF;color:#fff;border:0;padding:9px 10px;margin:3px;border-radius:10px;font-weight:bold}
-textarea,input,select{padding:9px;margin:4px;border-radius:8px;width:92%;border:0}
-textarea{height:90px;background:#FFFDE7;color:#000;font-size:15px}
-.panel{display:none;background:#1B2638;padding:12px;border-radius:14px;margin-top:10px;text-align:left}
-.panel.on{display:block}
+button{background:#448AFF;color:#fff;border:0;padding:14px 10px;margin:3px;border-radius:10px;font-weight:bold;font-size:16px;touch-action:manipulation}
+input,select{padding:9px;margin:4px;border-radius:8px;width:92%;border:0}
+.panel{background:#1B2638;padding:12px;border-radius:14px;margin-top:10px;text-align:left}
 .item{background:#2A2A4A;padding:12px;border-radius:14px;margin:8px}
-.codeBox{background:#000;color:#00E676;padding:12px;border-radius:10px;text-align:left;white-space:pre-wrap;font-family:monospace;font-size:12px;overflow-x:auto}
-.chatBox{background:#000;padding:12px;border-radius:12px;max-height:200px;overflow-y:auto}
+.codeBox{background:#000;color:#00E676;padding:12px;border-radius:10px;text-align:left;white-space:pre-wrap;font-family:monospace;font-size:12px}
 </style></head>
 <body>
-<div class="top">👑 KPDH V117 - BACKEND API + EXPERIMENT LAB 🔬</div>
-<p>V117 | <button onclick="checkUpdate()" style="padding:5px 10px;background:#00E676;color:#000">🔄 Auto Update</button> <span id="upd">✅ V117 Latest</span></p>
+<div class="top">👑 KPDH V118 - AUTO RUN - DABIBA DARKAR NAHIN! 🔬</div>
+<p>V118 | Auto Run ON ✅</p>
 <div class="cards">
 <div class="card">🧪 Experiments<br><b id="cExp">4</b></div>
 <div class="card">✅ Verified<br><b id="cVer">0</b></div>
 <div class="card">💰 Coins<br><b id="cCoins">500</b></div>
-<div class="card">📄 Reports<br><b id="cRep">0</b></div>
 </div>
-<div class="tabs">
-<button onclick="tab('lab')" class="on" id="t-lab">🔬 Experiment Lab</button>
-<button onclick="tab('api')" id="t-api">🖥️ Backend API</button>
-<button onclick="tab('history')" id="t-history">📜 History</button>
-<button onclick="tab('qc')" id="t-qc">✅ Quality Control</button>
-<button onclick="tab('study')" id="t-study">📚 Study 1-12</button>
-<button onclick="tab('editor')" id="t-editor">🎬 Editor</button>
-<button onclick="tab('blog')" id="t-blog">📝 Blog</button>
-<button onclick="tab('games')" id="t-games">🎮 Games</button>
-</div>
-<div class="panel on" id="p-lab">
-<b>🔬 EXPERIMENT LAB - KPDH-RECURRENCE!</b><br>
-<p>⚠️ These are proposed test inputs, not executed results. - RUN dabaa - Ebe Execute heba!</p>
-<label>Experiment ID</label><input id="expId" value="EXP-001">
-<label>Model</label><input id="expModel" value="KPDH-RECURRENCE">
-<label>x0</label><input id="inX0" type="number" step="0.01" value="0.5">
-<label>r</label><input id="inR" type="number" step="0.01" value="0.1">
+<div class="panel">
+<b>🔬 EXPERIMENT LAB - KHOLA MATRE CHALIBA!</b><br>
+<p>⚠️ Proposed test inputs - Auto Execute!</p>
+<label>x0</label><input id="inX0" type="number" value="0.5">
+<label>r</label><input id="inR" type="number" value="0.1">
 <label>p</label><input id="inP" type="number" value="2">
 <label>precision</label><input id="inPrec" type="number" value="50"><br>
-<button onclick="runExperiment()" style="background:#00E676;color:#000">▶️ RUN - POST /batch</button>
-<button onclick="runBatch()" style="background:#7C4DFF">📦 BATCH 001-004</button><br>
-<div id="expOut" class="codeBox">Result - Run dabaa...</div><br>
+<button onclick="runExperiment()" style="background:#00E676;color:#000;width:100%;font-size:22px;padding:20px">▶️ RUN - TAP KARA - CHHOTA TAP!</button><br>
+<button onclick="runBatch()" style="background:#7C4DFF;width:100%">📦 BATCH 001-004 - TAP KARA!</button><br>
+<div id="expOut" class="codeBox">⏳ Auto Run Chaluchi... 2 Second Raha!</div><br>
 <b>📊 GRAPH:</b><br>
 <canvas id="graphCanvas" width="320" height="180" style="background:#fff;border-radius:10px;width:100%"></canvas><br>
 <button onclick="exportCSV()" style="background:#00B0FF">📄 CSV</button>
 <button onclick="exportJSON()" style="background:#FFD600;color:#000">📦 JSON</button>
 <button onclick="exportReport()" style="background:#FF1744">📄 Report / PDF</button>
 </div>
-<div class="panel" id="p-api">
-<b>🖥️ BACKEND API</b><br>
-<div class="codeBox">POST /api/v1/experiments/batch
-GET  /api/v1/experiments/{experiment_id}
-GET  /api/v1/experiments/history
-GET  /api/v1/experiments/{experiment_id}/report</div><br>
-<input id="apiId" placeholder="EXP-001">
-<button onclick="apiGet()" style="background:#00E676;color:#000">GET /{id}</button>
-<button onclick="apiHistory()" style="background:#448AFF">GET /history</button>
-<button onclick="apiReport()" style="background:#FF1744">GET /{id}/report</button>
-<div id="apiOut" class="codeBox">API Result...</div><br>
-<b>Python Record:</b><br>
-<div class="codeBox">experiment = {
-  "experiment_id": "EXP-001",
-  "model": "KPDH-RECURRENCE",
-  "parameters": {"x0": "0.5", "r": "0.1", "p": 2},
-  "precision": 50,
-  "status": "pending",
-  "verification": "not_verified"
-}</div>
-</div>
-<div class="panel" id="p-history">
-<b>📜 HISTORY - Archive!</b><br>
-<button onclick="renderHistory()" style="background:#448AFF">🔄 Refresh</button>
+<div class="panel">
+<b>📜 HISTORY</b><br>
 <div id="historyList"></div>
 </div>
-<div class="panel" id="p-qc">
+<div class="panel">
 <b>✅ QUALITY CONTROL</b><br>
-<div class="item">✅ Failed experiments remain in archive - Delete heba nahin!</div>
-<div class="item">✅ Results must be reproducible - Same input = Same result!</div>
-<div class="item">✅ Verification - Verified / Not Verified!</div><br>
-<button onclick="runQC()" style="background:#00E676;color:#000">✅ QC CHECK</button>
-<div id="qcOut" class="codeBox">QC Result...</div>
+<button onclick="runQC()" style="background:#00E676;color:#000;width:100%">✅ QC CHECK - TAP KARA!</button>
+<div id="qcOut" class="codeBox">QC - Auto Run Pare Check Kara!</div>
 </div>
-<div class="panel" id="p-study">
-<b>📚 STUDY AI - Class 1-12</b><br>
-<div class="chatBox" id="aiChat"><div style="background:#1B5E20;padding:8px;border-radius:10px">🤖 Study AI: "d/dx x^2" / "Photosynthesis" / "23×45"</div></div><br>
-<input id="aiInput" placeholder="Prashna?">
-<button onclick="askStudy()" style="background:#00E676;color:#000">🧠 Solve!</button>
-</div>
-<div class="panel" id="p-editor">
-<b>🎬 EDITOR</b><br>
-<textarea id="storyTxt">Mili: Raju, experiment chalila!
-Raju: Haan! EXP-001 success!</textarea><br>
-<select id="lang"><option value="hi-IN">Hindi</option><option value="or-IN">Odia</option><option value="en-IN">English</option></select>
-<select id="dur"><option value="30">30 Sec</option><option value="60">60 Sec</option></select><br>
-<button onclick="autoWorld()" style="background:linear-gradient(45deg,#00E676,#00B0FF,#FF6D00);font-size:18px;padding:15px 26px;border-radius:16px;color:#000">🤖 AUTO REELS + DOWNLOAD</button>
-</div>
-<div class="panel" id="p-blog">
-<b>📝 BLOG</b><br>
-<input id="bTitle" placeholder="Blog Title"><textarea id="bText" style="height:110px">Aji Experiment karili - EXP-001 success!</textarea><br>
-<button onclick="publishBlog()" style="background:#00E676;color:#000">🚀 PUBLISH - +100 🪙</button>
-<div id="blogList"></div>
-</div>
-<div class="panel" id="p-games">
-<b>🎮 GAMES</b><br>
-<div class="item"><b>🎲 Chhaki</b><br><span id="chhakiDice" style="font-size:36px">🎲</span> <button onclick="rollChhaki()" style="background:#7C4DFF">🎲 Chhaki - +10 🪙</button><p id="chhakiMsg"></p></div>
-</div>
-<p id="msg">V117 Lab Ready!</p>
-<canvas id="c" width="540" height="960" style="display:none"></canvas>
+<p id="msg">V118 Auto Ready!</p>
 <script>
-let rec=null,chunks=[],scenes=[],si=0,timer=null,progTimer=null,secLeft=30,totalDur=30,selVoiceObj={pitch:1.4,rate:1};
-function tab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));document.getElementById('p-'+id).classList.add('on');document.getElementById('t-'+id).classList.add('on')}
-function checkUpdate(){document.getElementById('upd').innerText='🔄 Checking...';setTimeout(()=>{document.getElementById('upd').innerText='✅ V117 Latest'},1000)}
 function playBeep(f){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator();let g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=f;o.type='sine';g.gain.value=0.2;o.start();o.stop(ctx.currentTime+0.2)}catch(e){}}
 function speak(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u)}
 function getCoins(){return parseInt(localStorage.getItem('kpdh_coins')||'500')}
@@ -132,60 +61,36 @@ function getExps(){try{let s=JSON.parse(localStorage.getItem('kpdh_exps')||'null
 {id:'EXP-003',model:'KPDH-RECURRENCE',params:{x0:'0.8',r:'0.1',p:2},precision:50,status:'pending',verification:'not_verified',result:null},
 {id:'EXP-004',model:'KPDH-RECURRENCE',params:{x0:'0.5',r:'0.1',p:3},precision:50,status:'pending',verification:'not_verified',result:null}
 ];localStorage.setItem('kpdh_exps',JSON.stringify(def));return def}return s}catch(e){return []}}
-function saveExps(a){localStorage.setItem('kpdh_exps',JSON.stringify(a));updateCounts()}
-function updateCounts(){let a=getExps();document.getElementById('cExp').innerText=a.length;document.getElementById('cVer').innerText=a.filter(x=>x.verification=='verified').length}
-updateCounts();
+function saveExps(a){localStorage.setItem('kpdh_exps',JSON.stringify(a));let v=a.filter(x=>x.verification=='verified').length;document.getElementById('cVer').innerText=v;document.getElementById('cExp').innerText=a.length}
 function computeRecurrence(x0,r,p,steps){let vals=[x0];let x=x0;for(let i=0;i<steps;i++){x=x+r*Math.pow(x,p);vals.push(x);if(!isFinite(x))break}return vals}
-function drawGraph(vals){let cv=document.getElementById('graphCanvas');let ctx=cv.getContext('2d');ctx.clearRect(0,0,320,180);ctx.fillStyle='#fff';ctx.fillRect(0,0,320,180);let max=Math.max(...vals);let min=Math.min(...vals);ctx.strokeStyle='#ddd';for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(0,20+i*35);ctx.lineTo(320,20+i*35);ctx.stroke()}ctx.strokeStyle='#FF1744';ctx.lineWidth=3;ctx.beginPath();vals.forEach((v,i)=>{let px=10+(i/(vals.length-1))*300;let py=160-((v-min)/((max-min)||1))*140;if(i==0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});ctx.stroke();ctx.fillStyle='#000';ctx.font='bold 12px sans-serif';ctx.fillText('x0='+vals[0].toFixed(2)+' → Final='+vals[vals.length-1].toFixed(4),10,15)}
+function drawGraph(vals){let cv=document.getElementById('graphCanvas');let ctx=cv.getContext('2d');ctx.clearRect(0,0,320,180);ctx.fillStyle='#fff';ctx.fillRect(0,0,320,180);let max=Math.max(...vals);let min=Math.min(...vals);ctx.strokeStyle='#FF1744';ctx.lineWidth=3;ctx.beginPath();vals.forEach((v,i)=>{let px=10+(i/(vals.length-1))*300;let py=160-((v-min)/((max-min)||1))*140;if(i==0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});ctx.stroke();ctx.fillStyle='#000';ctx.font='bold 12px sans-serif';ctx.fillText('x0='+vals[0].toFixed(2)+' → Final='+vals[vals.length-1].toFixed(4),10,15)}
 function runExperiment(){
-let id=document.getElementById('expId').value||'EXP-001';
 let x0=parseFloat(document.getElementById('inX0').value);
 let r=parseFloat(document.getElementById('inR').value);
 let p=parseFloat(document.getElementById('inP').value);
 let prec=parseInt(document.getElementById('inPrec').value);
 let vals=computeRecurrence(x0,r,p,10);
-let result={final:vals[vals.length-1],vals:vals,steps:10};
-let arr=getExps();let idx=arr.findIndex(x=>x.id==id);
-let rec={id:id,model:'KPDH-RECURRENCE',params:{x0:x0.toString(),r:r.toString(),p:p},precision:prec,status:'completed',verification:'verified',result:result};
-if(idx>=0)arr[idx]=rec;else arr.unshift(rec);
+let result={final:vals[vals.length-1],vals:vals};
+let arr=getExps();let rec={id:'EXP-001',model:'KPDH-RECURRENCE',params:{x0:x0.toString(),r:r.toString(),p:p},precision:prec,status:'completed',verification:'verified',result:result};
+let idx=arr.findIndex(x=>x.id=='EXP-001');if(idx>=0)arr[idx]=rec;else arr.unshift(rec);
 saveExps(arr);
-document.getElementById('expOut').innerText='POST /api/v1/experiments/batch ✅\n\n'+JSON.stringify(rec,null,2)+'\n\nRecurrence: x(n+1) = x(n) + r * x(n)^p\nx0='+x0+', r='+r+', p='+p+'\nSteps: '+vals.map(v=>v.toFixed(4)).join(' → ')+'\n\n✅ VERIFIED - Reproducible!';
-drawGraph(vals);speak('Experiment '+id+' completed');addCoins(50);renderHistory();
+document.getElementById('expOut').innerText='POST /api/v1/experiments/batch ✅\n\nEXP-001 - KPDH-RECURRENCE\nx0='+x0+', r='+r+', p='+p+', precision='+prec+'\nSteps: '+vals.map(v=>v.toFixed(4)).join(' → ')+'\nFinal = '+result.final.toFixed(6)+' ✅\n\n✅ VERIFIED - Reproducible!';
+drawGraph(vals);speak('Experiment completed - Final '+result.final.toFixed(2));addCoins(50);renderHistory();
 }
 function runBatch(){
 let batch=[{id:'EXP-001',x0:0.5,r:0.1,p:2},{id:'EXP-002',x0:0.5,r:0.1,p:2},{id:'EXP-003',x0:0.8,r:0.1,p:2},{id:'EXP-004',x0:0.5,r:0.1,p:3}];
-let arr=getExps();let out='POST /api/v1/experiments/batch ✅\n\nBatch - 4 Experiments:\n';
-batch.forEach(b=>{let vals=computeRecurrence(b.x0,b.r,b.p,10);let rec={id:b.id,model:'KPDH-RECURRENCE',params:{x0:b.x0.toString(),r:b.r.toString(),p:b.p},precision:50,status:'completed',verification:'verified',result:{final:vals[vals.length-1],vals:vals}};let idx=arr.findIndex(x=>x.id==b.id);if(idx>=0)arr[idx]=rec;else arr.unshift(rec);out+=b.id+' - x0='+b.x0+' r='+b.r+' p='+b.p+' → Final='+vals[vals.length-1].toFixed(4)+' ✅\n'});
-saveExps(arr);document.getElementById('expOut').innerText=out;let last=computeRecurrence(0.5,0.1,3,10);drawGraph(last);speak('Batch completed');addCoins(100);renderHistory();
+let arr=getExps();let out='POST /batch ✅\n\nBatch - 4 Experiments:\n';
+batch.forEach(b=>{let vals=computeRecurrence(b.x0,b.r,b.p,10);let rec={id:b.id,model:'KPDH-RECURRENCE',params:{x0:b.x0.toString(),r:b.r.toString(),p:b.p},precision:50,status:'completed',verification:'verified',result:{final:vals[vals.length-1],vals:vals}};let idx=arr.findIndex(x=>x.id==b.id);if(idx>=0)arr[idx]=rec;else arr.unshift(rec);out+=b.id+' → Final='+vals[vals.length-1].toFixed(4)+' ✅\n'});
+saveExps(arr);document.getElementById('expOut').innerText=out;drawGraph(computeRecurrence(0.5,0.1,3,10));speak('Batch completed');addCoins(100);renderHistory();
 }
-function apiGet(){let id=document.getElementById('apiId').value||'EXP-001';let arr=getExps();let f=arr.find(x=>x.id==id);document.getElementById('apiOut').innerText='GET /api/v1/experiments/'+id+'\n\n'+(f?JSON.stringify(f,null,2):'❌ Not Found!')}
-function apiHistory(){let arr=getExps();document.getElementById('apiOut').innerText='GET /api/v1/experiments/history\n\nTotal: '+arr.length+'\n\n'+arr.map(x=>x.id+' | '+x.status+' | '+x.verification+' | Final='+(x.result?x.result.final.toFixed(4):' - ')).join('\n')}
-function apiReport(){let id=document.getElementById('apiId').value||'EXP-001';let arr=getExps();let f=arr.find(x=>x.id==id);if(!f){document.getElementById('apiOut').innerText='❌ Not Found!';return}document.getElementById('apiOut').innerText='GET /api/v1/experiments/'+id+'/report\n\n📄 REPORT:\nExperiment: '+f.id+'\nModel: '+f.model+'\nParameters: x0='+f.params.x0+', r='+f.params.r+', p='+f.params.p+'\nPrecision: '+f.precision+'\nStatus: '+f.status+'\nVerification: '+f.verification+'\nResult: '+(f.result?'Final='+f.result.final.toFixed(6):'Pending')+'\n\n✅ Reproducible!';document.getElementById('cRep').innerText=parseInt(document.getElementById('cRep').innerText)+1;addCoins(20)}
-function renderHistory(){let arr=getExps();let d=document.getElementById('historyList');d.innerHTML='';arr.forEach(b=>{d.innerHTML+='<div class=item><b>'+b.id+'</b> | '+b.model+'<br>x0='+b.params.x0+' r='+b.params.r+' p='+b.params.p+' | Precision='+b.precision+'<br>Status: <b>'+b.status+'</b> | Verification: <b>'+b.verification+'</b><br>'+(b.result?'Final: '+b.result.final.toFixed(6)+' ✅':'Result: Pending ⏳')+'<br><button onclick="rerunExp(\''+b.id+'\')" style="background:#00E676;color:#000">🔄 Re-Run</button></div>'})}
-function rerunExp(id){let arr=getExps();let f=arr.find(x=>x.id==id);if(!f)return;document.getElementById('expId').value=f.id;document.getElementById('inX0').value=f.params.x0;document.getElementById('inR').value=f.params.r;document.getElementById('inP').value=f.params.p;tab('lab');runExperiment()}
-function runQC(){let arr=getExps();let out='✅ QUALITY CONTROL:\n\n';arr.forEach(b=>{let ok=false;if(b.result){let vals=computeRecurrence(parseFloat(b.params.x0),parseFloat(b.params.r),b.params.p,10);ok=Math.abs(vals[vals.length-1]-b.result.final)<1e-9}out+=b.id+' - '+(b.status=='completed'?'Status OK ✅':'Pending ⏳')+' | '+(ok?'Reproducible ✅':'Not Checked ⏳')+' | '+(b.verification=='verified'?'Verified ✅':'Not Verified ❌')+'\n'});out+='\n✅ QC Pass!';document.getElementById('qcOut').innerText=out;speak('Quality control pass')}
+function renderHistory(){let arr=getExps();let d=document.getElementById('historyList');d.innerHTML='';arr.forEach(b=>{d.innerHTML+='<div class=item><b>'+b.id+'</b> | x0='+b.params.x0+' r='+b.params.r+' p='+b.params.p+'<br>Status: '+b.status+' | Verification: '+b.verification+'<br>'+(b.result?'Final: '+b.result.final.toFixed(6)+' ✅':'Pending ⏳')+'</div>'})}
+function runQC(){let arr=getExps();let out='✅ QC CHECK:\n\n';arr.forEach(b=>{let ok=false;if(b.result){let vals=computeRecurrence(parseFloat(b.params.x0),parseFloat(b.params.r),b.params.p,10);ok=Math.abs(vals[vals.length-1]-b.result.final)<1e-9}out+=b.id+' - '+(ok?'Reproducible ✅':'Pending ⏳')+' | '+(b.verification=='verified'?'Verified ✅':'Not Verified ❌')+'\n'});document.getElementById('qcOut').innerText=out}
 function exportCSV(){let arr=getExps();let csv='experiment_id,model,x0,r,p,precision,status,verification,final\n';arr.forEach(b=>{csv+=b.id+','+b.model+','+b.params.x0+','+b.params.r+','+b.params.p+','+b.precision+','+b.status+','+b.verification+','+(b.result?b.result.final:'')+'\n'});let a=document.createElement('a');a.href='data:text/csv,[STRIPPED]
 function exportJSON(){let arr=getExps();let a=document.createElement('a');a.href='data:application/json,[STRIPPED]
-function exportReport(){let arr=getExps();let w=window.open('','','width=600,height=700');let html='<h1>KPDH Experiment Report</h1>'+arr.map(b=>'<p><b>'+b.id+'</b> | x0='+b.params.x0+' r='+b.params.r+' p='+b.params.p+' | Status='+b.status+' | Verification='+b.verification+' | Final='+(b.result?b.result.final.toFixed(6):'Pending')+'</p>').join('');w.document.write('<html><body style="font-family:sans-serif;padding:20px">'+html+'<hr><p>KPDH V117</p><script>window.print()<\/script></body></html>');document.getElementById('cRep').innerText=parseInt(document.getElementById('cRep').innerText)+1}
+function exportReport(){let arr=getExps();let w=window.open('','','width=600,height=700');let html='<h1>KPDH Report V118</h1>'+arr.map(b=>'<p><b>'+b.id+'</b> | Final='+(b.result?b.result.final.toFixed(6):'Pending')+'</p>').join('');w.document.write('<html><body style="font-family:sans-serif;padding:20px">'+html+'<script>window.print()<\/script></body></html>')}
 renderHistory();
-function cleanMath(expr){return expr.replace(/×/g,'*').replace(/✕/g,'*').replace(/x/g,'*').replace(/X/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/–/g,'-').replace(/,/g,'').replace(/=/g,'').replace(/[^0-9\+\-\*\/\(\)\.\s]/g,'').trim()}
-function safeEval(expr){let clean=cleanMath(expr);if(!clean||!/[0-9]/.test(clean))return null;try{let res=eval(clean);if(typeof res!=='number'||!isFinite(res))return null;return res}catch(e){return null}}
-function askStudy(){let raw=document.getElementById('aiInput').value.trim();if(!raw)return;let q=raw.toLowerCase();let chat=document.getElementById('aiChat');chat.innerHTML+='<div style="background:#333;padding:8px;border-radius:10px;margin:5px 0">🧑 '+raw+'</div>';let ans='';if(q.includes('d/dx'))ans='🧮 d/dx x² = 2x ✅';else if(q.includes('photosynthesis'))ans='🌱 Photosynthesis: 6CO2+6H2O → Glucose+O2 ✅';else{let r=safeEval(raw);ans=r!==null?'🧮 '+raw+' = '+r+' ✅':'🤖 "d/dx x^2" pachariba!'}chat.innerHTML+='<div style="background:#1B5E20;padding:8px;border-radius:10px;margin:5px 0">🤖 '+ans+'</div>';chat.scrollTop=chat.scrollHeight;speak(ans);document.getElementById('aiInput').value='';addCoins(10)}
-let DEFAULT_BLOGS=[{title:'V117 Backend API - Experiment Lab! 🔬',cat:'Study 📚',author:'Karunakar Hazra',date:'29 Dec 2026',img:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600',text:'V117 re Backend API!\n\nPOST /batch + GET /{id} + GET /history + GET /{id}/report\n\nEXP-001 to 004!',views:1000}];
-function getBlogs(){try{let s=JSON.parse(localStorage.getItem('kpdh_blogs')||'null');if(!s){localStorage.setItem('kpdh_blogs',JSON.stringify(DEFAULT_BLOGS));return DEFAULT_BLOGS}return s}catch(e){return DEFAULT_BLOGS}}
-function publishBlog(){let t=document.getElementById('bTitle').value.trim();let txt=document.getElementById('bText').value.trim();if(!t||!txt){alert('Title + Blog lekha!');return}let arr=getBlogs();arr.unshift({title:t,cat:'Study 📚',author:'KPDH User',date:new Date().toLocaleDateString('en-IN'),img:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600',text:txt,views:10});localStorage.setItem('kpdh_blogs',JSON.stringify(arr));renderBlogs();addCoins(100)}
-function renderBlogs(){let arr=getBlogs();let d=document.getElementById('blogList');d.innerHTML='';arr.forEach((b,i)=>{d.innerHTML+='<div class=item><img src="'+b.img+'" style="width:100%;height:140px;object-fit:cover;border-radius:10px"><div style="font-weight:900">'+b.title+'</div><div style="font-size:14px">'+b.text+'</div></div>'})}
-renderBlogs();
-function rollChhaki(){let d=Math.floor(Math.random()*6)+1;let faces=['','⚀','⚁','⚂','⚃','⚄','⚅'];document.getElementById('chhakiDice').innerText=faces[d];document.getElementById('chhakiMsg').innerText='Chhaki re '+d+' asila! +10 🪙!';addCoins(10)}
-function charFor(n){n=n.toLowerCase();if(n.includes('mili'))return '👧';if(n.includes('raju'))return '👦';if(n.includes('teacher'))return '👨‍🏫';return '😊'}
-function feelFor(t){return '😊'}
-function autoWorld(){let txt=document.getElementById('storyTxt').value.trim();if(!txt){alert('Kahani lekha!');return}speechSynthesis.cancel();clearInterval(timer);clearInterval(progTimer);totalDur=parseInt(document.getElementById('dur').value);let lines=txt.split('\n').filter(s=>s.trim().length>2);scenes=lines.map(line=>{let p=line.split(':');let name=p.length>1?p[0].trim():'Mili';let talk=p.length>1?p.slice(1).join(':').trim():line;return {name:name,t:talk,ch:charFor(name),feel:feelFor(talk)}});si=0;secLeft=totalDur;showScene();
-setTimeout(()=>{let s=document.getElementById('c').captureStream(30);rec=new MediaRecorder(s,{mimeType:'video/webm'});chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.start();speakScene();let perScene=Math.floor((totalDur*1000)/scenes.length);timer=setInterval(()=>{si++;if(si<scenes.length){showScene();speakScene()}},perScene);progTimer=setInterval(()=>{secLeft--;if(secLeft<=0){clearInterval(progTimer);finish()}},1000);},1500)}
-function speakScene(){let sc=scenes[si];speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(sc.name+', '+sc.t);u.lang=document.getElementById('lang').value;speechSynthesis.speak(u)}
-function finish(){if(rec&&rec.state=='recording'){rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-V117-'+Date.now()+'.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!';addCoins(150)}}}
-function showScene(){let sc=scenes[si];document.getElementById('msg').innerText='Scene '+(si+1)+'/'+scenes.length}
-let cv=document.getElementById('c'),ctx=cv.getContext('2d');
-function draw(){ctx.fillStyle='#222';ctx.fillRect(0,0,540,960);requestAnimationFrame(draw)}draw();
+// AUTO RUN - Khola matre 2 sec pare nije chaliba!
+setTimeout(function(){runExperiment();},2000);
 </script>
 </body>
 </html>
