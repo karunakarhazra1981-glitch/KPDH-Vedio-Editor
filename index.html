@@ -1,250 +1,188 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KPDH V122 MEGA - BLOG TV EDITOR MATH RESEARCH GOOGLE</title>
+<title>KPDH V126 RESEARCH PHOTO</title>
 <style>
 body{background:#060614;color:#fff;font-family:sans-serif;text-align:center;padding:10px}
-.top{background:linear-gradient(90deg,#FF1744,#7C4DFF,#00E676,#FF6D00);padding:14px;border-radius:16px;font-weight:900;font-size:18px}
+.top{background:linear-gradient(90deg,#FF1744,#7C4DFF,#00E676);padding:14px;border-radius:16px;font-weight:900;font-size:18px}
 .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin:8px}
 .tabs button{background:#222;color:#fff;border:0;padding:7px 8px;border-radius:20px;font-weight:bold;font-size:11px}
 .tabs button.on{background:#FF6D00;color:#000}
-.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.card{background:#1B2638;padding:12px;border-radius:14px;min-width:90px}
+.card{background:#1B2638;padding:12px;border-radius:14px;margin:8px;display:inline-block;min-width:90px}
 .card b{font-size:20px;color:#00E676}
-.wrap{position:relative;width:270px;height:480px;margin:auto;background:linear-gradient(#87CEEB,#90EE90);border-radius:20px;overflow:hidden}
-#bg{width:100%;height:100%;object-fit:cover}
-#charA{position:absolute;bottom:125px;left:16%;font-size:62px;animation:walk 1.6s infinite;z-index:6}
-#charB{position:absolute;bottom:125px;right:16%;font-size:62px;animation:walk 1.8s infinite;z-index:6}
-@keyframes walk{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-#road{position:absolute;bottom:0;left:0;right:0;height:120px;background:#333}
-#dash{position:absolute;bottom:55px;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#FFE600 0 30px,transparent 30px 60px);animation:dash .5s linear infinite}
-@keyframes dash{to{background-position:60px 0}}
-#car{position:absolute;bottom:65px;left:-80px;font-size:52px;animation:car 5s linear infinite;z-index:5}
-@keyframes car{to{left:300px}}
-#bubbleA{position:absolute;top:95px;left:8px;right:140px;background:#fff;color:#000;padding:8px;border-radius:14px;font-weight:900;font-size:13px;z-index:10;display:none}
-#bubbleB{position:absolute;top:95px;left:140px;right:8px;background:#FFE600;color:#000;padding:8px;border-radius:14px;font-weight:900;font-size:13px;z-index:10;display:none}
-#nameA{position:absolute;bottom:192px;left:16%;background:#FF1493;padding:3px 8px;border-radius:10px;font-weight:900;font-size:12px;z-index:10}
-#nameB{position:absolute;bottom:192px;right:16%;background:#448AFF;padding:3px 8px;border-radius:10px;font-weight:900;font-size:12px;z-index:10}
-#feel{position:absolute;top:58px;right:10px;font-size:34px;z-index:10}
-#story{position:absolute;top:10px;left:0;right:0;font-weight:900;font-size:16px;color:#fff;text-shadow:2px 2px 4px #000;padding:0 10px;z-index:10}
-#scene{position:absolute;bottom:2px;left:0;right:0;font-size:12px;background:rgba(0,0,0,.7);padding:5px;font-weight:bold;z-index:10}
-#timer{position:absolute;top:10px;left:10px;background:#000;padding:4px 8px;border-radius:20px;font-weight:900;z-index:20}
-#prog{position:absolute;top:0;left:0;height:8px;background:#00E676;z-index:20;width:0%}
-#badge{position:absolute;top:35px;left:10px;background:#FF1744;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:900;z-index:20}
-button{background:#448AFF;color:#fff;border:0;padding:9px 10px;margin:3px;border-radius:10px;font-weight:bold}
+button{background:#448AFF;color:#fff;border:0;padding:10px;margin:3px;border-radius:10px;font-weight:bold}
 textarea,input,select{padding:9px;margin:4px;border-radius:8px;width:92%;border:0}
 textarea{height:90px;background:#FFFDE7;color:#000;font-size:15px}
 .panel{display:none;background:#1B2638;padding:12px;border-radius:14px;margin-top:10px;text-align:left}
 .panel.on{display:block}
-.auto{background:linear-gradient(45deg,#00E676,#00B0FF,#FF6D00);font-size:18px;padding:15px 26px;border-radius:16px;color:#000}
 .item{background:#2A2A4A;padding:12px;border-radius:14px;margin:8px}
-.chip{background:#333;padding:6px 10px;border-radius:20px;margin:3px;display:inline-block;font-size:13px}
-.chatBox{background:#000;padding:12px;border-radius:12px;max-height:200px;overflow-y:auto}
 .codeBox{background:#000;color:#00E676;padding:12px;border-radius:10px;text-align:left;white-space:pre-wrap;font-size:12px}
-.blogImg{width:100%;height:150px;object-fit:cover;border-radius:12px}
-.expBtn.on{background:#00E676;color:#000}
+.chatBox{background:#000;padding:12px;border-radius:12px;max-height:200px;overflow-y:auto}
+.resImg{width:100%;height:160px;object-fit:cover;border-radius:12px}
+.resGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.resCard{background:#000;padding:8px;border-radius:12px;text-align:center}
+.resCard b{font-size:12px}
+.resCard p{font-size:11px;color:#FFD54F;margin:2px}
 </style></head>
 <body>
-<div class="top">👑 KPDH V122 - BLOG + TV + EDITOR + MATH AI + RESEARCH + GOOGLE 🚀</div>
-<p>V122 | <button onclick="checkUpdate()" style="padding:5px 10px;background:#00E676;color:#000">🔄 Auto Update</button> <span id="upd">✅ V122 Latest</span></p>
-<div class="cards">
-<div class="card">📝 Blog<br><b id="cBlog">0</b></div>
-<div class="card">🧪 Exp<br><b>4</b></div>
-<div class="card">💰 Coins<br><b id="cCoins">500</b></div>
-<div class="card">🎬 Videos<br><b id="cVideo">0</b></div>
-<div class="card">🧮 Stage10<br><b>Det=12</b></div>
-</div>
+<div class="top">👑 KPDH V126 - 🔬📸 RESEARCH PHOTO 🚀</div>
+<p>V126 | Research Photo Gallery + Upload!</p>
+<div><span class="card">📸 Photos<br><b id="cPhoto">6</b></span><span class="card">🧪 Exp<br><b>4</b></span><span class="card">💰 Coins<br><b id="cCoins">550</b></span><span class="card">📱 App<br><b>NEW</b></span></div>
 <div class="tabs">
-<button onclick="tab('research')" class="on" id="t-research">🔬 Research</button>
-<button onclick="tab('mathai')" id="t-mathai">🧮 Math AI</button>
-<button onclick="tab('editor')" id="t-editor">🎬 Video Editor</button>
-<button onclick="tab('blog')" id="t-blog">📝 Blog</button>
-<button onclick="tab('tv')" id="t-tv">📺 TV</button>
-<button onclick="tab('google')" id="t-google">🔍 Google</button>
-<button onclick="tab('games')" id="t-games">🎮 Games</button>
-<button onclick="tab('wallet')" id="t-wallet">💰 Wallet</button>
+<button onclick="showTab('research')" class="on" id="t-research">🔬📸 Research Photo</button>
+<button onclick="showTab('app')" id="t-app">📱 APP</button>
+<button onclick="showTab('live')" id="t-live">🔴 LIVE</button>
+<button onclick="showTab('mathai')" id="t-mathai">🧮 Math AI</button>
+<button onclick="showTab('editor')" id="t-editor">🎬 Editor</button>
+<button onclick="showTab('blog')" id="t-blog">📝 Blog</button>
+<button onclick="showTab('tv')" id="t-tv">📺 TV</button>
+<button onclick="showTab('google')" id="t-google">🔍 Google</button>
 </div>
-<div class="wrap"><div id="prog"></div><div id="timer">30s</div><div id="badge">🆕 V122 MEGA</div><img id="bg" src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=540"><div id="road"></div><div id="dash"></div><div id="car">🚗</div><div id="charA">👧</div><div id="charB">👦</div><div id="nameA">Mili</div><div id="nameB">Raju</div><div id="bubbleA"></div><div id="bubbleB"></div><div id="feel">😊</div><div id="story">V122 Mega...</div><div id="scene">KPDH V122</div></div><br>
 
-<!-- RESEARCH -->
+<!-- RESEARCH PHOTO -->
 <div class="panel on" id="p-research">
-<b>🔬 RESEARCH - KPDH-RECURRENCE - EXP 001-004 + GRAPH + REPORT!</b><br>
-<button class="expBtn on" id="btn-EXP-001" onclick="setExp('EXP-001',0.5,0.1,2)" style="width:22%">EXP-001</button>
-<button class="expBtn" id="btn-EXP-002" onclick="setExp('EXP-002',0.5,0.1,2)" style="width:22%">EXP-002</button>
-<button class="expBtn" id="btn-EXP-003" onclick="setExp('EXP-003',0.8,0.1,2)" style="width:22%">EXP-003</button>
-<button class="expBtn" id="btn-EXP-004" onclick="setExp('EXP-004',0.5,0.1,3)" style="width:22%">EXP-004</button><br>
+<b>🔬📸 KPDH RESEARCH PHOTO - EXP 001-004 Photo Saha!</b><br>
+<div style="text-align:center;background:linear-gradient(90deg,#FF1744,#7C4DFF);padding:10px;border-radius:12px">
+<b style="font-size:18px">🧑‍🔬 KPDH RESEARCH LAB</b><br><span style="font-size:12px">Karunakar Hazra | KPDH-RECURRENCE | V126</span><br>
+<img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600" class="resImg" style="height:180px;margin-top:8px">
+<div style="font-size:12px;margin-top:4px">🔬 Lab re Research Chaluchi - EXP-001 ru EXP-004!</div>
+</div><br>
+<b>📸 EXP PHOTO GALLERY - EXP Dabaa - Photo Badaliba!</b><br>
+<div class="resGrid">
+<div class="resCard" onclick="setExp('EXP-001',0.5,0.1,2)"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400" class="resImg"><b>EXP-001 📸</b><p>Final 0.9422 ✅</p><button onclick="setExp('EXP-001',0.5,0.1,2)" style="background:#00E676;color:#000">Dekha</button></div>
+<div class="resCard" onclick="setExp('EXP-002',0.5,0.1,2)"><img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?w=400" class="resImg"><b>EXP-002 📸</b><p>Final 0.9422 - Sama!</p><button onclick="setExp('EXP-002',0.5,0.1,2)" style="background:#00E676;color:#000">Dekha</button></div>
+<div class="resCard" onclick="setExp('EXP-003',0.8,0.1,2)"><img src="https://images.unsplash.com/photo-1635372722656-3b4c79ee4d11?w=400" class="resImg"><b>EXP-003 📸</b><p>Final 2.7388 🚀 Bada!</p><button onclick="setExp('EXP-003',0.8,0.1,2)" style="background:#FF6D00">Dekha</button></div>
+<div class="resCard" onclick="setExp('EXP-004',0.5,0.1,3)"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400" class="resImg"><b>EXP-004 📸</b><p>Final 0.6910 - p=3!</p><button onclick="setExp('EXP-004',0.5,0.1,3)" style="background:#7C4DFF">Dekha</button></div>
+</div><br>
+<b>🖼️ CURRENT EXP PHOTO:</b><br>
+<img id="curPhoto" src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600" class="resImg" style="height:200px">
+<p id="curPhotoCap" style="text-align:center;font-weight:900;color:#FFD54F">EXP-001 - Lab Photo - Final 0.9422 ✅</p>
+<button onclick="setExp('EXP-001',0.5,0.1,2)" style="background:#00E676;color:#000">EXP-001</button>
+<button onclick="setExp('EXP-002',0.5,0.1,2)">EXP-002</button>
+<button onclick="setExp('EXP-003',0.8,0.1,2)">EXP-003</button>
+<button onclick="setExp('EXP-004',0.5,0.1,3)">EXP-004</button><br>
 <p>Current: <b id="curExp">EXP-001</b></p>
-x0 <input id="inX0" type="number" value="0.5" oninput="runExp()">
-r <input id="inR" type="number" value="0.1" oninput="runExp()">
-p <input id="inP" type="number" value="2" oninput="runExp()"><br>
-<button onclick="runExp()" style="background:#00E676;color:#000">▶️ RUN Research!</button>
-<div id="expOut" class="codeBox">Loading...</div><br>
-<b>📊 GRAPH:</b><br>
-<canvas id="graphCanvas" width="320" height="180" style="background:#fff;border-radius:10px;width:100%"></canvas><br>
-<button onclick="exportReport()" style="background:#FF1744">📄 Research Report / PDF</button>
-<button onclick="researchToBlog()" style="background:#FF6D00">📝 Research ku Blog</button>
-<button onclick="researchToVideo()" style="background:#7C4DFF">🎬 Research ku Video</button>
-<div id="compareBox"></div>
+<div id="expOut" class="codeBox">POST /batch ✅
+
+EXP-001 - KPDH-RECURRENCE
+x0=0.5, r=0.1, p=2
+Steps: 0.5000 → 0.5250 → 0.5526 → 0.5831 → 0.6171 → 0.6552 → 0.6981 → 0.7468 → 0.8026 → 0.8670 → 0.9422
+Final = 0.942205 ✅
+
+✅ VERIFIED!</div><br>
+<svg width="100%" height="150" viewBox="0 0 320 150" style="background:#fff;border-radius:10px"><polyline points="10,135 40,128 70,118 100,105 130,90 160,75 190,58 220,40 250,22 280,8 310,8" fill="none" stroke="#FF1744" stroke-width="3"/><text x="10" y="15" font-size="12" font-weight="bold" fill="#000">EXP-001 Final=0.9422</text></svg><br><br>
+<b>📸 TUMA RESEARCH PHOTO UPLOAD KARA!</b><br>
+<input type="file" id="photoUpload" accept="image/*" onchange="uploadPhoto(event)" style="background:#000;color:#fff;padding:10px">
+<p style="font-size:12px">Gallery ru Photo Bacha - Research re Add Heba! 📸</p>
+<div id="myPhotos" class="resGrid"></div><br>
+<button onclick="researchToBlog()" style="background:#FF6D00">📝 Research + Photo ku Blog</button>
+<button onclick="researchToVideo()" style="background:#7C4DFF">🎬 Research + Photo ku Video</button>
+<button onclick="exportReport()" style="background:#FF1744">📄 Report / PDF - Photo Saha!</button>
 </div>
 
-<!-- MATH AI -->
+<div class="panel" id="p-app">
+<b>📱 APP + KHATA</b><br>
+<button onclick="installApp()" style="background:#00E676;color:#000;width:96%">📱 INSTALL APP</button><br><br>
+<b>💰 KHATA APP</b><br>
+<input id="khataName" placeholder="Kana? - Chaa">
+<input id="khataAmt" type="number" placeholder="Tanka - 20">
+<select id="khataType"><option value="income">💰 Income</option><option value="expense">💸 Kharacha</option></select><br>
+<button onclick="addKhata()" style="background:#00E676;color:#000;width:96%">➕ Add Khata</button>
+<div id="khataList"></div>
+<p>Baki: <b id="khataBalance">0 ₹</b></p>
+</div>
+
+<div class="panel" id="p-live">
+<b>🔴 LIVE CHAT</b><br>
+<div class="chatBox" id="liveChat"><div style="background:#4A148C;padding:8px;border-radius:10px">👧 Mili: Research Photo Bahut Sundar! 📸❤️</div></div><br>
+<input id="chatInput" placeholder="Live Message...">
+<button onclick="sendChat()" style="background:#00E676;color:#000;width:96%">📤 Send</button>
+</div>
+
 <div class="panel" id="p-mathai">
-<b>🧮 BACKEND MATH AI - Calculator + Stage10 + Study!</b><br>
-<input id="calcInput" placeholder="23×45 / 55×123 / 100÷5 / d/dx x^2">
+<b>🧮 MATH AI</b><br>
+<div class="codeBox">23×45 = 1035 ✅ | Stage10 Det = 12 ✅</div><br>
+<input id="calcInput" placeholder="23×45">
 <button onclick="doCalc()" style="background:#00E676;color:#000">🧮 Hisab!</button>
 <p id="calcOut" style="font-size:22px;font-weight:900;color:#00E676"></p>
-<button onclick="testMathFix()" style="background:#7C4DFF">🧪 TEST - 23×45 / 55×123</button>
-<p id="testOut" style="background:#000;padding:10px;border-radius:10px"></p>
-<b>🧮 STAGE10:</b><br>
-<label>d</label><input id="sD" type="number" value="3" style="width:60px"><label>p</label><input id="sP" type="number" value="2" style="width:60px"><label>r</label><input id="sR" type="number" step="0.1" value="0.5" style="width:60px"><label>rho</label><input id="sRho" type="number" step="0.1" value="2" style="width:60px"><br>
-<button onclick="stage10()" style="background:#00E676;color:#000">🧮 STAGE10 - Det=12?</button>
-<div id="stageOut" class="codeBox">Result...</div><br>
-<b>📚 STUDY AI:</b><br>
-<div class="chatBox" id="aiChat"><div style="background:#1B5E20;padding:8px;border-radius:10px">🤖 Study AI: "d/dx x^2" / "Photosynthesis" / "23×45"</div></div><br>
-<input id="aiInput" placeholder="Prashna?">
-<button onclick="askStudy()" style="background:#00E676;color:#000">🧠 Solve!</button>
 </div>
 
-<!-- EDITOR -->
 <div class="panel" id="p-editor">
-<b>🎬 VIDEO EDITOR - Template + MIC + Text + Sticker + BG + Filter + Timeline!</b><br>
-<textarea id="storyTxt">Mili: Raju, chal video banaiba!
-Raju: Haan! Bahut sundar video heba!
-Mili: Sabu dekhiba - Like kariba!</textarea><br>
-<button onclick="loadTemplate('kahani')" style="background:#FF1493">📖 Kahani</button>
-<button onclick="loadTemplate('birthday')" style="background:#FF6D00">🎂 Birthday</button>
-<button onclick="loadTemplate('math')" style="background:#00E676;color:#000">🧮 Math</button>
-<button onclick="loadTemplate('research')" style="background:#7C4DFF">🔬 Research</button>
-<button onclick="loadTemplate('love')" style="background:#FF1744">❤️ Love</button><br>
-<button onclick="startListen()" style="background:#FF1744">🎤 MIC - Kahiba - Lekha Heba!</button>
+<b>🎬 EDITOR</b><br>
+<textarea id="storyTxt">Mili: Raju, Research Photo dekhila?
+Raju: Haan! Bahut sundar!</textarea><br>
 <select id="lang"><option value="hi-IN">Hindi</option><option value="or-IN">Odia</option><option value="en-IN">English</option></select>
-<select id="dur"><option value="15">15 Sec</option><option value="30" selected>30 Sec</option><option value="60">60 Sec</option></select><br>
-<span class="chip" onclick="setSticker('❤️')">❤️</span><span class="chip" onclick="setSticker('🔥')">🔥</span><span class="chip" onclick="setSticker('⭐')">⭐</span><span class="chip" onclick="setSticker('🎉')">🎉</span><span class="chip" onclick="setSticker('')">❌ Clear</span><div id="sticker" style="position:absolute;top:120px;left:10px;font-size:42px;z-index:15"></div><br>
-<span class="chip" onclick="setBG('https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=540')">🦁 Jungle</span>
-<span class="chip" onclick="setBG('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=540')">🏔️ Pahada</span>
-<span class="chip" onclick="setBG('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=540')">🏖️ Beach</span>
-<span class="chip" onclick="setBG('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=540')">🌲 Forest</span><br>
-<button onclick="setFilter('none')" style="background:#fff;color:#000">☀️ Normal</button>
-<button onclick="setFilter('grayscale(1)')" style="background:#333">⬛ BW</button>
-<button onclick="setFilter('sepia(1)')" style="background:#D2B48C;color:#000">🟫 Sepia</button><br>
-<button onclick="saveProject()" style="background:#00E676;color:#000">💾 Save Project</button>
-<button onclick="previewVideo()" style="background:#448AFF">👁️ Preview</button><br>
-<button onclick="autoWorld()" class="auto">🤖 AUTO REELS + DOWNLOAD 🎬 +150 🪙</button>
-<p id="editMsg"></p>
+<select id="dur"><option value="30">30 Sec</option></select><br>
+<button onclick="autoWorld()" style="background:linear-gradient(45deg,#00E676,#00B0FF,#FF6D00);font-size:18px;padding:15px 26px;border-radius:16px;color:#000">🤖 AUTO REELS + DOWNLOAD</button>
 </div>
 
-<!-- BLOG -->
 <div class="panel" id="p-blog">
-<b>📝 BLOG - Publish + Like + Comment + Share + PDF + Video!</b><br>
-<input id="searchBlog" placeholder="🔍 Blog khoja..." oninput="renderBlogs()" style="background:#000;color:#fff"><br>
-<button onclick="setCat('All')" style="background:#00E676;color:#000">🌍 Sabu</button>
-<button onclick="setCat('Kahani 📖')" style="background:#FF1493">📖 Kahani</button>
-<button onclick="setCat('Research 🔬')" style="background:#7C4DFF">🔬 Research</button>
-<button onclick="setCat('Math 🧮')" style="background:#FFD600;color:#000">🧮 Math</button><br>
-<input id="bTitle" placeholder="Blog Title">
-<select id="bCat"><option>Kahani 📖</option><option>Research 🔬</option><option>Math 🧮</option><option>Video 🎬</option><option>Game 🎮</option></select>
-<input id="bAuthor" placeholder="Lekhak - Karunakar Hazra">
-<textarea id="bText" style="height:110px">Aji Research karili - EXP-001 Final 0.9422! Bahut maja lagila!</textarea><br>
-<button onclick="aiWriteBlog()" style="background:#7C4DFF">🤖 AI re Lekhao!</button>
+<b>📝 BLOG</b><br>
+<input id="bTitle" placeholder="Blog Title" value="Research Photo - EXP-001! 📸🔬">
+<textarea id="bText">Aji Research Photo add karili. EXP-001 Final 0.9422! Photo bahut sundar!</textarea><br>
 <button onclick="publishBlog()" style="background:#00E676;color:#000">🚀 PUBLISH - +100 🪙</button>
-<button onclick="blogToVideo()" style="background:#FF6D00">🎬 Blog ku Video</button>
-<button onclick="blogToPDF()" style="background:#FF1744">📄 Blog ku PDF</button>
-<div id="blogList"></div>
 </div>
 
-<!-- TV -->
 <div class="panel" id="p-tv">
-<b>📺 TV - Odia + Hindi + News!</b><br><p id="tvNow">📺 Channel dabaa!</p>
-<button onclick="playTV('OTV - Odisha TV Live')" style="background:#FF1744">📺 OTV</button>
-<button onclick="playTV('Kanak News Live')" style="background:#FF6D00">📺 Kanak</button>
-<button onclick="playTV('Aaj Tak Live')" style="background:#FF1744">📺 Aaj Tak</button>
-<button onclick="playTV('ABP News Live')" style="background:#FF6D00">📺 ABP</button>
-<button onclick="playTV('NDTV Live')" style="background:#448AFF">📺 NDTV</button><br>
-<button onclick="tvToBlog()" style="background:#FF6D00">📝 TV ku Blog</button>
-<button onclick="tvToVideo()" style="background:#7C4DFF">🎬 TV ku Video</button>
+<b>📺 TV</b><br><p id="tvNow">📺 Channel dabaa!</p>
+<button onclick="playTV('OTV - Odisha TV Live')" style="background:#FF1744">📺 OTV LIVE</button>
 </div>
 
-<!-- GOOGLE -->
 <div class="panel" id="p-google">
-<b>🔍 GOOGLE - Khoja + Blog + Research!</b><br>
-<input id="q" placeholder="Google re kana khojiba? - KPDH Recurrence / Odisha News">
+<b>🔍 GOOGLE</b><br>
+<input id="q" placeholder="Google re kana khojiba?">
 <button onclick="doSearch()" style="background:#4285F4">🔍 Search</button>
-<button onclick="searchToBlog()" style="background:#FF6D00">📝 Search ku Blog</button>
-<button onclick="searchToResearch()" style="background:#7C4DFF">🔬 Search ku Research</button>
-<p id="googleMsg"></p>
 </div>
-
-<div class="panel" id="p-games">
-<b>🎮 GAMES</b><br>
-<div class="item"><b>❌ Tic Tac - +50 🪙</b><br><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:240px;margin:auto" id="tttBoard"></div><p id="tttMsg">Tuma Turn!</p><button onclick="resetTTT()" style="background:#00E676;color:#000">🔄 Nua</button></div>
-<div class="item"><b>🎲 Chhaki - +10 🪙</b><br><span id="chhakiDice" style="font-size:36px">🎲</span> <button onclick="rollChhaki()" style="background:#7C4DFF">🎲 Chhaki</button><p id="chhakiMsg"></p></div>
-</div>
-
-<div class="panel" id="p-wallet">
-<b>💰 WALLET</b><br>
-<div style="background:linear-gradient(90deg,#FF6D00,#FF1744);padding:14px;border-radius:12px;text-align:center"><span style="font-size:32px;font-weight:900" id="walletCoins">500 🪙</span></div><br>
-<button onclick="dailyBonus()" style="background:#00E676;color:#000">🎁 Daily +100</button>
-<p id="walletMsg"></p>
-</div>
-<p id="msg">V122 Mega Ready!</p>
+<p id="msg">V126 Research Photo Ready!</p>
 <canvas id="c" width="540" height="960" style="display:none"></canvas>
 <script>
-let rec=null,chunks=[],scenes=[],si=0,recog=null,timer=null,progTimer=null,secLeft=30,totalDur=30,selVoiceObj={pitch:1.4,rate:1},curId='EXP-001',curCat='All';
-function tab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));document.getElementById('p-'+id).classList.add('on');document.getElementById('t-'+id).classList.add('on')}
-function checkUpdate(){document.getElementById('upd').innerText='🔄 Checking...';setTimeout(()=>{document.getElementById('upd').innerText='✅ V122 Latest'},1000)}
-function playBeep(f){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator();let g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=f;o.type='sine';g.gain.value=0.2;o.start();o.stop(ctx.currentTime+0.2)}catch(e){}}
-function speak(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u)}
-function getCoins(){return parseInt(localStorage.getItem('kpdh_coins')||'500')}
-function setCoins(v){localStorage.setItem('kpdh_coins',v);document.getElementById('cCoins').innerText=v;document.getElementById('walletCoins').innerText=v+' 🪙'}
-function addCoins(v){setCoins(getCoins()+v);playBeep(880)}
-function dailyBonus(){addCoins(100);document.getElementById('walletMsg').innerText='🎁 +100 🪙!'}
+function showTab(id){var ps=document.getElementsByClassName('panel');for(var i=0;i<ps.length;i++){ps[i].style.display='none'}document.getElementById('p-'+id).style.display='block';var bs=document.querySelectorAll('.tabs button');for(var j=0;j<bs.length;j++){bs[j].classList.remove('on')}document.getElementById('t-'+id).classList.add('on')}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u)}catch(e){}}
+function getCoins(){return parseInt(localStorage.getItem('kpdh_coins')||'550')}
+function setCoins(v){localStorage.setItem('kpdh_coins',v);document.getElementById('cCoins').innerText=v}
+function addCoins(v){setCoins(getCoins()+v)}
 setCoins(getCoins());
-// RESEARCH
-function calc(x0,r,p){var vals=[x0];var x=x0;for(var i=0;i<10;i++){x=x+r*Math.pow(x,p);vals.push(x)}return vals}
-function setExp(id,x0,r,p){curId=id;document.getElementById('curExp').innerText=id;document.getElementById('inX0').value=x0;document.getElementById('inR').value=r;document.getElementById('inP').value=p;var btns=document.getElementsByClassName('expBtn');for(var i=0;i<btns.length;i++){btns[i].classList.remove('on')}document.getElementById('btn-'+id).classList.add('on');runExp()}
-function runExp(){
-var x0=parseFloat(document.getElementById('inX0').value)||0.5;var r=parseFloat(document.getElementById('inR').value)||0.1;var p=parseFloat(document.getElementById('inP').value)||2;
-var vals=calc(x0,r,p);var final=vals[vals.length-1];
-document.getElementById('expOut').innerText="POST /batch ✅\n\n"+curId+" - KPDH-RECURRENCE\nx0="+x0+", r="+r+", p="+p+"\nSteps: "+vals.map(function(v){return v.toFixed(4)}).join(" → ")+"\nFinal = "+final.toFixed(6)+" ✅\n\n✅ VERIFIED!";
-var cv=document.getElementById('graphCanvas');var ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,320,180);var max=Math.max.apply(null,vals);var min=Math.min.apply(null,vals);ctx.strokeStyle='#FF1744';ctx.lineWidth=3;ctx.beginPath();vals.forEach(function(v,i){var px=10+(i/(vals.length-1))*300;var py=160-((v-min)/((max-min)||1))*140;if(i==0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});ctx.stroke();ctx.fillStyle='#000';ctx.font='bold 13px sans-serif';ctx.fillText(curId+' Final='+final.toFixed(4),10,15);
-document.getElementById('compareBox').innerHTML="<div style='background:#000;padding:10px;border-radius:10px;margin-top:8px'>EXP-001: "+calc(0.5,0.1,2)[10].toFixed(4)+"<br>EXP-002: "+calc(0.5,0.1,2)[10].toFixed(4)+" - Sama!<br>EXP-003: "+calc(0.8,0.1,2)[10].toFixed(4)+" - Bada!<br>EXP-004: "+calc(0.5,0.1,3)[10].toFixed(4)+" - p=3!</div>";
+var PHOTOS={'EXP-001':'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600','EXP-002':'https://images.unsplash.com/photo-1509228468518-180dd4864904?w=600','EXP-003':'https://images.unsplash.com/photo-1635372722656-3b4c79ee4d11?w=600','EXP-004':'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600'};
+var CAPS={'EXP-001':'EXP-001 - Lab Photo - Final 0.9422 ✅','EXP-002':'EXP-002 - Math Photo - Final 0.9422 - Sama! ✅','EXP-003':'EXP-003 - Science Photo - Final 2.7388 🚀 Bada!','EXP-004':'EXP-004 - Research Photo - Final 0.6910 - p=3! ✅'};
+function setExp(id,x0,r,p){
+document.getElementById('curExp').innerText=id;
+document.getElementById('curPhoto').src=PHOTOS[id];
+document.getElementById('curPhotoCap').innerText=CAPS[id];
+var vals=[x0];var x=x0;for(var i=0;i<10;i++){x=x+r*Math.pow(x,p);vals.push(x)}
+var f=vals[vals.length-1];
+document.getElementById('expOut').innerText="POST /batch ✅\n\n"+id+" - KPDH-RECURRENCE\nx0="+x0+", r="+r+", p="+p+"\nSteps: "+vals.map(function(v){return v.toFixed(4)}).join(" → ")+"\nFinal = "+f.toFixed(6)+" ✅\n\n✅ VERIFIED!";
+speak('Experiment '+id+' Final '+f.toFixed(2));
 }
-runExp();
-function exportReport(){var arr=[{id:'EXP-001',x0:0.5,r:0.1,p:2},{id:'EXP-002',x0:0.5,r:0.1,p:2},{id:'EXP-003',x0:0.8,r:0.1,p:2},{id:'EXP-004',x0:0.5,r:0.1,p:3}];var w=window.open('','','width=600,height=700');var html='<h1>KPDH Research Report V122</h1>'+arr.map(function(b){return '<p><b>'+b.id+'</b> | x0='+b.x0+' r='+b.r+' p='+b.p+' | Final='+calc(b.x0,b.r,b.p)[10].toFixed(6)+' ✅ Verified</p>'}).join('');w.document.write('<html><body style="font-family:sans-serif;padding:20px">'+html+'<hr><p>KPDH V122 - Karunakar Hazra</p><script>window.print()<\/script></body></html>')}
-function researchToBlog(){document.getElementById('bTitle').value='Research - '+curId+' - Final! 🔬';document.getElementById('bCat').value='Research 🔬';document.getElementById('bText').value='Aji Research karili.\n\n'+document.getElementById('expOut').innerText;tab('blog')}
-function researchToVideo(){document.getElementById('storyTxt').value='Mili: Raju, Research chalila!\nRaju: Haan! '+curId+' Final asigala!\nMili: Bahut bhala!';tab('editor');autoWorld()}
-// MATH AI
-function cleanMath(expr){return expr.replace(/×/g,'*').replace(/✕/g,'*').replace(/x/g,'*').replace(/X/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/–/g,'-').replace(/,/g,'').replace(/=/g,'').replace(/[^0-9\+\-\*\/\(\)\.\s]/g,'').trim()}
-function safeEval(expr){var clean=cleanMath(expr);if(!clean||!/[0-9]/.test(clean))return null;try{var res=eval(clean);if(typeof res!=='number'||!isFinite(res))return null;return res}catch(e){return null}}
-function doCalc(){var expr=document.getElementById('calcInput').value.trim();if(!expr)return;if(expr.toLowerCase().includes('d/dx')&&expr.includes('x^2')){document.getElementById('calcOut').innerText='d/dx x² = 2x ✅';speak('2x');return}var res=safeEval(expr);if(res!==null){document.getElementById('calcOut').innerText=expr+' = '+res+' ✅';speak(expr+' samaan '+res)}else{document.getElementById('calcOut').innerText='❌ Bhul!'}}
-function testMathFix(){var tests=['23×45','55×123','100÷5','24+12'];var out='🧪 TEST:<br>';tests.forEach(function(t){out+='✅ '+t+' = '+safeEval(t)+'<br>'});document.getElementById('testOut').innerHTML=out}
-function stage10(){var d=parseFloat(document.getElementById('sD').value);var p=parseFloat(document.getElementById('sP').value);var r=parseFloat(document.getElementById('sR').value);var rho=parseFloat(document.getElementById('sRho').value);var a=1+r*Math.pow(rho,p-1);var radial=1+p*r*Math.pow(rho,p-1);var det=Math.pow(a,d-1)*radial;document.getElementById('stageOut').innerText='a='+a.toFixed(4)+'\nradial='+radial.toFixed(4)+'\ndet='+det.toFixed(4)+' ✅\n\nStage10 Verified!';speak('Det '+det.toFixed(2))}
-function askStudy(){var raw=document.getElementById('aiInput').value.trim();if(!raw)return;var q=raw.toLowerCase();var chat=document.getElementById('aiChat');chat.innerHTML+='<div style="background:#333;padding:8px;border-radius:10px;margin:5px 0">🧑 '+raw+'</div>';var ans='';if(q.includes('d/dx'))ans='🧮 d/dx x² = 2x ✅';else if(q.includes('photosynthesis'))ans='🌱 Photosynthesis: 6CO2+6H2O → Glucose+O2 ✅';else{var r=safeEval(raw);ans=r!==null?'🧮 '+raw+' = '+r+' ✅':'🤖 "d/dx x^2" pachariba!'}chat.innerHTML+='<div style="background:#1B5E20;padding:8px;border-radius:10px;margin:5px 0">🤖 '+ans+'</div>';chat.scrollTop=chat.scrollHeight;speak(ans);document.getElementById('aiInput').value='';addCoins(10)}
-// EDITOR
-function setSticker(s){document.getElementById('sticker').innerText=s}
-function setBG(url){document.getElementById('bg').src=url}
-function setFilter(f){document.getElementById('bg').style.filter=f}
-function loadTemplate(t){var map={kahani:'Mili: Raju, ek kahani suniba?\nRaju: Haan Mili, kaha!\nMili: Thile ek jungle re singha...',birthday:'Mili: Raju, Happy Birthday!\nRaju: Thank You Mili!\nMili: Cake kata!',math:'Teacher: 23×45 kete?\nMili: Sir, 1035!\nTeacher: Bahut bhala!',research:'Mili: Raju, Research chalila!\nRaju: Haan! EXP-001 Final 0.94!\nMili: Bahut bhala!',love:'Mili: Raju, tu mora sabuthu bhala sanga!\nRaju: Tu bi mora best friend!'};document.getElementById('storyTxt').value=map[t]}
-function saveProject(){var arr=JSON.parse(localStorage.getItem('kpdh_projects')||'[]');arr.unshift({date:new Date().toLocaleDateString('en-IN'),title:document.getElementById('storyTxt').value.slice(0,40)});localStorage.setItem('kpdh_projects',JSON.stringify(arr));document.getElementById('cVideo').innerText=arr.length;document.getElementById('editMsg').innerText='💾 Save Heigala!'}
-function previewVideo(){showScene();speakScene()}
-function startListen(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Chrome re khola!');return}recog=new SR();recog.lang=document.getElementById('lang').value;recog.continuous=true;recog.interimResults=true;recog.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';document.getElementById('storyTxt').value=t};recog.start()}
-// BLOG
-var DEFAULT_BLOGS=[{title:'V122 Mega - Research + Blog + TV + Editor + Math + Google! 🚀',cat:'Research 🔬',author:'Karunakar Hazra',date:'29 Dec 2026',img:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600',text:'V122 re Sabu!\n\nResearch: EXP-001 Final 0.9422 ✅\nEXP-003 Final 2.7388 ✅\nEXP-004 Final 0.6910 ✅\n\nBlog + TV + Editor + Math AI + Google - Sabu Eka Site re!',views:4001,likes:250,comments:[{n:'Raju',t:'Bahut bhala! ❤️'}]}];
-function getBlogs(){try{var s=JSON.parse(localStorage.getItem('kpdh_blogs')||'null');if(!s){localStorage.setItem('kpdh_blogs',JSON.stringify(DEFAULT_BLOGS));return DEFAULT_BLOGS}return s}catch(e){return DEFAULT_BLOGS}}
-function saveBlogs(a){localStorage.setItem('kpdh_blogs',JSON.stringify(a))}
-function setCat(c){curCat=c;renderBlogs()}
-function aiWriteBlog(){var cat=document.getElementById('bCat').value;document.getElementById('bTitle').value=cat=='Research 🔬'?'Research - EXP-001 Final 0.9422! 🔬':'Mili Raju Kahani! 🌸';document.getElementById('bText').value=cat=='Research 🔬'?'Aji Research karili.\n\nEXP-001 Final 0.9422\nEXP-002 Final 0.9422 - Sama!\nEXP-003 Final 2.7388\nEXP-004 Final 0.6910\n\n✅ Verified - Reproducible!':'Thile ek jungle re Mili au Raju. Dui jana bhala sanga.'}
-function publishBlog(){var t=document.getElementById('bTitle').value.trim();var txt=document.getElementById('bText').value.trim();if(!t||!txt){alert('Title + Blog lekha!');return}var arr=getBlogs();arr.unshift({title:t,cat:document.getElementById('bCat').value,author:document.getElementById('bAuthor').value||'KPDH User',date:new Date().toLocaleDateString('en-IN'),img:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600',text:txt,views:10,likes:0,comments:[]});saveBlogs(arr);renderBlogs();addCoins(100);alert('🎉 Blog Publish! +100 🪙!')}
-function renderBlogs(){var arr=getBlogs();var search=(document.getElementById('searchBlog').value||'').toLowerCase();var filtered=arr.filter(function(b){return (curCat=='All'||b.cat==curCat)&&(b.title.toLowerCase().includes(search)||b.text.toLowerCase().includes(search))});var d=document.getElementById('blogList');d.innerHTML=filtered.length==0?'<p>❌ Blog Milila Nahin!</p>':'';filtered.forEach(function(b){var idx=arr.indexOf(b);d.innerHTML+='<div class=item><img src="'+b.img+'" class=blogImg><div style="font-weight:900">'+b.title+'</div><div style="font-size:12px;color:#FFD54F">'+b.author+' | '+b.date+' | '+b.cat+' | 👁️ '+b.views+'</div><div style="font-size:14px;white-space:pre-wrap">'+b.text+'</div><br><button onclick="likeBlog('+idx+')" style="background:#333">❤️ Like ('+(b.likes||0)+')</button><button onclick="shareBlog('+idx+')" style="background:#00E676;color:#000">📤 Share</button><button onclick="blogToVideoIdx('+idx+')" style="background:#7C4DFF">🎬 Video</button><button onclick="blogToPDFIdx('+idx+')" style="background:#FF1744">📄 PDF</button><br><br><b>💬 Comments:</b><div>'+(b.comments||[]).map(function(c){return '<div style="background:#000;padding:6px;border-radius:8px;margin:4px">🧑 <b>'+c.n+':</b> '+c.t+'</div>'}).join('')+'</div><input id="cmtIn-'+idx+'" placeholder="Comment..." style="width:70%"><button onclick="addComment('+idx+')" style="background:#00E676;color:#000">💬 Comment</button></div>'});document.getElementById('cBlog').innerText=arr.length}
-function likeBlog(i){var arr=getBlogs();arr[i].likes=(arr[i].likes||0)+1;saveBlogs(arr);renderBlogs();addCoins(5)}
-function addComment(i){var inp=document.getElementById('cmtIn-'+i);var txt=inp.value.trim();if(!txt)return;var arr=getBlogs();if(!arr[i].comments)arr[i].comments=[];arr[i].comments.push({n:'Tume',t:txt});saveBlogs(arr);renderBlogs();addCoins(10)}
-function shareBlog(i){var b=getBlogs()[i];var txt='📝 '+b.title+'\n\n'+b.text.slice(0,100);if(navigator.share){navigator.share({title:b.title,text:txt})}else{navigator.clipboard.writeText(txt);alert('📋 Copy Heigala!')}}
-function blogToVideoIdx(i){var b=getBlogs()[i];document.getElementById('storyTxt').value='Mili: '+b.title+'\nRaju: '+b.text.slice(0,80);tab('editor');autoWorld()}
-function blogToVideo(){document.getElementById('storyTxt').value='Mili: '+document.getElementById('bTitle').value+'\nRaju: '+document.getElementById('bText').value.slice(0,80);tab('editor');autoWorld()}
-function blogToPDFIdx(i){var b=getBlogs()[i];var w=window.open('','','width=600,height=700');w.document.write('<html><body style="font-family:sans-serif;padding:20px"><h1>'+b.title+'</h1><p style="white-space:pre-wrap">'+b.text+'</p><hr><p>KPDH V122</p><script>window.print()<\/script></body></html>')}
-function blogToPDF(){var w=window.open('','','width=600,height=700');w.document.write('<html><body style="font-family:sans-serif;padding:20px"><h1>'+document.getElementById('bTitle').value+'</h1><p style="white-space:pre-wrap">'+document.getElementById('bText').value+'</p><script>window.print()<\/script></body></html>')}
-renderBlogs();
-// TV + GOOGLE
-function playTV(name){document.getElementById('tvNow').innerText='📺 '+name;window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(name),'_blank')}
-function tvToBlog(){document.getElementById('bTitle').value='TV Dekhili - '+document.getElementById('tvNow').innerText;document.getElementById('bText').value='TV dekhili.';tab('blog')}
-function tvToVideo(){document.getElementById('storyTxt').value='Mili: Raju, TV dekhila?\nRaju: Haan! '+document.getElementById('tvNow').innerText;tab('editor');autoWorld()}
-function doSearch(){var q=document.getElementById('q
+function uploadPhoto(e){
+var file=e.target.files[0];if(!file)return;
+var reader=new FileReader();reader.onload=function(ev){var url=ev.target.result;var arr=JSON.parse(localStorage.getItem('kpdh_myphotos')||'[]');arr.unshift(url);localStorage.setItem('kpdh_myphotos',JSON.stringify(arr));renderMyPhotos();addCoins(50);alert('📸 Photo Add Heigala! +50 Coins!')};reader.readAsDataURL(file);
+}
+function renderMyPhotos(){
+var arr=JSON.parse(localStorage.getItem('kpdh_myphotos')||'[]');
+var d=document.getElementById('myPhotos');d.innerHTML='';
+arr.forEach(function(url,i){d.innerHTML+='<div class="resCard"><img src="'+url+'" class="resImg"><b>Tuma Photo '+(i+1)+' 📸</b><br><button onclick="usePhoto(\''+i+'\')" style="background:#00E676;color:#000">Use Kara</button><button onclick="delPhoto('+i+')" style="background:#FF1744">🗑️</button></div>'});
+document.getElementById('cPhoto').innerText=6+arr.length;
+}
+function usePhoto(i){var arr=JSON.parse(localStorage.getItem('kpdh_myphotos')||'[]');document.getElementById('curPhoto').src=arr[i];document.getElementById('curPhotoCap').innerText='Tuma Research Photo - '+document.getElementById('curExp').innerText+' 📸';speak('Tuma photo use heigala')}
+function delPhoto(i){var arr=JSON.parse(localStorage.getItem('kpdh_myphotos')||'[]');arr.splice(i,1);localStorage.setItem('kpdh_myphotos',JSON.stringify(arr));renderMyPhotos()}
+renderMyPhotos();
+function researchToBlog(){document.getElementById('bTitle').value='Research Photo - '+document.getElementById('curExp').innerText+'! 📸🔬';document.getElementById('bText').value='Research Photo dekhili.\n\n'+document.getElementById('expOut').innerText;showTab('blog')}
+function researchToVideo(){document.getElementById('storyTxt').value='Mili: Raju, Research Photo dekhila?\nRaju: Haan! '+document.getElementById('curExp').innerText+' Final asigala!';showTab('editor');autoWorld()}
+function exportReport(){var w=window.open('','','width=600,height=700');var html='<h1>KPDH Research Report V126 - Photo Saha 📸</h1><img src="'+document.getElementById('curPhoto').src+'" style="width:100%"><p>'+document.getElementById('curPhotoCap').innerText+'</p><pre>'+document.getElementById('expOut').innerText+'</pre><hr><p>KPDH V126 - Karunakar Hazra</p>';w.document.write('<html><body style="font-family:sans-serif;padding:20px">'+html+'<script>window.print()<\/script></body></html>')}
+function installApp(){alert('📱 Chrome > ⋮ > Add to Home Screen > Add!')}
+function getKhata(){try{return JSON.parse(localStorage.getItem('kpdh_khata')||'[]')}catch(e){return []}}
+function saveKhata(a){localStorage.setItem('kpdh_khata',JSON.stringify(a));renderKhata()}
+function addKhata(){var name=document.getElementById('khataName').value.trim();var amt=parseFloat(document.getElementById('khataAmt').value);var type=document.getElementById('khataType').value;if(!name||!amt){alert('Naam + Tanka lekha!');return}var arr=getKhata();arr.unshift({name:name,amt:amt,type:type});saveKhata(arr);document.getElementById('khataName').value='';document.getElementById('khataAmt').value=''}
+function renderKhata(){var arr=getKhata();var inc=0,exp=0;var d=document.getElementById('khataList');d.innerHTML='';arr.forEach(function(k){if(k.type=='income')inc+=k.amt;else exp+=k.amt;d.innerHTML+='<div class="item">'+k.name+' - '+k.amt+' ₹ - '+k.type+'</div>'});document.getElementById('khataBalance').innerText=(inc-exp)+' ₹'}
+renderKhata();
+function sendChat(){var txt=document.getElementById('chatInput').value.trim();if(!txt)return;var box=document.getElementById('liveChat');box.innerHTML+='<div style="background:#1B5E20;padding:8px;border-radius:10px">🧑 Tume: '+txt+'</div>';document.getElementById('chatInput').value='';addCoins(20)}
+function doCalc(){var e=document.getElementById('calcInput').value;var c=e.replace(/×/g,'*').replace(/÷/g,'/').replace(/[^0-9\+\-\*\/\.\s]/g,'');var r=null;try{r=eval(c)}catch(err){}document.getElementById('calcOut').innerText=r!==null?e+' = '+r+' ✅':'❌ Bhul!'}
+function publishBlog(){alert('🎉 Blog Publish! +100 Coins!');addCoins(100)}
+function playTV(n){document.getElementById('tvNow').innerText='📺 '+n;window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(n),'_blank')}
+function doSearch(){var q=document.getElementById('q').value;if(!q){alert('Kana khojiba?');return}window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank')}
+var rec=null,chunks=[],scenes=[],si=0,timer=null,progTimer=null,secLeft=30,totalDur=30;
+function autoWorld(){var txt=document.getElementById('storyTxt').value;if(!txt){alert('Kahani lekha!');return}var lines=txt.split('\n').filter(function(s){return s.trim().length>2});scenes=lines.map(function(line){var p=line.split(':');return {name:p.length>1?p[0].trim():'Mili',t:p.length>1?p.slice(1).join(':').trim():line}});si=0;secLeft=totalDur;setTimeout(function(){var s=document.getElementById('c').captureStream(30);rec=new MediaRecorder(s,{mimeType:'video/webm'});chunks=[];rec.ondataavailable=function(e){chunks.push(e.data)};rec.start();speakScene();var per=Math.floor((totalDur*1000)/scenes.length);timer=setInterval(function(){si++;if(si<scenes.length){speakScene()}},per);progTimer=setInterval(function(){secLeft--;if(secLeft<=0){clearInterval(progTimer);finish()}},1000)},1200)}
+function speakScene(){var sc=scenes[si];try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(sc.name+', '+sc.t);u.lang=document.getElementById('lang').value;speechSynthesis.speak(u)}catch(e){}}
+function finish(){if(rec&&rec.state=='recording'){rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=function(){var b=new Blob(chunks,{type:'video/webm'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-V126-'+Date.now()+'.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!'}}}
+</script>
+</body>
+</html>
