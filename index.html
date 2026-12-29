@@ -1,47 +1,47 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KPDH Reels V6</title>
+<title>KPDH Full Auto AI V11</title>
 <style>
 body{background:#101522;color:#fff;font-family:sans-serif;text-align:center;padding:12px}
 .wrap{position:relative;width:270px;height:480px;margin:auto;background:#000;border-radius:16px;overflow:hidden}
-video{width:100%;height:100%;object-fit:cover}
-#cap{position:absolute;left:8px;right:8px;bottom:70px;font-weight:900;font-size:22px;color:#FFE600;text-shadow:2px 2px 0 #000,-1px -1px 0 #000;text-align:center}
-#stick{position:absolute;top:12px;right:10px;font-size:46px}
-#story{position:absolute;top:14px;left:0;right:0;font-weight:900;font-size:20px;color:#fff;text-shadow:2px 2px 4px #000}
-button{background:#448AFF;color:#fff;border:0;padding:9px 10px;margin:3px;border-radius:10px;font-weight:bold}
+#bg{width:100%;height:100%;object-fit:cover}
+#cap{position:absolute;left:8px;right:8px;bottom:80px;font-weight:900;font-size:26px;color:#FFE600;text-shadow:2px 2px 0 #000;text-align:center}
+#story{position:absolute;top:16px;left:0;right:0;font-weight:900;font-size:21px;color:#fff;text-shadow:2px 2px 4px #000;padding:0 10px}
+#gfx{position:absolute;top:90px;left:0;right:0;font-size:56px}
+#scene{position:absolute;bottom:12px;left:0;right:0;font-size:13px;background:#000a;padding:5px}
+button{background:#448AFF;color:#fff;border:0;padding:10px 11px;margin:3px;border-radius:10px;font-weight:bold}
 input,select,textarea{padding:9px;margin:4px;border-radius:8px;width:92%}
 .box{background:#1B2638;padding:12px;border-radius:14px;margin-top:10px}
 </style></head>
 <body>
-<h2>🎬 KPDH Reels V6</h2>
-<input type="file" id="file" accept="video/*"><br>
-<div class="wrap"><video id="v" controls playsinline loop></video><div id="story"></div><div id="cap"></div><div id="stick"></div></div><br>
+<h2>🤖 KPDH FULL AUTO AI V11</h2>
+<div class="wrap"><img id="bg" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=540"><div id="story">AI Story...</div><div id="gfx">✨</div><div id="cap"></div><div id="scene">KPDH Auto AI</div></div><br>
 <div class="box">
-<b>🤖 AUTO STORY:</b><br>
-<button onclick="auto('MOTIVATION')">💪 Motivation</button>
-<button onclick="auto('FUNNY')">😂 Funny</button>
-<button onclick="auto('LOVE')">❤️ Love</button>
-<button onclick="auto('VLOG')">🎬 Vlog</button><br>
-<textarea id="txt" placeholder="Caption lekha... Auto Caption asiba"></textarea><br>
-<button onclick="startAuto()">▶️ AUTO CAPTION START</button><br>
-<select onchange="v.style.filter=this.value"><option value="none">No Filter</option><option value="saturate(1.8) contrast(1.2)">Reels Pop</option><option value="grayscale(1)">B&W</option><option value="sepia(1)">Vintage</option></select>
-<button onclick="v.playbackRate=1">1x</button><button onclick="v.playbackRate=1.5">1.5x</button><br>
-<button onclick="setS('🔥')">🔥</button><button onclick="setS('❤️')">❤️</button><button onclick="setS('😍')">😍</button><button onclick="setS('👑')">👑</button><button onclick="setS('')">❌</button><br>
-<label>🎵 Music:</label><input type="file" id="music" accept="audio/*"><br>
-<button onclick="startRec()" style="background:#FF1744">🔴 Record Reels</button>
-<button onclick="stopRec()" style="background:#00C853">⬇️ Export Reels</button>
+<b>✍️ Topic Lekha:</b><br>
+<input id="topic" placeholder="Ex: Pori, Kukur, Bhuta, Prem, School..."><br>
+<button onclick="autoTopic('Pori')" >👧 Pori</button>
+<button onclick="autoTopic('Kukur')">🐶 Kukur</button>
+<button onclick="autoTopic('Bhuta')">👻 Bhuta</button>
+<button onclick="autoTopic('Prem')">❤️ Prem</button>
+<button onclick="autoTopic('School')">🏫 School</button>
+<button onclick="autoTopic('Sapna')">💪 Sapna</button><br>
+<textarea id="storyTxt" rows="3" placeholder="AI kahani ethire asiba..."></textarea><br>
+<select id="lang"><option value="hi-IN">Hindi Voice</option><option value="or-IN">Odia Voice</option><option value="en-IN">English Voice</option></select><br>
+<button onclick="fullAuto()" style="background:#FF6D00;font-size:17px;padding:13px 22px">🤖 FULL AUTO REELS BANAO</button><br>
+<button onclick="startRec()" style="background:#FF1744">🔴 Record + Export</button>
+<button onclick="stopRec()" style="background:#00C853">⬇️ Export</button>
 </div>
-<p id="msg">Video bacha - Reels ready!</p>
-<canvas id="c" width="540" height="960" style="display:none"></canvas><audio id="au" loop></audio>
+<p id="msg">Topic lekha > FULL AUTO dabaa - Sabu Auto!</p>
+<canvas id="c" width="540" height="960" style="display:none"></canvas>
 <script>
-let v=document.getElementById('v'),c=document.getElementById('c'),x=c.getContext('2d'),rec=null,chunks=[],au=document.getElementById('au'),words=[],wi=0,timer=null;
-let stories={MOTIVATION:["Kebe har manani! 💪","Sapna bada rakha! 🔥","Aji thu start kara!","Tume pariba! 👑"],FUNNY:["Eita dekha! 😂","Hasi asijiba! 🤣","Wait for end! 😆"],LOVE:["Tume mora duniya ❤️","Sabu bele saha thiba","Love you 😍"],VLOG:["Aji ra vlog! 🎬","Dekha kana hela!","Like | Share | Follow ❤️"]};
-document.getElementById('file').onchange=e=>{v.src=URL.createObjectURL(e.target.files[0]);v.play();document.getElementById('msg').innerText='✅ Reels Video chaluchi!'}
-document.getElementById('music').onchange=e=>{au.src=URL.createObjectURL(e.target.files[0]);au.play()}
-function setS(s){document.getElementById('stick').innerText=s}
-function auto(type){let a=stories[type];document.getElementById('story').innerText=a[0];let i=1;clearInterval(timer);timer=setInterval(()=>{document.getElementById('story').innerText=a[i%a.length];i++},2000);document.getElementById('txt').value=a.join(' ');document.getElementById('msg').innerText='🤖 Auto Story: '+type}
-function startAuto(){words=document.getElementById('txt').value.split(' ');wi=0;clearInterval(timer);timer=setInterval(()=>{if(wi<words.length){document.getElementById('cap').innerText=words.slice(wi,wi+3).join(' ');wi+=3}else{clearInterval(timer)}},800)}
-function draw(){if(v.readyState>=2){x.filter=v.style.filter||'none';x.drawImage(v,0,0,540,960);x.filter='none';let s=document.getElementById('story').innerText;if(s){x.font='900 38px sans-serif';x.fillStyle='white';x.strokeStyle='black';x.lineWidth=6;x.textAlign='center';x.strokeText(s,270,60);x.fillText(s,270,60)}let cp=document.getElementById('cap').innerText;if(cp){x.font='900 42px sans-serif';x.fillStyle='#FFE600';x.strokeText(cp,270,850);x.fillText(cp,270,850)}let st=document.getElementById('stick').innerText;if(st){x.font='80px sans-serif';x.fillText(st,440,90)}}requestAnimationFrame(draw)}draw();
-function startRec(){v.currentTime=0;v.play();let s=c.captureStream(30);rec=new MediaRecorder(s,{mimeType:'video/webm'});chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.start();document.getElementById('msg').innerText='🔴 Reels Recording...'}
-function stopRec(){if(!rec)return;rec.stop();v.pause();au.pause();rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-Reels-V6.webm';a.click();document.getElementById('msg').innerText='✅ Reels Download Heigala!'}}
+let bg=document.getElementById('bg'),c=document.getElementById('c'),x=c.getContext('2d'),rec=null,chunks=[],timer=null,scenes=[],si=0;
+let imgs={Pori:'photo-1544005313-94ddf0286df2',Pila:'photo-1503454537195-1dcabb73ffb9',Kukur:'photo-1543466835-00a7907e9de1',Bilei:'photo-1514888286974-6c03e2ca1dba',Ghara:'photo-1568605114967-8130f3a36994',Jungle:'photo-1441974231531-c6227db76b6e',School:'photo-1580582932707-520aed937b7b',Beach:'photo-1507525428034-b723cf961d3e',City:'photo-1449824913935-59a10b8d2000',Mandir:'photo-1561361513-2d000a50f0dc',Flower:'photo-1490750967868-88aa4486c946',Car:'photo-1503376780353-7e6692767b70',Bird:'photo-1444464666168-49d633b86797',Baby:'photo-1519689680058-324335c77eba',Food:'photo-1504674900247-0877df9cc836',Ghost:'photo-1509557965875-b88c97052f0e',Night:'photo-1419242902214-272b3f66ee7a'};
+let AI={Pori:[{t:'Gote sundar pori thila, naam Rani',i:'Pori',g:'👧🌸'},{t:'Se prati dina school ku jaye',i:'School',g:'🏫📚'},{t:'Se bahut bhala pila, sabu ta ku bhala paanti',i:'Flower',g:'❤️🌸'},{t:'Se sapna dekhila bada heba',i:'City',g:'💪✨'},{t:'Sesa re se safal hela, sabu khusi hele',i:'Pori',g:'🏆👑'}],Kukur:[{t:'Gote chhota kukur thila, naam Tommy',i:'Kukur',g:'🐶❤️'},{t:'Se jungle re buliba ku gala',i:'Jungle',g:'🌳🐶'},{t:'Se gote pila ku dekhila, se ta saha khelila',i:'Pila',g:'😂🐶'},{t:'Dui jana bahut bhala sanga heigale',i:'Kukur',g:'❤️🐶'},{t:'Sabu dina se misiki khelanti',i:'Beach',g:'🎉🐶'}],Bhuta:[{t:'Gote andhara ratire gote pila ghara ku pheruthila',i:'Night',g:'🌙😱'},{t:'Se gote ajab sabda sunila',i:'Ghost',g:'👻😱'},{t:'Se dara gala, kintu sahasa rakhila',i:'Night',g:'😨👻'},{t:'Se dekhila seta kebala gote bilei thila',i:'Bilei',g:'🐱😂'},{t:'Se hasi hasi ghara ku gala',i:'Ghara',g:'😂🏠'}],Prem:[{t:'Gote pila gote pori ku dekhila',i:'Pila',g:'😍❤️'},{t:'Se ta ku bahut bhala paaila',i:'Pori',g:'❤️💖'},{t:'Se prati dina ta saha katha huhe',i:'Flower',g:'🌸❤️'},{t:'Dui jana misiki sapna dekhile',i:'Beach',g:'💖🌅'},{t:'Prem mane saha thiba, sabu bele',i:'Pori',g:'❤️👑'}],School:[{t:'Gote pila school ku jiba ku daruthila',i:'Pila',g:'😟🏫'},{t:'Se nua sanga mananku dekhila',i:'School',g:'👦👧'},{t:'Teacher ta ku bahut bhala paile',i:'School',g:'📚❤️'},{t:'Se aste aste school ku bhala paaila',i:'Flower',g:'😊🌸'},{t:'Ebe se school ra best pila',i:'Pila',g:'🏆⭐'}],Sapna:[{t:'Gote gariba pila sapna dekhila',i:'Pila',g:'💭✨'},{t:'Se hard work kariba ku lagila',i:'City',g:'💪🔥'},{t:'Bahu thara se harila, kintu har manila nahi',i:'Night',g:'😤💪'},{t:'Sesa re se bada admi hela',i:'City',g:'🏆👑'},{t:'Sapna dekha, hard work kara, safal heba',i:'Pori',g:'🔥👑'}]};
+function autoTopic(t){document.getElementById('topic').value=t;fullAuto()}
+function fullAuto(){let topic=document.getElementById('topic').value.trim()||'Pori';let key='Pori';if(/kukur|dog/i.test(topic))key='Kukur';else if(/bhuta|ghost|dara/i.test(topic))key='Bhuta';else if(/prem|love|pyar/i.test(topic))key='Prem';else if(/school/i.test(topic))key='School';else if(/sapna|dream|safal/i.test(topic))key='Sapna';else if(/pori|girl/i.test(topic))key='Pori';scenes=AI[key];document.getElementById('storyTxt').value=scenes.map(s=>s.t).join('. ');playReels();document.getElementById('msg').innerText='🤖 AI Story: '+key+' - Sabu Auto Chaluchi!'}
+function playReels(){if(!scenes.length)fullAuto();speechSynthesis.cancel();clearInterval(timer);si=0;showScene();let full=scenes.map(s=>s.t).join('. ');let u=new SpeechSynthesisUtterance(full);u.lang=document.getElementById('lang').value;u.rate=0.95;let vs=speechSynthesis.getVoices();let f=vs.find(a=>a.lang.includes(document.getElementById('lang').value));if(f)u.voice=f;u.onboundary=e=>{let w=full.substr(0,e.charIndex+12).split(' ');document.getElementById('cap').innerText=w.slice(-3).join(' ')};speechSynthesis.speak(u);timer=setInterval(()=>{si++;if(si<scenes.length)showScene();else{clearInterval(timer);document.getElementById('msg').innerText='✅ Auto Reels Ready! Export dabaa'}},3000)}
+function showScene(){let sc=scenes[si];bg.src='https://images.unsplash.com/'+imgs[sc.i]+'?w=540';document.getElementById('story').innerText=sc.t;document.getElementById('gfx').innerText=sc.g;document.getElementById('scene').innerText='Scene '+(si+1)+'/'+scenes.length+' • KPDH Auto AI'}
+function draw(){if(bg.complete&&bg.naturalWidth>0){x.drawImage(bg,0,0,540,960);x.textAlign='center';let s=document.getElementById('story').innerText;if(s){x.font='900 36px sans-serif';x.fillStyle='white';x.strokeStyle='black';x.lineWidth=6;x.strokeText(s,270,60,500);x.fillText(s,270,60,500)}let g=document.getElementById('gfx').innerText;if(g){x.font='80px sans-serif';x.fillText(g,270,170)}let cp=document.getElementById('cap').innerText;if(cp){x.font='900 42px sans-serif';x.fillStyle='#FFE600';x.strokeText(cp,270,840);x.fillText(cp,270,840)}}requestAnimationFrame(draw)}draw();
+function startRec(){fullAuto();let s=c.captureStream(30);rec=new MediaRecorder(s,{mimeType:'video/webm'});chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.start();document.getElementById('msg').innerText='🔴 Auto Reels Recording...'}
+function stopRec(){if(!rec)return;rec.stop();speechSynthesis.cancel();rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-Auto-AI-Reels.webm';a.click();document.getElementById('msg').innerText='✅ Auto AI Reels Download!'}}
 </script></body></html>
