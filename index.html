@@ -1,43 +1,47 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KPDH Editor V5</title>
+<title>KPDH Reels V6</title>
 <style>
 body{background:#101522;color:#fff;font-family:sans-serif;text-align:center;padding:12px}
-.wrap{position:relative;max-width:480px;margin:auto}
-video{width:100%;border-radius:14px;background:#000}
-#over{position:absolute;left:0;right:0;bottom:20px;font-weight:bold;font-size:26px;color:#fff;text-shadow:2px 2px 4px #000}
-#stick{position:absolute;top:10px;right:10px;font-size:44px}
-button{background:#448AFF;color:#fff;border:0;padding:10px 11px;margin:3px;border-radius:10px;font-weight:bold}
-input,select{padding:9px;margin:4px;border-radius:8px;width:92%}
+.wrap{position:relative;width:270px;height:480px;margin:auto;background:#000;border-radius:16px;overflow:hidden}
+video{width:100%;height:100%;object-fit:cover}
+#cap{position:absolute;left:8px;right:8px;bottom:70px;font-weight:900;font-size:22px;color:#FFE600;text-shadow:2px 2px 0 #000,-1px -1px 0 #000;text-align:center}
+#stick{position:absolute;top:12px;right:10px;font-size:46px}
+#story{position:absolute;top:14px;left:0;right:0;font-weight:900;font-size:20px;color:#fff;text-shadow:2px 2px 4px #000}
+button{background:#448AFF;color:#fff;border:0;padding:9px 10px;margin:3px;border-radius:10px;font-weight:bold}
+input,select,textarea{padding:9px;margin:4px;border-radius:8px;width:92%}
 .box{background:#1B2638;padding:12px;border-radius:14px;margin-top:10px}
 </style></head>
 <body>
-<h2>🎬 KPDH Editor V5</h2>
-<input type="file" id="file" accept="video/*"><br><br>
-<div class="wrap"><video id="v" controls playsinline></video><div id="over"></div><div id="stick"></div></div><br>
-<input id="txt" placeholder="Text lekha..." oninput="document.getElementById('over').innerText=this.value">
+<h2>🎬 KPDH Reels V6</h2>
+<input type="file" id="file" accept="video/*"><br>
+<div class="wrap"><video id="v" controls playsinline loop></video><div id="story"></div><div id="cap"></div><div id="stick"></div></div><br>
 <div class="box">
-<select onchange="v.style.filter=this.value">
-<option value="none">No Filter</option><option value="grayscale(1)">Black & White</option><option value="sepia(1)">Sepia</option><option value="brightness(1.4)">Bright</option><option value="contrast(1.5)">Contrast</option><option value="saturate(2)">Color Pop</option><option value="blur(2px)">Blur</option>
-</select><br>
-<button onclick="v.playbackRate=0.5">0.5x</button><button onclick="v.playbackRate=1">1x</button><button onclick="v.playbackRate=2">2x</button><br>
-<button onclick="setSticker('🔥')">🔥</button><button onclick="setSticker('❤️')">❤️</button><button onclick="setSticker('😍')">😍</button><button onclick="setSticker('⭐')">⭐</button><button onclick="setSticker('')">❌ Sticker Hata</button><br>
-<button onclick="trimS()">✂️ Start</button><button onclick="trimE()">✂️ End</button><br>
+<b>🤖 AUTO STORY:</b><br>
+<button onclick="auto('MOTIVATION')">💪 Motivation</button>
+<button onclick="auto('FUNNY')">😂 Funny</button>
+<button onclick="auto('LOVE')">❤️ Love</button>
+<button onclick="auto('VLOG')">🎬 Vlog</button><br>
+<textarea id="txt" placeholder="Caption lekha... Auto Caption asiba"></textarea><br>
+<button onclick="startAuto()">▶️ AUTO CAPTION START</button><br>
+<select onchange="v.style.filter=this.value"><option value="none">No Filter</option><option value="saturate(1.8) contrast(1.2)">Reels Pop</option><option value="grayscale(1)">B&W</option><option value="sepia(1)">Vintage</option></select>
+<button onclick="v.playbackRate=1">1x</button><button onclick="v.playbackRate=1.5">1.5x</button><br>
+<button onclick="setS('🔥')">🔥</button><button onclick="setS('❤️')">❤️</button><button onclick="setS('😍')">😍</button><button onclick="setS('👑')">👑</button><button onclick="setS('')">❌</button><br>
 <label>🎵 Music:</label><input type="file" id="music" accept="audio/*"><br>
-<button onclick="startRec()" style="background:#FF1744">🔴 Record Start</button>
-<button onclick="stopRec()" style="background:#00C853">⬇️ Export Video</button>
+<button onclick="startRec()" style="background:#FF1744">🔴 Record Reels</button>
+<button onclick="stopRec()" style="background:#00C853">⬇️ Export Reels</button>
 </div>
-<p id="msg">Video bacha</p>
-<canvas id="c" width="480" height="270" style="display:none"></canvas>
-<audio id="au" loop></audio>
+<p id="msg">Video bacha - Reels ready!</p>
+<canvas id="c" width="540" height="960" style="display:none"></canvas><audio id="au" loop></audio>
 <script>
-let v=document.getElementById('v'),c=document.getElementById('c'),x=c.getContext('2d'),rec=null,chunks=[],start=0,end=0,au=document.getElementById('au');
-document.getElementById('file').onchange=e=>{v.src=URL.createObjectURL(e.target.files[0]);v.play();document.getElementById('msg').innerText='✅ Video chaluchi!'}
-document.getElementById('music').onchange=e=>{au.src=URL.createObjectURL(e.target.files[0]);au.play();document.getElementById('msg').innerText='🎵 Music chaluchi!'}
-function setSticker(s){document.getElementById('stick').innerText=s}
-function trimS(){start=v.currentTime;document.getElementById('msg').innerText='✂️ Start: '+start.toFixed(1)+'s'}
-function trimE(){end=v.currentTime;document.getElementById('msg').innerText='✂️ End: '+end.toFixed(1)+'s - Ebe Record dabaa'}
-function draw(){if(v.readyState>=2){x.filter=v.style.filter||'none';x.drawImage(v,0,0,480,270);let t=document.getElementById('txt').value;if(t){x.filter='none';x.font='bold 28px sans-serif';x.fillStyle='white';x.strokeStyle='black';x.lineWidth=4;x.strokeText(t,20,250);x.fillText(t,20,250)}let s=document.getElementById('stick').innerText;if(s){x.font='44px sans-serif';x.fillText(s,400,60)}}requestAnimationFrame(draw)}draw();
-function startRec(){v.currentTime=start||0;v.play();let s=c.captureStream(30);rec=new MediaRecorder(s,{mimeType:'video/webm'});chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.start();document.getElementById('msg').innerText='🔴 Recording... End time hele Export dabaa';if(end>0){setTimeout(stopRec,(end-start)*1000)}}
-function stopRec(){if(!rec)return;rec.stop();v.pause();au.pause();rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-V5-Edited.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!'}}
+let v=document.getElementById('v'),c=document.getElementById('c'),x=c.getContext('2d'),rec=null,chunks=[],au=document.getElementById('au'),words=[],wi=0,timer=null;
+let stories={MOTIVATION:["Kebe har manani! 💪","Sapna bada rakha! 🔥","Aji thu start kara!","Tume pariba! 👑"],FUNNY:["Eita dekha! 😂","Hasi asijiba! 🤣","Wait for end! 😆"],LOVE:["Tume mora duniya ❤️","Sabu bele saha thiba","Love you 😍"],VLOG:["Aji ra vlog! 🎬","Dekha kana hela!","Like | Share | Follow ❤️"]};
+document.getElementById('file').onchange=e=>{v.src=URL.createObjectURL(e.target.files[0]);v.play();document.getElementById('msg').innerText='✅ Reels Video chaluchi!'}
+document.getElementById('music').onchange=e=>{au.src=URL.createObjectURL(e.target.files[0]);au.play()}
+function setS(s){document.getElementById('stick').innerText=s}
+function auto(type){let a=stories[type];document.getElementById('story').innerText=a[0];let i=1;clearInterval(timer);timer=setInterval(()=>{document.getElementById('story').innerText=a[i%a.length];i++},2000);document.getElementById('txt').value=a.join(' ');document.getElementById('msg').innerText='🤖 Auto Story: '+type}
+function startAuto(){words=document.getElementById('txt').value.split(' ');wi=0;clearInterval(timer);timer=setInterval(()=>{if(wi<words.length){document.getElementById('cap').innerText=words.slice(wi,wi+3).join(' ');wi+=3}else{clearInterval(timer)}},800)}
+function draw(){if(v.readyState>=2){x.filter=v.style.filter||'none';x.drawImage(v,0,0,540,960);x.filter='none';let s=document.getElementById('story').innerText;if(s){x.font='900 38px sans-serif';x.fillStyle='white';x.strokeStyle='black';x.lineWidth=6;x.textAlign='center';x.strokeText(s,270,60);x.fillText(s,270,60)}let cp=document.getElementById('cap').innerText;if(cp){x.font='900 42px sans-serif';x.fillStyle='#FFE600';x.strokeText(cp,270,850);x.fillText(cp,270,850)}let st=document.getElementById('stick').innerText;if(st){x.font='80px sans-serif';x.fillText(st,440,90)}}requestAnimationFrame(draw)}draw();
+function startRec(){v.currentTime=0;v.play();let s=c.captureStream(30);rec=new MediaRecorder(s,{mimeType:'video/webm'});chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.start();document.getElementById('msg').innerText='🔴 Reels Recording...'}
+function stopRec(){if(!rec)return;rec.stop();v.pause();au.pause();rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-Reels-V6.webm';a.click();document.getElementById('msg').innerText='✅ Reels Download Heigala!'}}
 </script></body></html>
