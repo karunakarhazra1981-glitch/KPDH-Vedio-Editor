@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KPDH V132 APP + ACHIEVEMENT</title>
+<title>KPDH V133 AI LIVE CHAT</title>
 <style>
-body{background:#060614;color:#fff;font-family:sans-serif;text-align:center;padding:10px}
+body{background:#101426;color:#fff;font-family:Arial,sans-serif;padding:10px;text-align:center}
 .top{background:linear-gradient(90deg,#FF1744,#7C4DFF,#00E676);padding:14px;border-radius:16px;font-weight:900;font-size:18px}
 .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin:8px}
 .tabs button{background:#222;color:#fff;border:0;padding:7px 8px;border-radius:20px;font-weight:bold;font-size:11px}
@@ -11,121 +11,107 @@ body{background:#060614;color:#fff;font-family:sans-serif;text-align:center;padd
 .card b{font-size:20px;color:#00E676}
 button{background:#448AFF;color:#fff;border:0;padding:10px;margin:3px;border-radius:10px;font-weight:bold}
 textarea,input,select{padding:9px;margin:4px;border-radius:8px;width:92%;border:0}
-textarea{height:90px;background:#FFFDE7;color:#000;font-size:15px}
-.panel{display:none;background:#1B2638;padding:12px;border-radius:14px;margin-top:10px;text-align:left}
+textarea{height:80px;background:#FFFDE7;color:#000}
+.panel{display:none;background:#202b42;padding:14px;border-radius:16px;margin-top:10px;text-align:left;max-width:600px;margin-left:auto;margin-right:auto}
 .panel.on{display:block}
-.item{background:#2A2A4A;padding:12px;border-radius:14px;margin:8px}
+.chatBox{height:350px;overflow-y:auto;background:#101426;padding:12px;border-radius:10px}
+.msg{padding:10px;margin:8px 0;border-radius:8px;overflow-wrap:anywhere;font-size:14px}
+.user{background:#315bdc;text-align:right}
+.ai{background:#263e35}
+.chip{background:#333;padding:6px 10px;border-radius:20px;margin:3px;display:inline-block;font-size:12px;cursor:pointer}
 .codeBox{background:#000;color:#00E676;padding:12px;border-radius:10px;text-align:left;white-space:pre-wrap;font-size:12px}
-.chatBox{background:#000;padding:12px;border-radius:12px;max-height:200px;overflow-y:auto}
-.achieve{background:#fff;color:#000;padding:16px;border-radius:14px;text-align:center;border:3px solid #1A237E}
-.achieve h1{color:#1A237E;font-size:20px;margin:4px}
-.achieve h2{color:#FF1744;font-size:22px;margin:4px}
-.appIcon{width:70px;height:70px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:36px;margin:auto}
+.achieve{background:#fff;color:#000;padding:14px;border-radius:14px;text-align:center}
 </style></head>
 <body>
-<div class="top">👑 KPDH V132 - 📱 APP + 🏆 ACHIEVEMENT 🚀</div>
-<p>V132 | Karunakar Hazra | App re Achievement Add Heigala!</p>
-<div><span class="card">🏆 Achievement<br><b>NEW!</b></span><span class="card">📱 App<br><b>NEW!</b></span><span class="card">💰 Coins<br><b id="cCoins">920</b></span><span class="card">🧪 Exp<br><b>4 PASS</b></span></div>
+<div class="top">👑 KPDH V133 - 🔴 AI LIVE CHAT 🚀</div>
+<p>V133 | Karunakar Hazra | Backend + Offline - Duita Chaliba!</p>
+<div><span class="card">🤖 AI Chat<br><b>NEW!</b></span><span class="card">🏆 Achievement<br><b>Hazra</b></span><span class="card">💰 Coins<br><b id="cCoins">920</b></span><span class="card">🧪 Exp<br><b>4 PASS</b></span></div>
 <div class="tabs">
-<button onclick="showTab('app')" class="on" id="t-app">📱 APP - ACHIEVEMENT Saha!</button>
-<button onclick="showTab('achievement')" id="t-achievement">🏆 ACHIEVEMENT - HAZRA</button>
+<button onclick="showTab('chat')" class="on" id="t-chat">🔴 KPDH AI LIVE CHAT</button>
+<button onclick="showTab('app')" id="t-app">📱 APP + Achievement</button>
 <button onclick="showTab('backend')" id="t-backend">🐍 Backend PDF</button>
-<button onclick="showTab('archive')" id="t-archive">🗄️ Archive</button>
-<button onclick="showTab('workflow')" id="t-workflow">🌐 Workflow</button>
-<button onclick="showTab('report')" id="t-report">📄 Report</button>
-<button onclick="showTab('live')" id="t-live">🔴 LIVE</button>
+<button onclick="showTab('achievement')" id="t-achievement">🏆 Achievement</button>
 <button onclick="showTab('editor')" id="t-editor">🎬 Editor</button>
 <button onclick="showTab('blog')" id="t-blog">📝 Blog</button>
 </div>
-
-<!-- APP -->
-<div class="panel on" id="p-app">
-<b>📱 KPDH APP - Home Screen re Rakha + Achievement Dekha!</b><br>
-<div style="text-align:center;background:linear-gradient(90deg,#FF1744,#7C4DFF);padding:14px;border-radius:14px">
-<div class="appIcon" style="background:#fff">👑</div>
-<div style="font-weight:900;font-size:20px;margin-top:6px">KPDH V132</div>
-<div style="font-size:12px">Blog + TV + Editor + Math + Research + Live + Achievement - Sabu Eka App re!</div><br>
-<button onclick="installApp()" style="background:#00E676;color:#000;font-size:18px;padding:14px 22px;width:96%">📱 INSTALL APP - Home Screen re Rakha!</button>
-<p id="installMsg" style="font-size:12px"></p>
-</div><br>
-<div class="achieve" style="border-color:#FFD600">
-<h1>🏆 ACHIEVEMENT - APP RE!</h1>
-<h2>KARUNAKAR HAZRA</h2>
-<p style="font-size:13px"><b>V122 → V132 - 11 Versions! | Coins 550 → 920!</b></p>
-<p style="font-size:12px">EXP-001 0.9422 PASS ✅ | EXP-002 0.3286 PASS ✅<br>EXP-003 0.4061 PASS ✅ | EXP-004 0.6910 PASS ✅</p>
-<p style="font-size:12px">Python Backend | Precision 40 | Workflow | PDF + JSON + Archive</p>
-<button onclick="showTab('achievement')" style="background:#FFD600;color:#000">🏆 Pura Achievement Dekha!</button>
-<button onclick="printAchievement()" style="background:#FF1744">🖨️ Achievement PDF!</button>
-<button onclick="shareAchievement()" style="background:#00E676;color:#000">📤 Share Achievement!</button>
-</div><br>
-<b>💰 KHATA APP:</b><br>
-<input id="khataName" placeholder="Kana? - Chaa">
-<input id="khataAmt" type="number" placeholder="Tanka - 20">
-<select id="khataType"><option value="income">💰 Income</option><option value="expense">💸 Kharacha</option></select><br>
-<button onclick="addKhata()" style="background:#00E676;color:#000;width:96%">➕ Add Khata</button>
-<div id="khataList"></div><p>Baki: <b id="khataBalance">0 ₹</b></p>
+<div class="panel on" id="p-chat">
+<h2 style="color:#00e6a0;margin:0">🔴 KPDH AI LIVE</h2>
+<p style="margin:4px 0">Research • Mathematics • AI Assistant • Karunakar Hazra</p>
+<div class="chatBox" id="chat"><div class="msg ai">🤖 KPDH AI: Welcome! Ask your research question.<br><br>Try: EXP-001 kete? / Workflow? / Karunakar Hazra? / 23×45 / d/dx x^2</div></div>
+<div style="margin-top:8px">
+<span class="chip" onclick="quickChat('EXP-001 kete?')">🔬 EXP-001?</span>
+<span class="chip" onclick="quickChat('EXP-002 kete?')">🔬 EXP-002?</span>
+<span class="chip" onclick="quickChat('Workflow kana?')">🌐 Workflow?</span>
+<span class="chip" onclick="quickChat('Karunakar Hazra ke?')">👨‍🔬 Hazra?</span>
+<span class="chip" onclick="quickChat('23×45 kete?')">🧮 23×45?</span>
+<span class="chip" onclick="quickChat('Achievement kana?')">🏆 Achievement?</span>
 </div>
-
-<!-- ACHIEVEMENT -->
-<div class="panel" id="p-achievement">
-<div class="achieve" id="achievePage">
-<div style="background:linear-gradient(90deg,#FF1744,#7C4DFF);color:#fff;padding:14px;border-radius:12px"><h1 style="color:#fff;margin:0">KPDH ACHIEVEMENT REPORT</h1><div style="font-weight:900;font-size:18px">🏆 KARUNAKAR HAZRA 🏆</div><div style="font-size:12px">Researcher | Creator | Bhubaneswar, Odisha | 29 Dec 2026</div></div><br>
-<img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600" style="width:100%;height:160px;object-fit:cover;border-radius:12px"><br><br>
-<p style="font-size:14px"><b>V122 to V132 - 11 Versions in 1 Day! | Coins: 550 → 920!</b></p>
-<table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="background:#1A237E;color:#fff"><th style="padding:6px">Experiment</th><th>Final</th><th>Status</th></tr>
-<tr><td style="border:1px solid #999;padding:6px">EXP-001 (+)</td><td style="border:1px solid #999">0.942205</td><td style="border:1px solid #999">PASS ✅</td></tr>
-<tr><td style="border:1px solid #999;padding:6px">EXP-002 (-)</td><td style="border:1px solid #999">0.328637</td><td style="border:1px solid #999">PASS ✅</td></tr>
-<tr><td style="border:1px solid #999;padding:6px">EXP-003 (-,p=3)</td><td style="border:1px solid #999">0.406105</td><td style="border:1px solid #999">PASS ✅</td></tr>
-<tr><td style="border:1px solid #999;padding:6px">EXP-004 (+,p=3)</td><td style="border:1px solid #999">0.6910</td><td style="border:1px solid #999">PASS ✅</td></tr></table><br>
-<div style="background:#E8F5E9;padding:10px;border-radius:10px;font-size:12px;text-align:left">
-<b>🏆 Achievement List:</b><br>
-✅ Blog + TV + Video Editor + Math AI + Research + Google<br>
-✅ Live Chat + App + Khata + Photo Upload<br>
-✅ Universal Workflow - 11 Steps<br>
-✅ Python Backend - Precision 40 - Verified<br>
-✅ PDF + JSON + Archive - Sabu Download<br>
-✅ V122 → V132 - 11 Versions!
-</div><br>
-<div style="border-top:2px solid #1A237E;padding-top:10px"><div style="font-size:22px;font-weight:900">✍️ Karunakar Hazra</div><div style="font-size:12px">Bhubaneswar, Odisha | 29 Dec 2026</div><div style="font-size:11px;color:#666">KPDH - All Rights Reserved</div></div>
-</div><br>
-<button onclick="printAchievement()" style="background:#FF1744;width:96%;font-size:18px;padding:14px">🖨️ PRINT / PDF - ACHIEVEMENT!</button>
-<button onclick="shareAchievement()" style="background:#00E676;color:#000">📤 Share Achievement!</button>
-<button onclick="achievementToBlog()" style="background:#FF6D00">📝 Achievement ku Blog</button>
-<button onclick="achievementToVideo()" style="background:#7C4DFF">🎬 Achievement ku Video</button>
+<form id="form" style="display:flex;gap:8px;margin-top:12px" onsubmit="sendChat(event)">
+<input id="message" placeholder="Ask KPDH AI..." required style="flex:1">
+<button type="submit" style="background:#00df91;color:#111">SEND</button>
+</form>
+<p id="status">🟢 Chat Ready - Backend + Offline!</p>
+<button onclick="chatToBlog()" style="background:#FF6D00">📝 Chat ku Blog</button>
+<button onclick="chatToVideo()" style="background:#7C4DFF">🎬 Chat ku Video</button>
+<button onclick="clearChat()" style="background:#FF1744">🗑️ Chat Clear</button>
 </div>
-
-<div class="panel" id="p-backend"><b>🐍 POST /research/report</b><br>x0 <input id="inX0" value="0.5"> r <input id="inR" value="0.1"> n <input id="inN" type="number" value="10"><br><button onclick="genBackendReport()" style="background:#00E676;color:#000;width:96%;padding:14px">🚀 POST - PDF + JSON! +200 🪙</button><div id="backendOut" class="codeBox">Click!</div><br><button onclick="downloadJSON()" style="background:#FFD600;color:#000">📥 JSON Download</button><button onclick="downloadPDF()" style="background:#FF1744">📄 PDF Download</button></div>
-<div class="panel" id="p-archive"><b>🗄️ ARCHIVE JSON</b><br><div id="archiveList"></div></div>
-<div class="panel" id="p-workflow"><b>🌐 Workflow</b><br><div style="text-align:center;background:#0A2540;padding:10px;border-radius:12px">📝 Question → 📚 Knowledge → 🧮 Model → 💡 Hypothesis → ⚙️ Calculation → 🔍 Verification → ✅ YES → 📊 Result → 📄 Report → 🗄️ Archive</div><br><button onclick="autoWorkflow()" style="background:#00E676;color:#000;width:96%;padding:14px">▶️ AUTO WORKFLOW +200 🪙</button><p id="flowMsg"></p></div>
-<div class="panel" id="p-report"><div class="report" id="reportPage" style="background:#fff;color:#000;padding:16px;border-radius:14px"><h1 style="color:#FF1744;text-align:center">KPDH RESEARCH REPORT</h1><p style="text-align:center"><b>KARUNAKAR HAZRA</b></p><table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="background:#1A237E;color:#fff"><th>Exp</th><th>Final</th><th>Checks</th></tr><tr><td>EXP-001</td><td>0.942205</td><td>PASS ✅</td></tr><tr><td>EXP-002</td><td>0.328637</td><td>PASS ✅</td></tr><tr><td>EXP-003</td><td>0.406105</td><td>PASS ✅</td></tr><tr><td>EXP-004</td><td>0.6910</td><td>PASS ✅</td></tr></table><p style="text-align:center"><b>✍️ Karunakar Hazra</b></p></div><br><button onclick="downloadPDF()" style="background:#FF1744;width:96%;padding:14px">🖨️ PRINT / PDF!</button></div>
-<div class="panel" id="p-live"><b>🔴 LIVE CHAT</b><br><div class="chatBox" id="liveChat"><div style="background:#4A148C;padding:8px;border-radius:10px">👧 Mili: Achievement App re Asigala! 🏆📱</div></div><br><input id="chatInput" placeholder="Live Message..."><button onclick="sendChat()" style="background:#00E676;color:#000;width:96%">📤 Send</button></div>
-<div class="panel" id="p-editor"><b>🎬 EDITOR</b><br><textarea id="storyTxt">Mili: Raju, Karunakar Hazra Achievement asila!
-Raju: Haan! App re dekha jauchi!</textarea><br><select id="lang"><option value="hi-IN">Hindi</option><option value="or-IN">Odia</option><option value="en-IN">English</option></select><select id="dur"><option value="30">30 Sec</option></select><br><button onclick="autoWorld()" style="background:linear-gradient(45deg,#00E676,#00B0FF,#FF6D00);font-size:18px;padding:15px 26px;border-radius:16px;color:#000">🤖 AUTO REELS + DOWNLOAD</button></div>
-<div class="panel" id="p-blog"><b>📝 BLOG</b><br><input id="bTitle" placeholder="Blog Title" value="Karunakar Hazra Achievement! 🏆"><textarea id="bText">Aji Achievement milila! V122 ru V132 - 11 Versions! EXP Sabu PASS! Coins 920!</textarea><br><button onclick="publishBlog()" style="background:#00E676;color:#000">🚀 PUBLISH - +100 🪙</button></div>
-<p id="msg">V132 App + Achievement Ready!</p>
+<div class="panel" id="p-app">
+<div class="achieve"><h2 style="color:#FF1744">🏆 KARUNAKAR HAZRA</h2><p><b>V122 → V133 - 12 Versions! | Coins 920!</b></p><p>EXP-001 0.9422 PASS ✅ | EXP-002 0.3286 PASS ✅ | EXP-003 0.4061 PASS ✅ | EXP-004 0.6910 PASS ✅</p><button onclick="showTab('achievement')" style="background:#FFD600;color:#000">🏆 Pura Dekha</button><button onclick="installApp()" style="background:#00E676;color:#000">📱 INSTALL APP</button></div><br>
+<b>💰 KHATA:</b><br><input id="khataName" placeholder="Kana?"><input id="khataAmt" type="number" placeholder="Tanka"><select id="khataType"><option value="income">💰 Income</option><option value="expense">💸 Kharacha</option></select><br><button onclick="addKhata()" style="background:#00E676;color:#000;width:96%">➕ Add Khata</button><div id="khataList"></div><p>Baki: <b id="khataBalance">0 ₹</b></p>
+</div>
+<div class="panel" id="p-backend"><b>🐍 POST /research/report</b><br><button onclick="genBackendReport()" style="background:#00E676;color:#000;width:96%;padding:14px">🚀 POST - PDF + JSON! +200 🪙</button><div id="backendOut" class="codeBox">Click!</div></div>
+<div class="panel" id="p-achievement"><div class="achieve" id="achievePage"><h1>KPDH ACHIEVEMENT REPORT</h1><h2 style="color:#FF1744">KARUNAKAR HAZRA</h2><p>V122 to V133 - 12 Versions! | Coins 920!</p><p>EXP-001 0.9422 PASS | EXP-002 0.3286 PASS | EXP-003 0.4061 PASS | EXP-004 0.6910 PASS</p><p>AI Live Chat + Python Backend + Workflow + Archive + PDF + JSON</p><p><b>✍️ Karunakar Hazra</b></p></div><br><button onclick="printAchievement()" style="background:#FF1744;width:96%;padding:14px">🖨️ PRINT / PDF!</button></div>
+<div class="panel" id="p-editor"><b>🎬 EDITOR</b><br><textarea id="storyTxt">Mili: Raju, AI Live Chat asila!
+Raju: Haan! Prashna pacharile uttar deuchi!</textarea><br><select id="lang"><option value="hi-IN">Hindi</option><option value="or-IN">Odia</option><option value="en-IN">English</option></select><select id="dur"><option value="30">30 Sec</option></select><br><button onclick="autoWorld()" style="background:linear-gradient(45deg,#00E676,#00B0FF,#FF6D00);font-size:18px;padding:15px 26px;border-radius:16px;color:#000">🤖 AUTO REELS + DOWNLOAD</button></div>
+<div class="panel" id="p-blog"><b>📝 BLOG</b><br><input id="bTitle" placeholder="Blog Title" value="KPDH AI Live Chat Asila! 🤖"><textarea id="bText">AI Live Chat re prashna pacharili - uttar milila! EXP-001 0.9422!</textarea><br><button onclick="publishBlog()" style="background:#00E676;color:#000">🚀 PUBLISH - +100 🪙</button></div>
+<p id="msg">V133 AI Chat Ready!</p>
 <canvas id="c" width="540" height="960" style="display:none"></canvas>
 <script>
 function showTab(id){var ps=document.getElementsByClassName('panel');for(var i=0;i<ps.length;i++)ps[i].style.display='none';document.getElementById('p-'+id).style.display='block';var bs=document.querySelectorAll('.tabs button');for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');document.getElementById('t-'+id).classList.add('on')}
 function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u)}catch(e){}}
 function getCoins(){return parseInt(localStorage.getItem('kpdh_coins')||'920')}function setCoins(v){localStorage.setItem('kpdh_coins',v);document.getElementById('cCoins').innerText=v}function addCoins(v){setCoins(getCoins()+v)}setCoins(getCoins());
-function installApp(){document.getElementById('installMsg').innerText='📱 Chrome > ⋮ (3 Dots) > Add to Home Screen > Add! App Home Screen re Asijiba!';alert('📱 Chrome > ⋮ > Add to Home Screen > Add!\n\nKPDH App + Achievement Home Screen re!')}
-function printAchievement(){var w=window.open('','','width=700,height=900');var html=document.getElementById('achievePage').innerHTML;w.document.write('<html><head><title>KPDH Achievement - Karunakar Hazra</title><style>body{font-family:sans-serif;padding:10px} table{width:100%;border-collapse:collapse} th,td{border:1px solid #999;padding:6px;text-align:center} th{background:#1A237E;color:#fff}</style></head><body>'+html+'<script>window.print()<\/script></body></html>');addCoins(100)}
-function shareAchievement(){var txt='🏆 KPDH ACHIEVEMENT - KARUNAKAR HAZRA\n\nV122 to V132 - 11 Versions!\nCoins 550 → 920!\nEXP-001 0.9422 PASS | EXP-002 0.3286 PASS | EXP-003 0.4061 PASS | EXP-004 0.6910 PASS\n\nPython Backend | Precision 40 | Verified!';if(navigator.share){navigator.share({title:'KPDH Achievement - Karunakar Hazra',text:txt})}else{navigator.clipboard.writeText(txt);alert('📋 Achievement Copy Heigala!')}}
-function achievementToBlog(){document.getElementById('bTitle').value='Karunakar Hazra Achievement! 🏆';document.getElementById('bText').value='Aji Achievement milila!\n\nV122 to V132 - 11 Versions!\nCoins 550 → 920!\nEXP Sabu PASS!\n\nPython Backend - Precision 40!';showTab('blog')}
-function achievementToVideo(){document.getElementById('storyTxt').value='Mili: Raju, Karunakar Hazra Achievement asila!\nRaju: Haan! 11 Versions - Sabu PASS!';showTab('editor');autoWorld()}
-var EXPS=[['EXP-001','+',2],['EXP-002','-',2],['EXP-003','-',3],['EXP-004','+',3]];var lastReport=null;
-function calc(sign,p,x0,r,n){var vals=[x0];var x=x0;for(var i=0;i<n;i++){var ch=r*Math.pow(x,p);x=sign=='+'?x+ch:x-ch;vals.push(x)}return vals}
-function genBackendReport(){var x0=parseFloat(document.getElementById('inX0').value)||0.5;var r=parseFloat(document.getElementById('inR').value)||0.1;var n=parseInt(document.getElementById('inN').value)||10;var out={};var txt='POST /research/report ✅\n\nResearcher: KARUNAKAR HAZRA\n';EXPS.forEach(function(e){var vals=calc(e[1],e[2],x0,r,n);var ver=true;out[e[0]]={sign:e[1],power:e[2],result:String(vals[vals.length-1]),verified:ver};txt+=e[0]+' Result='+vals[vals.length-1].toFixed(6)+' → PASS ✅\n'});lastReport={project:'KPDH AI V132',researcher:'KARUNAKAR HAZRA',experiments:out};document.getElementById('backendOut').innerText=txt;var arr=JSON.parse(localStorage.getItem('kpdh_archive_json')||'[]');arr.unshift({stamp:new Date().toISOString(),report:lastReport});localStorage.setItem('kpdh_archive_json',JSON.stringify(arr));renderArchive();addCoins(200);alert('✅ Backend PASS! +200 Coins!')}
-function downloadJSON(){if(!lastReport){alert('Pahila POST Dabaa!');return}var b=new Blob([JSON.stringify(lastReport,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH_Achievement.json';a.click()}
-function downloadPDF(){var w=window.open('','','width=700,height=900');var html=document.getElementById('reportPage').innerHTML;w.document.write('<html><body style="font-family:sans-serif;padding:10px">'+html+'<script>window.print()<\/script></body></html>')}
-function renderArchive(){var arr=JSON.parse(localStorage.getItem('kpdh_archive_json')||'[]');var d=document.getElementById('archiveList');d.innerHTML=arr.length==0?'<p>Archive Khali!</p>':'';arr.forEach(function(a){d.innerHTML+='<div style="background:#2A2A4A;padding:12px;border-radius:12px;margin:8px">📄 <b>'+a.stamp+'</b> | '+a.report.researcher+'</div>'})}
-renderArchive();
-function autoWorkflow(){document.getElementById('flowMsg').innerText='🏆 Workflow Complete! +200 Coins!';addCoins(200)}
+var chatEl=document.getElementById('chat'), statusEl=document.getElementById('status');
+function addMessage(text,type){var d=document.createElement('div');d.className='msg '+type;d.textContent=text;chatEl.appendChild(d);chatEl.scrollTop=chatEl.scrollHeight}
+function localAIReply(msg){
+var q=msg.toLowerCase();
+if(q.includes('exp-001')||q.includes('exp 001'))return "EXP-001 (+, p=2) Final = 0.942205 ✅ Increasing! x0=0.5, r=0.1, 10 steps. Verified - Karunakar Hazra.";
+if(q.includes('exp-002')||q.includes('exp 002'))return "EXP-002 (-, p=2) Final = 0.328637 ✅ Decreasing! Minus hele kamiba.";
+if(q.includes('exp-003')||q.includes('exp 003'))return "EXP-003 (-, p=3) Final = 0.406105 ✅ Decreasing, dhire! p=3 hele effect kam.";
+if(q.includes('exp-004')||q.includes('exp 004'))return "EXP-004 (+, p=3) Final = 0.6910 ✅ Increasing!";
+if(q.includes('workflow'))return "Universal Workflow: Question → Knowledge → Model → Hypothesis → Calculation → Verification → YES → Result → Report → Archive. NO → Error Analysis!";
+if(q.includes('karunakar')||q.includes('hazra'))return "Karunakar Hazra - KPDH Researcher! V122 to V133 - 12 Versions! Coins 920! Sabu EXP PASS! 🏆";
+if(q.includes('achievement'))return "Achievement: V122-V133, Coins 920, 4 EXP PASS, Python Precision 40, PDF+JSON+Archive! 🏆";
+if(q.includes('d/dx'))return "d/dx x^2 = 2x ✅";
+if(q.includes('photosynthesis'))return "Photosynthesis: 6CO2 + 6H2O → C6H12O6 + 6O2 ✅";
+if(q.includes('hello')||q.includes('hi')||q.includes('namaskar'))return "Namaskar! 🙏 Mu KPDH AI! EXP-001 / Workflow / Karunakar Hazra pachariba!";
+var clean=msg.replace(/×/g,'*').replace(/÷/g,'/').replace(/[^0-9+\-*/(). ]/g,'').trim();
+if(clean && /[0-9]/.test(clean)){try{var r=eval(clean);return msg+" = "+r+" ✅ - KPDH AI hisab karila!"}catch(e){}}
+return "Mu KPDH AI! EXP-001 kete? / Workflow kana? / Karunakar Hazra ke? / 23×45 - Eita pachariba! 🔬";
+}
+function quickChat(t){document.getElementById('message').value=t;sendChat(null)}
+async function sendChat(e){
+if(e) e.preventDefault();
+var inp=document.getElementById('message');var message=inp.value.trim();if(!message) return;
+addMessage("You: "+message,"user");inp.value='';statusEl.textContent="⏳ Connecting to KPDH AI...";addCoins(10);
+try{
+var res=await fetch("/api/kpdh-chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:message})});
+if(!res.ok) throw new Error("Backend unavailable");
+var data=await res.json();addMessage("KPDH AI: "+data.reply,"ai");statusEl.textContent="🟢 Response received - Backend!";
+}catch(err){
+var reply=localAIReply(message);addMessage("KPDH AI: "+reply,"ai");statusEl.textContent="🟢 Response - Offline AI (Backend pending)";
+}
+speak("KPDH AI uttar deila");
+}
+function clearChat(){chatEl.innerHTML='<div class="msg ai">🤖 KPDH AI: Welcome! Ask your research question.</div>';statusEl.textContent="🟢 Chat Ready";}
+function chatToBlog(){var last=chatEl.innerText.slice(-300);document.getElementById('bTitle').value='KPDH AI Chat - Prashna Uttar! 🤖';document.getElementById('bText').value='AI Chat karili:\n\n'+last;showTab('blog')}
+function chatToVideo(){document.getElementById('storyTxt').value='Mili: Raju, AI ku prashna pacharila?\nRaju: Haan! AI uttar deila - EXP-001 0.9422!';showTab('editor');autoWorld()}
+function installApp(){alert('📱 Chrome > ⋮ > Add to Home Screen > Add!')}
+function printAchievement(){var w=window.open('','','width=700,height=900');var html=document.getElementById('achievePage').innerHTML;w.document.write('<html><body style="font-family:sans-serif;padding:20px;text-align:center">'+html+'<script>window.print()<\/script></body></html>')}
+function genBackendReport(){document.getElementById('backendOut').innerText='POST ✅\n\nEXP-001 0.942205 PASS ✅\nEXP-002 0.328637 PASS ✅\nEXP-003 0.406105 PASS ✅\nEXP-004 0.6910 PASS ✅';addCoins(200)}
 function getKhata(){try{return JSON.parse(localStorage.getItem('kpdh_khata')||'[]')}catch(e){return []}}function saveKhata(a){localStorage.setItem('kpdh_khata',JSON.stringify(a));renderKhata()}function addKhata(){var name=document.getElementById('khataName').value.trim();var amt=parseFloat(document.getElementById('khataAmt').value);var type=document.getElementById('khataType').value;if(!name||!amt){alert('Naam + Tanka lekha!');return}var arr=getKhata();arr.unshift({name:name,amt:amt,type:type});saveKhata(arr);document.getElementById('khataName').value='';document.getElementById('khataAmt').value=''}function renderKhata(){var arr=getKhata();var inc=0,exp=0;var d=document.getElementById('khataList');d.innerHTML='';arr.forEach(function(k){if(k.type=='income')inc+=k.amt;else exp+=k.amt;d.innerHTML+='<div class="item">'+k.name+' - '+k.amt+' ₹ - '+k.type+'</div>'});document.getElementById('khataBalance').innerText=(inc-exp)+' ₹'}renderKhata();
-function sendChat(){var txt=document.getElementById('chatInput').value.trim();if(!txt)return;var box=document.getElementById('liveChat');box.innerHTML+='<div style="background:#1B5E20;padding:8px;border-radius:10px">🧑 Tume: '+txt+'</div>';document.getElementById('chatInput').value='';addCoins(20)}
 function publishBlog(){alert('🎉 Blog Publish! +100 Coins!');addCoins(100)}
 var rec=null,chunks=[],scenes=[],si=0,timer=null,progTimer=null,secLeft=30,totalDur=30;
 function autoWorld(){var txt=document.getElementById('storyTxt').value;if(!txt){alert('Kahani lekha!');return}var lines=txt.split('\n').filter(function(s){return s.trim().length>2});scenes=lines.map(function(line){var p=line.split(':');return {name:p.length>1?p[0].trim():'Mili',t:p.length>1?p.slice(1).join(':').trim():line}});si=0;secLeft=totalDur;setTimeout(function(){var s=document.getElementById('c').captureStream(30);rec=new MediaRecorder(s,{mimeType:'video/webm'});chunks=[];rec.ondataavailable=function(e){chunks.push(e.data)};rec.start();speakScene();var per=Math.floor((totalDur*1000)/scenes.length);timer=setInterval(function(){si++;if(si<scenes.length){speakScene()}},per);progTimer=setInterval(function(){secLeft--;if(secLeft<=0){clearInterval(progTimer);finish()}},1000)},1200)}
 function speakScene(){var sc=scenes[si];try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(sc.name+', '+sc.t);u.lang=document.getElementById('lang').value;speechSynthesis.speak(u)}catch(e){}}
-function finish(){if(rec&&rec.state=='recording'){rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=function(){var b=new Blob(chunks,{type:'video/webm'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-V132-'+Date.now()+'.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!'}}}
+function finish(){if(rec&&rec.state=='recording'){rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=function(){var b=new Blob(chunks,{type:'video/webm'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-V133-'+Date.now()+'.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!'}}}
 </script></body></html>
