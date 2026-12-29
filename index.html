@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KPDH Video Editor</title>
+<style>
+body{background:#101522;color:#fff;font-family:sans-serif;text-align:center;padding:12px}
+video{width:100%;max-width:480px;border-radius:14px;background:#000}
+button{background:#448AFF;color:#fff;border:0;padding:10px 14px;margin:4px;border-radius:10px;font-weight:bold}
+input,select{padding:9px;margin:4px;border-radius:8px;width:90%}
+.box{background:#1B2638;padding:12px;border-radius:14px;margin-top:10px}
+</style></head>
+<body>
+<h2>🎬 KPDH Video Editor</h2>
+<p>Video • Trim • Filter • Text • Export</p>
+<input type="file" id="file" accept="video/*"><br>
+<video id="v" controls></video>
+<div class="box">
+<input id="txt" placeholder="Video upare lekha...">
+<button onclick="addText()">Text Add</button><br>
+<select id="filter" onchange="setFilter()">
+<option value="none">No Filter</option>
+<option value="grayscale(1)">Black & White</option>
+<option value="sepia(1)">Sepia / Old</option>
+<option value="brightness(1.4)">Bright</option>
+<option value="contrast(1.5)">Contrast</option>
+<option value="blur(2px)">Blur</option>
+<option value="saturate(2)">Color Pop</option>
+</select><br>
+<button onclick="setSpeed(0.5)">0.5x Slow</button>
+<button onclick="setSpeed(1)">1x Normal</button>
+<button onclick="setSpeed(2)">2x Fast</button><br>
+<button onclick="trimStart()">✂️ Start Eithi</button>
+<button onclick="trimEnd()">✂️ End Eithi</button><br>
+<button onclick="downloadVideo()" style="background:#00C853">⬇️ VIDEO DOWNLOAD</button>
+</div>
+<script>
+let v=document.getElementById('v');
+document.getElementById('file').onchange=e=>{v.src=URL.createObjectURL(e.target.files[0]); v.play()}
+function setFilter(){v.style.filter=document.getElementById('filter').value}
+function setSpeed(s){v.playbackRate=s}
+function addText(){let t=document.getElementById('txt').value; alert('Text: '+t)}
+function trimStart(){alert('Start set: '+v.currentTime.toFixed(1)+' sec')}
+function trimEnd(){alert('End set: '+v.currentTime.toFixed(1)+' sec')}
+function downloadVideo(){alert('Save paain Screen Record kara')}
+</script></body></html>
