@@ -1,57 +1,71 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KPDH Real Scene V15</title>
+<title>KPDH Fast Real V16</title>
 <style>
 body{background:#101522;color:#fff;font-family:sans-serif;text-align:center;padding:12px}
 .wrap{position:relative;width:270px;height:480px;margin:auto;background:#000;border-radius:16px;overflow:hidden}
-#bg{width:100%;height:100%;object-fit:cover}
-#cap{position:absolute;left:8px;right:8px;bottom:80px;font-weight:900;font-size:26px;color:#FFE600;text-shadow:2px 2px 0 #000;text-align:center}
+#bgV{width:100%;height:100%;object-fit:cover}
+#cap{position:absolute;left:8px;right:8px;bottom:80px;font-weight:900;font-size:28px;color:#FFE600;text-shadow:3px 3px 0 #000;text-align:center}
 #story{position:absolute;top:16px;left:0;right:0;font-weight:900;font-size:20px;color:#fff;text-shadow:2px 2px 4px #000;padding:0 10px}
 #gfx{position:absolute;top:95px;left:0;right:0;font-size:56px}
 #scene{position:absolute;bottom:12px;left:0;right:0;font-size:13px;background:#FF6D00;padding:6px;font-weight:bold}
 button{background:#448AFF;color:#fff;border:0;padding:10px 11px;margin:3px;border-radius:10px;font-weight:bold}
-input,select{padding:9px;margin:4px;border-radius:8px;width:92%}
-#storyTxt{width:92%;height:110px;padding:12px;border-radius:12px;font-size:16px;border:2px solid #FF6D00;background:#FFFDE7;color:#000}
+#storyTxt{width:92%;height:100px;padding:12px;border-radius:12px;font-size:16px;border:2px solid #FF6D00;background:#FFFDE7;color:#000}
 .box{background:#1B2638;padding:12px;border-radius:14px;margin-top:10px}
+input,select{padding:9px;margin:4px;border-radius:8px;width:92%}
 </style></head>
 <body>
-<h2>🎬 KPDH Real Scene V15</h2>
-<div class="wrap"><img id="bg" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=540"><div id="story">Kahani...</div><div id="gfx">🌳</div><div id="cap"></div><div id="scene">Scene 1 - Jungle</div></div><br>
+<h2>⚡ KPDH Fast Real V16</h2>
+<div class="wrap"><video id="bgV" autoplay muted loop playsinline src="https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_30fps.mp4"></video><div id="story">Kahani...</div><div id="gfx">🌳</div><div id="cap"></div><div id="scene">Fast Scene</div></div><br>
 <div class="box">
-<b>✍️ KAHANI LEKHA:</b><br>
 <textarea id="storyTxt">Gote sadhu jungle re rahu thila. Se jungle re puja karuthila. Gote dina gote bhogi asila. Sadhu ta ku khaiba dela.</textarea><br>
-<button onclick="sample()" style="background:#00C853">📖 Sadhu Jungle Sample</button>
-<button onclick="startListen()" style="background:#FF1744">🎤 MIC - Kaha</button>
-<button onclick="stopListen()" style="background:#666">⏹️ MIC OFF</button><br>
-<select id="lang"><option value="hi-IN">Hindi Voice</option><option value="or-IN">Odia Voice</option><option value="en-IN">English Voice</option></select><br>
-<button onclick="makeReels()" style="background:#FF6D00;font-size:18px;padding:14px 24px">✨ REAL SCENE REELS BANAO</button><br>
+<button onclick="sample()" style="background:#00C853">📖 Sadhu Sample</button>
+<button onclick="startListen()" style="background:#FF1744">🎤 MIC</button>
+<button onclick="stopListen()" style="background:#666">⏹️ OFF</button><br>
+<label>⚡ Scene Speed:</label><select id="speed"><option value="1500">Fast - 1.5 sec</option><option value="2000" selected>Normal - 2 sec</option><option value="3000">Slow - 3 sec</option></select><br>
+<label>🗣️ Voice Speed:</label><select id="vSpeed"><option value="0.9">Slow Natural</option><option value="1.1" selected>Natural</option><option value="1.3">Fast</option></select><br>
+<select id="lang"><option value="hi-IN">Hindi</option><option value="or-IN">Odia</option><option value="en-IN">English</option></select><br>
+<button onclick="makeReels()" style="background:#FF6D00;font-size:18px;padding:14px 24px">⚡ FAST REELS BANAO</button><br>
 <button onclick="startRec()" style="background:#FF1744">🔴 Record</button>
 <button onclick="stopRec()" style="background:#00C853">⬇️ Export</button>
 </div>
-<p id="msg">Kahani lekha > REELS BANAO - Scene + Voice ekathare badaliba!</p>
+<p id="msg">Scene fast badaliba - Voice natural chaliba!</p>
 <canvas id="c" width="540" height="960" style="display:none"></canvas>
 <script>
-let bg=document.getElementById('bg'),c=document.getElementById('c'),x=c.getContext('2d'),rec=null,chunks=[],scenes=[],si=0,recog=null,playing=false;
+let bgV=document.getElementById('bgV'),c=document.getElementById('c'),x=c.getContext('2d'),rec=null,chunks=[],scenes=[],si=0,recog=null,timer=null;
+let VIDEOS={
+Jungle:'https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_30fps.mp4',
+Sadhu:'https://videos.pexels.com/video-files/857251/857251-hd_1920_1080_25fps.mp4',
+Puja:'https://videos.pexels.com/video-files/857251/857251-hd_1920_1080_25fps.mp4',
+Bhogi:'https://videos.pexels.com/video-files/3205624/3205624-hd_1920_1080_25fps.mp4',
+Khaiba:'https://videos.pexels.com/video-files/3298762/3298762-hd_1920_1080_25fps.mp4',
+Pori:'https://videos.pexels.com/video-files/4620566/4620566-hd_1920_1080_25fps.mp4',
+Pila:'https://videos.pexels.com/video-files/4620566/4620566-hd_1920_1080_25fps.mp4',
+Kukur:'https://videos.pexels.com/video-files/3195394/3195394-hd_1920_1080_25fps.mp4',
+Khusi:'https://videos.pexels.com/video-files/3205624/3205624-hd_1920_1080_25fps.mp4',
+Ghara:'https://videos.pexels.com/video-files/3773486/3773486-hd_1920_1080_30fps.mp4'};
 function sample(){document.getElementById('storyTxt').value='Gote sadhu jungle re rahu thila. Se jungle re puja karuthila. Gote dina gote bhogi asila. Sadhu ta ku khaiba dela. Bhogi khusi heiki chaligala.'}
-function startListen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Chrome re khola!');return}recog=new SR();recog.lang='hi-IN';recog.continuous=true;recog.interimResults=true;recog.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';document.getElementById('storyTxt').value=t};recog.start();document.getElementById('msg').innerText='🔴 Sunuchi...'}
-function stopListen(){if(recog)recog.stop();document.getElementById('msg').innerText='✅ Voice lekhagala!'}
+function startListen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Chrome re khola!');return}recog=new SR();recog.lang='hi-IN';recog.continuous=true;recog.interimResults=true;recog.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';document.getElementById('storyTxt').value=t};recog.start()}
+function stopListen(){if(recog)recog.stop()}
 function getScene(t){let l=t.toLowerCase();
-if(l.includes('sadhu')||l.includes('baba')||l.includes('sant'))return {img:'https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?w=540',label:'Sadhu',g:'🧘🙏'};
-if(l.includes('jungle')||l.includes('gacha')||l.includes('bana'))return {img:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=540',label:'Jungle',g:'🌳🍃'};
-if(l.includes('puja')||l.includes('mandir')||l.includes('thakura'))return {img:'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=540',label:'Puja / Mandir',g:'🛕🙏'};
-if(l.includes('bhogi')||l.includes('bhikhari')||l.includes('gariba'))return {img:'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=540',label:'Bhogi',g:'🙏😢'};
-if(l.includes('khaiba')||l.includes('khana')||l.includes('bhata'))return {img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=540',label:'Khaiba',g:'🍲😋'};
-if(l.includes('pila')||l.includes('boy'))return {img:'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=540',label:'Pila',g:'👦⭐'};
-if(l.includes('pori')||l.includes('girl'))return {img:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=540',label:'Pori',g:'👧🌸'};
-if(l.includes('kukur')||l.includes('dog'))return {img:'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=540',label:'Kukur',g:'🐶❤️'};
-if(l.includes('khusi')||l.includes('hasa'))return {img:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=540',label:'Khusi',g:'😊🌸'};
-if(l.includes('ghara')||l.includes('ghar'))return {img:'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=540',label:'Ghara',g:'🏠❤️'};
-return {img:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=540',label:'Jungle',g:'🌳✨'}}
-function makeReels(){let txt=document.getElementById('storyTxt').value.trim();if(!txt){alert('Kahani lekha!');return}speechSynthesis.cancel();let parts=txt.split(/[.!।\n]+/).filter(s=>s.trim().length>2);if(!parts.length)parts=[txt];scenes=parts.map(s=>{let d=getScene(s);return {t:s.trim(),img:d.img,label:d.label,g:d.g}});si=0;playing=true;playScene();document.getElementById('msg').innerText='🎬 '+scenes.length+' Real Scene - Voice saha badaluchi...'}
-function playScene(){if(si>=scenes.length){playing=false;document.getElementById('msg').innerText='✅ Sabu Scene Sesa! Export dabaa';return}let sc=scenes[si];bg.src=sc.img;document.getElementById('story').innerText=sc.t;document.getElementById('gfx').innerText=sc.g;document.getElementById('scene').innerText='Scene '+(si+1)+'/'+scenes.length+' - '+sc.label+' 🔊 Boluchi...';document.getElementById('cap').innerText=sc.t.split(' ').slice(0,3).join(' ');
-// VOICE - Ehi scene sesa hele par scene asiba
-let u=new SpeechSynthesisUtterance(sc.t);u.lang=document.getElementById('lang').value;u.rate=0.9;u.onend=()=>{si++;setTimeout(playScene,500)};u.onerror=()=>{si++;setTimeout(playScene,500)};speechSynthesis.speak(u)}
-function draw(){if(bg.complete&&bg.naturalWidth>0){x.drawImage(bg,0,0,540,960);x.textAlign='center';let s=document.getElementById('story').innerText;if(s){x.font='900 34px sans-serif';x.fillStyle='white';x.strokeStyle='black';x.lineWidth=6;x.strokeText(s,270,60,500);x.fillText(s,270,60,500)}let g=document.getElementById('gfx').innerText;if(g){x.font='80px sans-serif';x.fillText(g,270,180)}let cp=document.getElementById('cap').innerText;if(cp){x.font='900 42px sans-serif';x.fillStyle='#FFE600';x.strokeText(cp,270,840);x.fillText(cp,270,840)}}requestAnimationFrame(draw)}draw();
+if(l.includes('sadhu')||l.includes('baba'))return {v:VIDEOS.Sadhu,label:'Sadhu',g:'🧘🙏'};
+if(l.includes('jungle')||l.includes('gacha'))return {v:VIDEOS.Jungle,label:'Jungle',g:'🌳🍃'};
+if(l.includes('puja')||l.includes('mandir'))return {v:VIDEOS.Puja,label:'Puja',g:'🛕🙏'};
+if(l.includes('bhogi')||l.includes('gariba'))return {v:VIDEOS.Bhogi,label:'Bhogi',g:'🙏😢'};
+if(l.includes('khaiba')||l.includes('khana'))return {v:VIDEOS.Khaiba,label:'Khaiba',g:'🍲😋'};
+if(l.includes('pori'))return {v:VIDEOS.Pori,label:'Pori',g:'👧🌸'};
+if(l.includes('pila'))return {v:VIDEOS.Pila,label:'Pila',g:'👦⭐'};
+if(l.includes('kukur'))return {v:VIDEOS.Kukur,label:'Kukur',g:'🐶❤️'};
+if(l.includes('khusi')||l.includes('hasa'))return {v:VIDEOS.Khusi,label:'Khusi',g:'😊🌸'};
+if(l.includes('ghara'))return {v:VIDEOS.Ghara,label:'Ghara',g:'🏠❤️'};
+return {v:VIDEOS.Jungle,label:'Jungle',g:'🌳✨'}}
+function makeReels(){let txt=document.getElementById('storyTxt').value.trim();if(!txt){alert('Kahani lekha!');return}speechSynthesis.cancel();clearInterval(timer);let parts=txt.split(/[.!।\n]+/).filter(s=>s.trim().length>2);if(!parts.length)parts=[txt];scenes=parts.map(s=>{let d=getScene(s);return {t:s.trim(),v:d.v,label:d.label,g:d.g}});si=0;showScene();
+// VOICE - Gote thare, Natural speed re, Scene alaga fast badaliba
+let u=new SpeechSynthesisUtterance(txt);u.lang=document.getElementById('lang').value;u.rate=parseFloat(document.getElementById('vSpeed').value);u.pitch=1;let vs=speechSynthesis.getVoices();let f=vs.find(a=>a.lang.includes(document.getElementById('lang').value)&&a.name.includes('Female'));if(f)u.voice=f;u.onboundary=e=>{let w=txt.substr(0,e.charIndex+12).split(' ');document.getElementById('cap').innerText=w.slice(-3).join(' ')};speechSynthesis.speak(u);
+// SCENE - Fast, 2 sec re badaliba
+let sp=parseInt(document.getElementById('speed').value);timer=setInterval(()=>{si++;if(si<scenes.length)showScene();else{clearInterval(timer);document.getElementById('msg').innerText='✅ Sabu Scene Sesa! Export dabaa'}},sp);document.getElementById('msg').innerText='⚡ Fast Scene + Natural Voice Chaluchi...'}
+function showScene(){let sc=scenes[si];if(bgV.src!==sc.v){bgV.src=sc.v;bgV.play()}document.getElementById('story').innerText=sc.t;document.getElementById('gfx').innerText=sc.g;document.getElementById('scene').innerText='Scene '+(si+1)+'/'+scenes.length+' - '+sc.label+' ⚡'}
+function draw(){if(bgV.readyState>=2){x.drawImage(bgV,0,0,540,960);x.textAlign='center';let s=document.getElementById('story').innerText;if(s){x.font='900 34px sans-serif';x.fillStyle='white';x.strokeStyle='black';x.lineWidth=6;x.strokeText(s,270,60,500);x.fillText(s,270,60,500)}let g=document.getElementById('gfx').innerText;if(g){x.font='80px sans-serif';x.fillText(g,270,180)}let cp=document.getElementById('cap').innerText;if(cp){x.font='900 42px sans-serif';x.fillStyle='#FFE600';x.strokeText(cp,270,840);x.fillText(cp,270,840)}}requestAnimationFrame(draw)}draw();
 function startRec(){makeReels();let s=c.captureStream(30);rec=new MediaRecorder(s,{mimeType:'video/webm'});chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.start()}
-function stopRec(){if(!rec)return;rec.stop();speechSynthesis.cancel();playing=false;rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-Real-Scene.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!'}}
+function stopRec(){if(!rec)return;rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-Fast-Real.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!'}}
 </script></body></html>
