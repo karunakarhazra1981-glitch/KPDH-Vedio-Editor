@@ -1,77 +1,67 @@
+ript></body></html>
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KPDH 3D Animation V17</title>
+<title>KPDH Real 3D V19</title>
 <style>
 body{background:#101522;color:#fff;font-family:sans-serif;text-align:center;padding:12px}
-.wrap{position:relative;width:270px;height:480px;margin:auto;background:linear-gradient(#87CEEB,#90EE90);border-radius:16px;overflow:hidden;perspective:800px}
-#sky{position:absolute;top:0;left:0;right:0;height:180px;background:linear-gradient(#4FC3F7,#B3E5FC)}
-#sun{position:absolute;top:20px;right:20px;font-size:50px;animation:spin 8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-#cloud1{position:absolute;top:30px;left:-60px;font-size:40px;animation:fly 12s linear infinite}
-#cloud2{position:absolute;top:60px;left:-80px;font-size:30px;animation:fly 16s linear infinite}
-@keyframes fly{to{left:300px}}
-#ground{position:absolute;bottom:0;left:0;right:0;height:140px;background:linear-gradient(#4CAF50,#2E7D32);border-top:6px solid #8D6E63}
-#tree1{position:absolute;bottom:110px;left:10px;font-size:80px;animation:sway 3s ease-in-out infinite;transform-origin:bottom}
-#tree2{position:absolute;bottom:120px;right:15px;font-size:70px;animation:sway 4s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-#char{position:absolute;bottom:100px;left:50%;transform:translateX(-50%);font-size:90px;animation:walk 2s ease-in-out infinite;filter:drop-shadow(0 10px 10px rgba(0,0,0,.4));z-index:5}
-@keyframes walk{0%,100%{transform:translateX(-50%) translateY(0) rotate(-2deg) scale(1)}25%{transform:translateX(-50%) translateY(-12px) rotate(2deg) scale(1.02)}50%{transform:translateX(-50%) translateY(0) rotate(-2deg) scale(1)}75%{transform:translateX(-50%) translateY(-8px) rotate(2deg) scale(1.02)}}
-#char2{position:absolute;bottom:105px;left:15%;font-size:60px;animation:walk2 2.5s ease-in-out infinite;z-index:4}
-@keyframes walk2{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-#bird{position:absolute;top:80px;left:40%;font-size:28px;animation:bird 4s ease-in-out infinite}
-@keyframes bird{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-15px)}}
-#cap{position:absolute;left:8px;right:8px;bottom:170px;font-weight:900;font-size:26px;color:#FFE600;text-shadow:3px 3px 0 #000;text-align:center;z-index:10;animation:pop .5s}
-@keyframes pop{from{transform:scale(.5)}to{transform:scale(1)}}
+.wrap{position:relative;width:270px;height:480px;margin:auto;background:#000;border-radius:16px;overflow:hidden;perspective:1000px}
+#bg{width:100%;height:100%;object-fit:cover;transform:rotateY(0deg) scale(1.05);animation:zoom3d 4s ease-in-out infinite}
+@keyframes zoom3d{0%,100%{transform:scale(1.05) translateZ(0)}50%{transform:scale(1.15) translateZ(30px)}}
+#charImg{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);width:180px;height:180px;object-fit:cover;border-radius:50%;border:4px solid #FFE600;box-shadow:0 15px 30px rgba(0,0,0,.6);animation:float3d 2s ease-in-out infinite;z-index:5}
+@keyframes float3d{0%,100%{transform:translateX(-50%) translateY(0) rotateY(0)}50%{transform:translateX(-50%) translateY(-12px) rotateY(8deg)}}
+#charImg2{position:absolute;bottom:100px;left:8px;width:80px;height:80px;object-fit:cover;border-radius:50%;border:3px solid #fff;animation:float3d 2.5s ease-in-out infinite;z-index:4}
+#cap{position:absolute;left:8px;right:8px;bottom:55px;font-weight:900;font-size:26px;color:#FFE600;text-shadow:3px 3px 0 #000;z-index:10;text-align:center}
 #story{position:absolute;top:12px;left:0;right:0;font-weight:900;font-size:19px;color:#fff;text-shadow:2px 2px 4px #000;padding:0 10px;z-index:10}
 #scene{position:absolute;bottom:8px;left:0;right:0;font-size:13px;background:#FF6D00;padding:6px;font-weight:bold;z-index:10}
-#fx{position:absolute;top:140px;left:0;right:0;font-size:40px;z-index:6;animation:fx 1s infinite}
-@keyframes fx{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.7}}
+#fx{position:absolute;top:130px;left:0;right:0;font-size:42px;z-index:6;animation:fx 1s infinite}
+@keyframes fx{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
 button{background:#448AFF;color:#fff;border:0;padding:10px 11px;margin:3px;border-radius:10px;font-weight:bold}
-#storyTxt{width:92%;height:100px;padding:12px;border-radius:12px;font-size:16px;border:2px solid #FF6D00;background:#FFFDE7;color:#000}
+#storyTxt{width:92%;height:110px;padding:12px;border-radius:12px;font-size:16px;border:2px solid #FF6D00;background:#FFFDE7;color:#000}
 .box{background:#1B2638;padding:12px;border-radius:14px;margin-top:10px}
 select{padding:9px;margin:4px;border-radius:8px;width:92%}
 </style></head>
 <body>
-<h2>🎬 KPDH 3D Animation V17</h2>
-<div class="wrap" id="wrap"><div id="sky"></div><div id="sun">☀️</div><div id="cloud1">☁️</div><div id="cloud2">☁️</div><div id="bird">🐦</div><div id="tree1">🌳</div><div id="tree2">🌲</div><div id="ground"></div><div id="char">🧘</div><div id="char2">🧎</div><div id="fx">✨</div><div id="story">Kahani...</div><div id="cap"></div><div id="scene">3D Scene</div></div><br>
+<h2>🦁🐭 KPDH Real 3D V19</h2>
+<div class="wrap" id="wrap"><img id="bg" src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=540"><img id="charImg" src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=300"><img id="charImg2" src="https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=200"><div id="fx">✨</div><div id="story">Kahani...</div><div id="cap"></div><div id="scene">Real 3D Scene</div></div><br>
 <div class="box">
-<textarea id="storyTxt">Gote sadhu jungle re rahu thila. Se jungle re puja karuthila. Gote dina gote bhogi asila. Sadhu ta ku khaiba dela.</textarea><br>
-<button onclick="sample()" style="background:#00C853">📖 Sadhu 3D Sample</button>
-<button onclick="startListen()" style="background:#FF1744">🎤 MIC</button>
+<textarea id="storyTxt">Gote jungle re gote singha rahu thila. Gote chhota musa ta pakha ku asila. Singha musa ku dharila. Musa kahila mote chhada dia. Mu to sahajya karibi. Singha hasila au musa ku chhadi dela. Gote dina singha jala re fasigala. Musa jala ku katila au singha ku mukta kala. Singha au musa sanga heigale.</textarea><br>
+<button onclick="sample()" style="background:#00C853">📖 🦁🐭 Musa Singha</button>
+<button onclick="sample2()" style="background:#FF9800">📖 🧘 Sadhu Jungle</button>
+<button onclick="startListen()" style="background:#FF1744">🎤 MIC - Kaha</button>
 <button onclick="stopListen()" style="background:#666">⏹️ OFF</button><br>
-<label>🎭 Character:</label><select id="charSel" onchange="changeChar()"><option value="🧘">🧘 Sadhu</option><option value="👦">👦 Pila</option><option value="👧">👧 Pori</option><option value="🐶">🐶 Kukur</option><option value="🦁">🦁 Singha</option><option value="🐘">🐘 Hati</option></select><br>
-<select id="lang"><option value="hi-IN">Hindi</option><option value="or-IN">Odia</option><option value="en-IN">English</option></select><br>
-<button onclick="makeReels()" style="background:#FF6D00;font-size:18px;padding:14px 24px">🎬 3D ANIMATION BANAO</button><br>
+<select id="lang"><option value="hi-IN">Hindi Voice</option><option value="or-IN">Odia Voice</option><option value="en-IN">English Voice</option></select><br>
+<button onclick="makeReels()" style="background:#FF6D00;font-size:18px;padding:14px 24px">🎬 REAL 3D BANAO</button><br>
 <button onclick="startRec()" style="background:#FF1744">🔴 Record</button>
 <button onclick="stopRec()" style="background:#00C853">⬇️ Export</button>
 </div>
-<p id="msg">3D Character chaliba, nachiba, gacha haliba!</p>
+<p id="msg">Real Photo + 3D Effect + Voice!</p>
 <canvas id="c" width="540" height="960" style="display:none"></canvas>
 <script>
-let rec=null,chunks=[],scenes=[],si=0,recog=null,timer=null,wrap=document.getElementById('wrap');
-function changeChar(){document.getElementById('char').innerText=document.getElementById('charSel').value}
-function sample(){document.getElementById('storyTxt').value='Gote sadhu jungle re rahu thila. Se jungle re puja karuthila. Gote dina gote bhogi asila. Sadhu ta ku khaiba dela. Bhogi khusi heiki nachila.'}
+let rec=null,chunks=[],scenes=[],si=0,recog=null,timer=null;
+function sample(){document.getElementById('storyTxt').value='Gote jungle re gote singha rahu thila. Gote chhota musa ta pakha ku asila. Singha musa ku dharila. Musa kahila mote chhada dia. Mu to sahajya karibi. Singha hasila au musa ku chhadi dela. Gote dina singha jala re fasigala. Musa jala ku katila au singha ku mukta kala. Singha au musa sanga heigale.'}
+function sample2(){document.getElementById('storyTxt').value='Gote sadhu jungle re rahu thila. Se jungle re puja karuthila. Gote dina gote bhogi asila. Sadhu ta ku khaiba dela.'}
 function startListen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Chrome re khola!');return}recog=new SR();recog.lang='hi-IN';recog.continuous=true;recog.interimResults=true;recog.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';document.getElementById('storyTxt').value=t};recog.start()}
 function stopListen(){if(recog)recog.stop()}
+// REAL 3D IMAGES - Lion, Mouse, Jungle, Sadhu
+let IMG={lion:'https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=540',lion2:'https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=300',mouse:'https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=300',jungle:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=540',forest2:'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=540',sadhu:'https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?w=540',temple:'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=540',food:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=540',happy:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=540',net:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=540'};
 function getScene(t){let l=t.toLowerCase();
-if(l.includes('sadhu')||l.includes('baba'))return {ch:'🧘',ch2:'🙏',bg:'linear-gradient(#87CEEB,#90EE90)',label:'Sadhu',fx:'🙏✨'};
-if(l.includes('jungle')||l.includes('gacha'))return {ch:'🧘',ch2:'🐒',bg:'linear-gradient(#2E7D32,#81C784)',label:'Jungle',fx:'🌳🍃'};
-if(l.includes('puja')||l.includes('mandir'))return {ch:'🙏',ch2:'🛕',bg:'linear-gradient(#FF9800,#FFE082)',label:'Puja',fx:'🪔🙏'};
-if(l.includes('bhogi')||l.includes('gariba'))return {ch:'🥺',ch2:'🧘',bg:'linear-gradient(#78909C,#CFD8DC)',label:'Bhogi',fx:'😢🙏'};
-if(l.includes('khaiba')||l.includes('khana'))return {ch:'😋',ch2:'🍲',bg:'linear-gradient(#FF7043,#FFCC80)',label:'Khaiba',fx:'🍲😋'};
-if(l.includes('khusi')||l.includes('nach'))return {ch:'😊',ch2:'💃',bg:'linear-gradient(#E040FB,#F8BBD0)',label:'Khusi Nacha',fx:'🎉💃'};
-if(l.includes('pila'))return {ch:'👦',ch2:'⚽',bg:'linear-gradient(#4FC3F7,#B3E5FC)',label:'Pila',fx:'⭐⚽'};
-if(l.includes('pori'))return {ch:'👧',ch2:'🌸',bg:'linear-gradient(#F48FB1,#FCE4EC)',label:'Pori',fx:'🌸🦋'};
-if(l.includes('kukur'))return {ch:'🐶',ch2:'🦴',bg:'linear-gradient(#A1887F,#D7CCC8)',label:'Kukur',fx:'🐶❤️'};
-if(l.includes('singha'))return {ch:'🦁',ch2:'🌳',bg:'linear-gradient(#FFB300,#FFE082)',label:'Singha',fx:'🦁👑'};
-return {ch:document.getElementById('charSel').value,ch2:'✨',bg:'linear-gradient(#87CEEB,#90EE90)',label:'Scene',fx:'✨🌟'}}
-function makeReels(){let txt=document.getElementById('storyTxt').value.trim();if(!txt){alert('Kahani lekha!');return}speechSynthesis.cancel();clearInterval(timer);let parts=txt.split(/[.!।\n]+/).filter(s=>s.trim().length>2);if(!parts.length)parts=[txt];scenes=parts.map(s=>{let d=getScene(s);return {t:s.trim(),ch:d.ch,ch2:d.ch2,bg:d.bg,label:d.label,fx:d.fx}});si=0;showScene();
+if(l.includes('singha')||l.includes('sinha')||l.includes('lion'))return {bg:IMG.lion,ch:IMG.lion2,ch2:IMG.mouse,label:'Singha 🦁',fx:'🦁👑'};
+if(l.includes('musa')||l.includes('mouse')||l.includes('undura'))return {bg:IMG.forest2,ch:IMG.mouse,ch2:IMG.lion2,label:'Musa 🐭',fx:'🐭🧀'};
+if(l.includes('dharila')||l.includes('dhar'))return {bg:IMG.lion,ch:IMG.lion2,ch2:IMG.mouse,label:'Dharila!',fx:'😱⚡'};
+if(l.includes('chhada')||l.includes('chhadi'))return {bg:IMG.jungle,ch:IMG.mouse,ch2:IMG.lion2,label:'Chhadi Dela',fx:'🙏❤️'};
+if(l.includes('jala')||l.includes('fasigala'))return {bg:IMG.net,ch:IMG.lion2,ch2:IMG.mouse,label:'Jala re Fasi',fx:'🕸️😢'};
+if(l.includes('katila')||l.includes('kata'))return {bg:IMG.jungle,ch:IMG.mouse,ch2:IMG.lion2,label:'Musa Katila',fx:'✂️🐭'};
+if(l.includes('mukta')||l.includes('sanga')||l.includes('khusi'))return {bg:IMG.happy,ch:IMG.lion2,ch2:IMG.mouse,label:'Sanga ❤️',fx:'🎉❤️'};
+if(l.includes('sadhu')||l.includes('baba'))return {bg:IMG.sadhu,ch:IMG.sadhu,ch2:IMG.temple,label:'Sadhu 🧘',fx:'🙏✨'};
+if(l.includes('puja')||l.includes('mandir'))return {bg:IMG.temple,ch:IMG.temple,ch2:IMG.sadhu,label:'Puja',fx:'🛕🙏'};
+if(l.includes('khaiba')||l.includes('khana'))return {bg:IMG.food,ch:IMG.food,ch2:IMG.mouse,label:'Khaiba',fx:'🍲😋'};
+if(l.includes('jungle')||l.includes('gacha'))return {bg:IMG.jungle,ch:IMG.lion2,ch2:IMG.mouse,label:'Jungle',fx:'🌳🍃'};
+return {bg:IMG.jungle,ch:IMG.lion2,ch2:IMG.mouse,label:'Scene',fx:'✨🌟'}}
+function makeReels(){let txt=document.getElementById('storyTxt').value.trim();if(!txt){alert('Kahani lekha!');return}speechSynthesis.cancel();clearInterval(timer);let parts=txt.split(/[.!।\n]+/).filter(s=>s.trim().length>2);if(!parts.length)parts=[txt];scenes=parts.map(s=>{let d=getScene(s);return {t:s.trim(),bg:d.bg,ch:d.ch,ch2:d.ch2,label:d.label,fx:d.fx}});si=0;showScene();
 let u=new SpeechSynthesisUtterance(txt);u.lang=document.getElementById('lang').value;u.rate=1.05;u.onboundary=e=>{document.getElementById('cap').innerText=txt.substr(0,e.charIndex+12).split(' ').slice(-3).join(' ')};speechSynthesis.speak(u);
-timer=setInterval(()=>{si++;if(si<scenes.length)showScene();else{clearInterval(timer);document.getElementById('msg').innerText='✅ 3D Sesa! Export dabaa'}},2200);document.getElementById('msg').innerText='🎬 3D Animation Chaluchi...'}
-function showScene(){let sc=scenes[si];wrap.style.background=sc.bg;document.getElementById('char').innerText=sc.ch;document.getElementById('char2').innerText=sc.ch2;document.getElementById('fx').innerText=sc.fx;document.getElementById('story').innerText=sc.t;document.getElementById('scene').innerText='3D Scene '+(si+1)+'/'+scenes.length+' - '+sc.label;
-let ch=document.getElementById('char');ch.style.animation='none';ch.offsetHeight;ch.style.animation='walk 2s ease-in-out infinite'}
+timer=setInterval(()=>{si++;if(si<scenes.length)showScene();else{clearInterval(timer);document.getElementById('msg').innerText='✅ Real 3D Sesa! Export dabaa'}},2400);document.getElementById('msg').innerText='🎬 Real 3D Chaluchi...'}
+function showScene(){let sc=scenes[si];document.getElementById('bg').src=sc.bg;document.getElementById('charImg').src=sc.ch;document.getElementById('charImg2').src=sc.ch2;document.getElementById('fx').innerText=sc.fx;document.getElementById('story').innerText=sc.t;document.getElementById('scene').innerText='Real 3D '+(si+1)+'/'+scenes.length+' - '+sc.label;let c=document.getElementById('charImg');c.style.animation='none';c.offsetHeight;c.style.animation='float3d 2s ease-in-out infinite'}
 function startRec(){makeReels();let s=document.getElementById('c').captureStream(30);rec=new MediaRecorder(s,{mimeType:'video/webm'});chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.start()}
-function stopRec(){if(!rec)return;rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-3D-Animation.webm';a.click();document.getElementById('msg').innerText='✅ 3D Download Heigala!'}}
-// Canvas draw - HTML2Canvas style manual - use video capture via wrap? Simple: draw colored bg
-let cv=document.getElementById('c'),ctx=cv.getContext('2d');function draw(){let sc=scenes[si]||{t:'',ch:'🧘',ch2:'',fx:'✨',bg:''};ctx.fillStyle='#87CEEB';ctx.fillRect(0,0,540,960);ctx.font='150px sans-serif';ctx.textAlign='center';ctx.fillText('☀️',450,100);ctx.fillText('☁️',120,120);ctx.fillText('🌳',80,700);ctx.fillText('🌲',460,700);ctx.fillStyle='#4CAF50';ctx.fillRect(0,750,540,210);ctx.font='180px sans-serif';ctx.fillText(sc.ch||'🧘',270,700);ctx.font='120px sans-serif';ctx.fillText(sc.ch2||'',120,650);ctx.font='80px sans-serif';ctx.fillText(sc.fx||'✨',270,350);ctx.fillStyle='white';ctx.font='900 36px sans-serif';ctx.fillText(sc.t||'',270,80,500);let cp=document.getElementById('cap').innerText;ctx.fillStyle='#FFE600';ctx.font='900 48px sans-serif';ctx.fillText(cp,270,850);requestAnimationFrame(draw)}draw();
+function stopRec(){if(!rec)return;rec.stop();speechSynthesis.cancel();clearInterval(timer);rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='KPDH-Real-3D.webm';a.click();document.getElementById('msg').innerText='✅ Download Heigala!'}}
+let cv=document.getElementById('c'),ctx=cv.getContext('2d'),bgI=document.getElementById('bg'),chI=document.getElementById('charImg');function draw(){if(bgI.complete&&bgI.naturalWidth>0)ctx.drawImage(bgI,0,0,540,960);else{ctx.fillStyle='#222';ctx.fillRect(0,0,540,960)}if(chI.complete&&chI.naturalWidth>0){ctx.save();ctx.beginPath();ctx.arc(270,620,110,0,Math.PI*2);ctx.clip();ctx.drawImage(chI,160,510,220,220);ctx.restore()}ctx.textAlign='center';let sc=scenes[si]||{t:'',fx:'✨'};ctx.font='80px sans-serif';ctx.fillText(sc.fx||'✨',270,350);ctx.fillStyle='white';ctx.font='900 36px sans-serif';ctx.fillText(sc.t||'',270,80,500);let cp=document.getElementById('cap').innerText;ctx.fillStyle='#FFE600';ctx.font='900 48px sans-serif';ctx.fillText(cp,270,850);requestAnimationFrame(draw)}draw();
 </script></body></html>
