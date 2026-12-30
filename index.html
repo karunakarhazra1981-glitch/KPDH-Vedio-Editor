@@ -1,1 +1,32 @@
 
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KPDH AI</title>
+<style>body{font-family:Arial;background:#f4f6f8;padding:15px}h1{text-align:center}input,button{padding:10px;font-size:16px;width:100%;margin:5px 0;box-sizing:border-box}button{background:#007bff;color:#fff;border:0;border-radius:8px}.card{background:#fff;padding:12px;margin:8px 0;border-radius:10px;box-shadow:0 1px 4px #ccc}.del{background:#ff3b30;padding:6px}</style></head>
+<body>
+<h1>KPDH AI 🧪</h1>
+<input id="x0" type="number" step="0.1" placeholder="x0 lekha - jemiti 5.2">
+<button onclick="addExp()">+ Add Experiment</button>
+<div id="list"></div>
+<script>
+let exps = JSON.parse(localStorage.getItem('kpdh')||'[]');
+// Duplicate safa - kebala gote EXP rakhha
+exps = exps.filter((v,i,a)=>a.findIndex(x=>x.id===v.id)===i);
+function calc(x){let v=x;for(let i=0;i<10;i++)v=v-0.1*v*v;return v.toFixed(6)}
+function save(){localStorage.setItem('kpdh',JSON.stringify(exps));render()}
+function render(){
+  document.getElementById('list').innerHTML = exps.map((e,i)=>`<div class="card"><b>${e.id}</b> - x0=${e.x0} - Final=${e.final}<br><small>${e.time}</small><br><button class="del" onclick="delExp(${i})">Delete 🗑️</button></div>`).join('') || '<p>Kichhi experiment nahin.</p>';
+}
+function addExp(){
+  let x = parseFloat(document.getElementById('x0').value);
+  if(isNaN(x)) return alert('x0 lekha!');
+  let n = exps.length ? Math.max(...exps.map(e=>parseInt(e.id.split('-')[1])))+1 : 1;
+  // Jadi sei x0 aau thare achhi, duplicate deba nahin
+  if(exps.some(e=>e.x0===x)) return alert('E x0 aau thare achhi!');
+  exps.push({id:'EXP-'+String(n).padStart(3,'0'), x0:x, final:calc(x), time:new Date().toLocaleTimeString()});
+  document.getElementById('x0').value=''; save();
+}
+function delExp(i){exps.splice(i,1);save()}
+render();
+</script>
+</body></html>
